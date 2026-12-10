@@ -1,0 +1,17 @@
+{
+  "kjelde": "https://www.bul.no/leikarringen/blimedlem/",
+  "kontrollert": "2026-12-10",
+  "innmelding": "https://bondeungdomslagetioslo.portal.styreweb.com/arrangement/Register?ID=40223-BDCB",
+  "utan_medlemskap": 100,
+  "arsprisar": [
+    ["0–14 år", 300],
+    ["15–26 år", 600],
+    ["Honnør (på førespurnad)", 600],
+    ["27 år og eldre", 950]
+  ],
+  "etter_1_juli": [
+    ["0–26 år", 300],
+    ["Honnør (på førespurnad)", 300],
+    ["27 år og eldre", 350]
+  ]
+}

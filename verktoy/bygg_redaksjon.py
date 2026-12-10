@@ -1,6 +1,7 @@
 """Statisk designvising. Ingen innlogging, database eller lagring."""
 from pathlib import Path
 from html import escape
+import json
 
 ROOT = Path(__file__).resolve().parents[1]
 NAV = [('','Oversikt'),('ovingar/','Øvingar og semester'),('grupper/','Grupper'),('sider/','Sider'),('prisar/','Prisar og innmelding'),('dokument/','Medlemsdokument'),('utlan/','Utlån'),('arkiv/','Film og bilete'),('songdans/','Songdans'),('kontakt/','Styret og kontakt')]
@@ -64,7 +65,11 @@ page('grupper','Grupper','Faste tider og standardinformasjon blir brukte når se
 page('ny-gruppe','Ny gruppe','Døme på korleis ein ny aktivitet kan leggjast til.',f'''<div class="box">{field('Namn','Kjellarstova Spelemannslag')}{field('Omtale','','textarea')}<div class="field-grid">{field('Vekedag','Torsdag|Måndag|Tysdag|Onsdag|Fredag|Laurdag|Sundag','select')}{field('Frå klokka','','time')}{field('Til klokka','','time')}</div>{field('Fast øvingsstad')}{field('Kontakt')}{field('Status','Utkast|Aktiv|Sett på pause','select')}<p class="field-help">Dette er eit døme på ei mogleg framtidig gruppe. Tidspunkt er ikkje avklart.</p>{disabled('Lagre gruppe')}</div>''',active='grupper/')
 
 page('sider','Sider','Rediger innhaldet med vanleg tekst og tydelege felt.',f'''<div class="box">{field('Vel side','Om oss|Bli med|Medlemsfordelar|For medlemmar|Kontakt','select')}{field('Tittel','Kva er ein leikarring?')}<p><strong>Tekst</strong></p><div class="editor-tools" aria-label="Vising av formateringsverktøy">Feit Kursiv Overskrift Lenke Punktliste</div>{field('Sideinnhald','Ein leikarring er ei gruppe som møtest for å danse folkedans. Hos oss kan du lære og danse saman med andre, anten du er ny eller har dansa lenge.','textarea')}<div class="actions">{disabled('+ Bilete eller vedlegg')}{disabled('Førehandsvis endringar')}</div></div><div class="toolbar">{disabled('Lagre utkast')}{disabled('Sjå over og publiser')}</div>''')
-page('prisar','Prisar og innmelding','Prisar blir vedlikehaldne éin stad og viste på dei relevante sidene.',f'''<div class="box"><h2>Medlemskontingent</h2><p>Beløpa er med vilje tomme. Gjeldande satsar må stadfestast.</p><div class="field-grid">{field('Kategori','Vel kategori')}{field('Beløp i kroner','','number')}{field('Periode','Per år|Per semester','select')}</div>{field('Kva medlemskapet dekkjer','','textarea')}{field('Lenkje til innmelding','','url')}</div><div class="box"><h2>Betaling per øving</h2>{field('Gruppe','Folkedans for alle|Grunnkurs i folkedans|BULder og brak|Songdansgruppa|Open sal','select')}{field('Pris i kroner','','number')}{field('Prøvetime og medlemsfordelar','','textarea')}</div>{disabled('Lagre prisar')}''',active='prisar/')
+prices = json.loads((ROOT / 'innhald/prisar.json').read_text())
+annual_fields = ''.join(field(category+' · kroner', str(amount), 'number') for category, amount in prices['arsprisar'])
+autumn_fields = ''.join(field(category+' · kroner', str(amount), 'number') for category, amount in prices['etter_1_juli'])
+page('prisar', 'Prisar og innmelding', 'Gjeldande opplysningar frå Leikarringen si medlemsside hos BUL.', f'''<div class="box"><h2>Medlemskap per kalenderår</h2><div class="field-grid">{annual_fields}</div></div><div class="box"><h2>Nye medlemmar etter 1. juli</h2><p>Redusert kontingent for resten av inneverande år.</p><div class="field-grid">{autumn_fields}</div></div><div class="box"><h2>Øving utan medlemskap</h2>{field('Pris i kroner', str(prices['utan_medlemskap']), 'number')}<p>Medlemmar går gratis på alle øvingar.</p></div><div class="box"><h2>Innmelding</h2>{field('Innmeldingslenkje', prices['innmelding'], 'url')}<p><a href="{prices['kjelde']}">Kjelde: Leikarringen si medlemsside hos BUL ↗</a></p><p class="field-help">Kontrollert 10. desember 2026. Prisar og innmeldingslenkje blir henta frå same innhaldsfil som den offentlege sida. Endringar i denne skissa blir ikkje lagra.</p></div>{disabled('Lagre prisar')}''', active='prisar/')
+
 
 def content_page(route,title,sub,fields,extra=''):
     page(route,title,sub,f'<div class="box">{fields}{extra}</div><div class="toolbar">{disabled("Lagre utkast")}{disabled("Sjå over og publiser")}</div>')
