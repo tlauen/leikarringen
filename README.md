@@ -59,6 +59,19 @@ Vårsemester: januar til byrjinga av juni. Haustsemester: slutten av august til 
 Eksakte datoar blir valde av redaksjonen kvart semester.
 Nye grupper må kunne leggjast til, til dømes Kjellarstova Spelemannslag på torsdagar; dette er førebels ikkje ein stadfesta aktivitet.
 
+Finnskogpolslaget (éin onsdag i månaden) og Søndansen (éin sundag i månaden)
+er moglege tillegg. Datoar og klokkeslett er ikkje avklarte. Dei er viste som
+uvalde alternativ i redaksjonsskissa, utan å endre det vekentlege dømesemesteret.
+
+Kvar gruppe skal kunne ha eigen rytme: kvar veke, annakvar veke frå ein vald
+startdato, månadleg på første/andre/tredje/fjerde/siste vekedag, ein repeterande
+firevekerssyklus med valde øvingsveker, eller fritt valde datoar. Ein firevekerssyklus
+held fram over månadsskifte. Alle seriar må kunne få ekstra datoar, flyttingar og
+unntak, med eiga tid, stad, tema og omtale per dato. Manuelle endringar skal ikkje
+forsvinne ved seinare endringar i serien.
+
+Redaksjonen har separate menyval for Sider og Prisar og innmelding.
+
 Semesterflyten skal la redaksjonen velje periode og grupper, ta ut feriar og enkeltdatoar,
 sjå over resultatet og opprette alle øvingane som utkast. Ingen automatisk publisering.
 Eksisterande øvingar skal ikkje bli dobla ved ny oppretting.
