@@ -1,0 +1,60 @@
+# Leikarringen i BUL Oslo
+
+Ny nettstad for Leikarringen, eit særlag i Bondeungdomslaget i Oslo.
+
+## Status
+
+Første designutkast ligg i [Penpot](https://design.penpot.app/?screen=workspace&team-id=3db45ae8-1dfd-81ce-8009-01c2e7f75c05&project-id=91105550-651e-80c4-8009-137362322b75&file-id=91105550-651e-80c4-8009-13736bed3707&page-id=e6da21d2-4c81-80bc-8009-137756c915e0).
+Nettsida og redaksjonspanelet er ikkje implementerte. Teknologi og drift er ikkje valde.
+
+Penpot har sider for designsystem, nettstad på datamaskin, redaksjonspanel og mobil.
+Skissene er eit diskusjonsgrunnlag. Datoar og tema i semesterflyten er døme.
+
+## Innhald
+
+- Øvingar med tidspunkt, stad, tema, skildring og status.
+- Om folkedans, leikarring og tilknytinga til BUL Oslo.
+- Aktivitetsprisar, medlemskontingent, prøvetime og innmelding.
+- Innkallingar, sakspapir, referat og protokollar sorterte etter år og dokumenttype.
+- Utlånsoversikt med vilkår, kontakt og framgangsmåte.
+- Film frå YouTube og bilete/album frå Flickr.
+- Songdanstekstar med lyd frå SoundCloud og kjeldeopplysningar.
+- Styret, kontaktinformasjon og øvingsstader.
+
+Alle offentlege sider, inkludert medlemsdokument og utlånsoversikt, skal vere opne utan innlogging.
+Redaksjonspanelet krev innlogging. Alle innhaldstypar skal kunne redigerast der.
+
+## Øvingar og semester
+
+- BULder og brak: tysdag 17:30–19:00.
+- Songdansgruppa: tysdag 18:00–19:30.
+- Folkedans for alle: tysdag 19:30–21:30.
+- Grunnkurs i folkedans: onsdag 19:30–21:00.
+- Open sal: onsdag 20:00–22:00.
+
+Vårsemester: januar til byrjinga av juni. Haustsemester: slutten av august til byrjinga av desember.
+Eksakte datoar blir valde av redaksjonen kvart semester.
+Nye grupper må kunne leggjast til, til dømes Kjellarstova Spelemannslag på torsdagar; dette er førebels ikkje ein stadfesta aktivitet.
+
+Semesterflyten skal la redaksjonen velje periode og grupper, ta ut feriar og enkeltdatoar,
+sjå over resultatet og opprette alle øvingane som utkast. Ingen automatisk publisering.
+Eksisterande øvingar skal ikkje bli dobla ved ny oppretting.
+
+Tema og skildring skal kunne skrivast direkte i semesterlista med tastaturnavigasjon
+og innliming av fleire rader frå rekneark. Ved serieendringar skal ein velje mellom
+éi øving, denne og seinare øvingar, eller heile serien. Avlysing skal visast med forklaring.
+Enkeltarrangement utanom seriane skal òg kunne opprettast.
+
+## Visuell profil og kjelder
+
+Leverte logoar og profil ligg i `grafisk/`. Profilen brukar Source Sans 3,
+marineblått `#001e5f`, sylv `#fafafa` og gulldetaljar `#fccb00`.
+Nettstaden skal ha ei tydeleg lenkje tilbake til BUL øvst.
+
+- Noverande nettstad: https://www.bul.no/leikarringen/
+- Bilete: https://www.flickr.com/photos/leikarringen/
+- Framsidebilete i skissa: https://www.flickr.com/photos/leikarringen/54901411698/
+  (Leikfest 2025; fotograf ikkje oppgjeven på den undersøkte biletsida).
+
+Før innhaldet blir publisert må faktiske kontingentsatsar, øvingsstader, kontaktpersonar,
+utlånsutstyr, arkivlenkjer og krediteringar leggjast inn og kontrollerast.
