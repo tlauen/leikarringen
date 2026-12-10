@@ -7,6 +7,7 @@ from kalender import EVENTS, NAMES, filters, event_list, source_notes, time_labe
 from bygg_innhald import build_content
 from bygg_dansetilbod import build_dance_page
 from seo import SiteSEO
+from sporsmal import faq_section
 from bygg_arrangement import build_event_pages
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -90,7 +91,7 @@ write_page('bli-med', 'Bli med', f'''<div class="membership-welcome"><div class=
 <section class="membership-prices" aria-labelledby="arsprisar"><div class="price-heading"><h2 id="arsprisar">Medlemskap</h2><p class="muted">Medlemskontingent per kalenderår</p></div>{price_cards(prices['arsprisar'])}<div class="included"><span aria-hidden="true">✓</span><p>Alle øvingane er inkluderte. Du kan òg bli med på andre aktivitetar gjennom året.</p></div></section>
 <section class="reduced-price-band" aria-labelledby="haustprisar"><div><p class="eyebrow">For nye medlemmar</p><h2 id="haustprisar">Blir du med etter 1. juli?</h2><p>Då betaler du redusert kontingent for resten av året.</p></div>{reduced_prices}</section>
 <section class="trial-price" aria-labelledby="provetittel"><div><h2 id="provetittel">Vil du prøve ei øving først?</h2><p>Du kan vere med utan å melde deg inn.</p></div><p class="trial-amount">{prices['utan_medlemskap']}<span> kr <small>/ øving</small></span></p></section>
-<section class="two-columns membership-next"><div><h2>Slik melder du deg inn</h2><ol><li>Opne BUL sitt innmeldingsskjema og vel Leikarringen eller BULder, i tillegg til BUL Oslo.</li><li>Du får ein faktura når du melder deg inn. Medlemskapet følgjer kalenderåret og gjeld frå innmelding.</li></ol><a class="button" href="{escape(prices['innmelding'], quote=True)}">Gå til innmelding ↗</a></div><div><h2>Meir som følgjer med</h2><p>Rabattar, kurs og kulturopplevingar gjennom Noregs Ungdomslag.</p><p><a href="@@medlemsfordelar/">Sjå medlemsfordelane →</a></p><p>Spørsmål om medlemsavgift eller om å bli med? <a href="@@kontakt/">Ta kontakt med oss</a>.</p></div></section><p class="price-source muted">Prisar henta frå <a href="{prices['kjelde']}">Leikarringen si medlemsside hos BUL</a>, kontrollerte 10. desember 2026.</p>''')
+<section class="two-columns membership-next"><div><h2>Slik melder du deg inn</h2><ol><li>Opne BUL sitt innmeldingsskjema og vel Leikarringen eller BULder, i tillegg til BUL Oslo.</li><li>Du får ein faktura når du melder deg inn. Medlemskapet følgjer kalenderåret og gjeld frå innmelding.</li></ol><a class="button" href="{escape(prices['innmelding'], quote=True)}">Gå til innmelding ↗</a></div><div><h2>Meir som følgjer med</h2><p>Rabattar, kurs og kulturopplevingar gjennom Noregs Ungdomslag.</p><p><a href="@@medlemsfordelar/">Sjå medlemsfordelane →</a></p><p>Spørsmål om medlemsavgift eller om å bli med? <a href="@@kontakt/">Ta kontakt med oss</a>.</p></div></section>{faq_section("bli-med")}<p class="price-source muted">Prisar henta frå <a href="{prices['kjelde']}">Leikarringen si medlemsside hos BUL</a>, kontrollerte 10. desember 2026.</p>''')
 
 benefits = json.loads((ROOT / 'innhald/medlemsfordelar.json').read_text())
 benefit_list = '<ul class="link-list">' + ''.join(

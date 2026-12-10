@@ -24,7 +24,7 @@ class PageText(HTMLParser):
     def handle_starttag(self, tag, attrs):
         if tag == 'main':
             self.in_main = True
-        if self.in_main and tag in ('h1', 'h2', 'h3', 'p', 'figcaption') and self.tag is None:
+        if self.in_main and tag in ('h1', 'h2', 'h3', 'p', 'figcaption', 'summary') and self.tag is None:
             self.tag = tag
             self.parts = []
         if self.tag and tag == 'br':
@@ -104,7 +104,7 @@ def build_editor_content(page, field, disabled):
             raise RuntimeError('Bygg den offentlege nettsida først: python3 verktoy/bygg.py')
         parser=PageText()
         parser.feed(source.read_text())
-        fields=''.join(field('Overskrift' if tag.startswith('h') else 'Tekst',text,'text' if tag.startswith('h') else 'textarea') for tag,text in parser.blocks)
+        fields=''.join(field('Overskrift' if tag.startswith('h') else 'Spørsmål / detaljoverskrift' if tag=='summary' else 'Tekst',text,'text' if tag.startswith('h') or tag=='summary' else 'textarea') for tag,text in parser.blocks)
         fields += seo_fields(route)
         pages.append(record(title,fields,'../../'+(route+'/' if route else ''),'Tekstfelta viser den bygde nettsida. Samlingar som grupper, dokument og songar har eigne oppføringar i menyen.'))
     collection('sider','Sider',pages,'Overskrifter og tekstar slik dei står på den offentlege nettsida.')

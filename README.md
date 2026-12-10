@@ -269,3 +269,9 @@ python3 verktoy/bygg.py
 python3 verktoy/bygg_redaksjon.py
 python3 -m unittest discover -s testar -p 'test_*.py'
 ```
+
+«Ofte stilte spørsmål» på Bli med og Om oss ligg i `innhald/sporsmal.json`.
+`verktoy/sporsmal.py` hentar enkeltøvingspris og innmeldingslenkje frå dei same
+prisdataa som resten av nettsida. Under Sider i redaksjonen blir både spørsmåla
+og svara viste som tekstfelt frå den bygde nettsida. Endringar i desse felta er
+framleis berre ei lokal prøve utan lagring.
