@@ -1,0 +1,22 @@
+{
+  "kjelde": "https://www.ungdomslag.no/medlemsfordelar",
+  "kontrollert": "2026-12-10",
+  "fordelar": [
+    ["Dansebutikken", "10 % på alle varer, også nedsette varer.", "danseskobutikken"],
+    ["Det Norske Teatret", "20 % på framsyningsbillettar i Oslo.", "det-norske-teatret"],
+    ["Heimen Husfliden", "10 % på vanlege varer og tekstilar. Bunadar er unnatekne.", "heimen-husfliden"],
+    ["Hotell Bondeheimen", "15 % på overnatting i Oslo.", "bondeheimen"],
+    ["Strawberry", "12 % på Clarion-, Comfort- og Quality-hotell i Noreg og Norden.", "hotell-strawberry"],
+    ["Kaffistova", "10 % på mat og alkoholfri drikke i Oslo.", "kaffistova"],
+    ["Matstova kulturkafé", "10 % på eigenproduserte kafé- og take-away-varer i Sarpsborg. Catering er unnateke.", "matstova"],
+    ["The Folk Music Academy", "15 % på nettbasert folkemusikkopplæring.", "the-folk-music-academy"],
+    ["Kurs og arrangement", "Medlemsprisar på NU sine kurs, samlingar og arrangement.", "kurs-og-arrangement"],
+    ["Instruktørkurs", "Opplæring for nye og erfarne instruktørar.", "instruktorkurs"],
+    ["Organisasjonskurs", "Opplæring for tillitsvalde.", "organisasjonskurs"],
+    ["Fagleg rådgjeving", "Rettleiing om aktivitet og organisasjonsarbeid.", "fagleg-radgjeving"],
+    ["Fiken", "10 % på rekneskapssystemet.", "fiken"],
+    ["Kostmask teaterbank", "15 % på sminke og teaterutstyr, og rabatt på utstyrsleige.", "kostmask"],
+    ["Norsk Barneblad", "Fire gratis utgåver årleg for medlemmar under 14 år.", "norsk-barneblad"],
+    ["NU-butikken", "Medlemsprisar på varer i NU-butikken.", "nu-butikken"]
+  ]
+}
