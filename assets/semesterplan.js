@@ -367,16 +367,48 @@ if (planner) {
     if (visible[index]) field(visible[index], input.dataset.planField).focus();
   });
 
-  // Berre vassrett rulling skjer i arket i fullsidevisinga. Sida rullar loddrett.
+  // Zoom gjeld berre tabellen. Verktøylinja og dialogane held vanleg storleik.
   const sheetScroll = planner.querySelector('.plan-sheet-scroll');
+  const table = planner.querySelector('.plan-sheet');
   const horizontalScroll = planner.querySelector('[data-plan-horizontal]');
+  const zoomOutput = planner.querySelector('[data-plan-zoom-value]');
+  const zoomFit = planner.querySelector('[data-plan-zoom-fit]');
+  const zoomOut = planner.querySelector('[data-plan-zoom-out]');
+  const zoomIn = planner.querySelector('[data-plan-zoom-in]');
+  let zoomMode = matchMedia('(min-width:1000px)').matches ? 'fit' : 'manual';
+  let tableZoom = 1;
+
   function updateHorizontalScroll() {
-    horizontalScroll.firstElementChild.style.width = `${planner.querySelector('.plan-sheet').scrollWidth}px`;
+    const width = Math.ceil(table.getBoundingClientRect().width);
+    horizontalScroll.firstElementChild.style.width = `${width}px`;
+    horizontalScroll.hidden = width <= sheetScroll.clientWidth + 1;
     if (document.body.classList.contains('planner-fullpage')) horizontalScroll.scrollLeft = sheetScroll.scrollLeft;
   }
+  function applyTableZoom() {
+    // Ein skjult arbeidsark blir rekna om når fana blir opna att.
+    if (!sheetScroll.clientWidth || !table.offsetWidth) return;
+    if (zoomMode === 'fit') tableZoom = Math.min(1, Math.max(0.1, (sheetScroll.clientWidth - 1) / table.offsetWidth));
+    table.style.setProperty('--plan-zoom', tableZoom);
+    zoomOutput.textContent = `${Math.round(tableZoom * 100)} %`;
+    zoomOutput.title = zoomMode === 'fit' ? 'Tilpassar automatisk alle kolonnane til breidda' : 'Manuelt zoomnivå';
+    zoomFit.setAttribute('aria-pressed', String(zoomMode === 'fit'));
+    zoomOut.disabled = tableZoom <= 0.1;
+    zoomIn.disabled = tableZoom >= 1.5;
+    if (zoomMode === 'fit') sheetScroll.scrollLeft = 0;
+    updateHorizontalScroll();
+  }
+  function changeTableZoom(step) {
+    zoomMode = 'manual';
+    tableZoom = Math.min(1.5, Math.max(0.1, (Math.round(tableZoom * 10) + step) / 10));
+    applyTableZoom();
+  }
+  zoomOut.addEventListener('click', () => changeTableZoom(-1));
+  zoomIn.addEventListener('click', () => changeTableZoom(1));
+  zoomFit.addEventListener('click', () => { zoomMode = 'fit';applyTableZoom(); });
+  planner.querySelector('[data-plan-zoom-reset]').addEventListener('click', () => { zoomMode = 'manual';tableZoom = 1;applyTableZoom(); });
   sheetScroll.addEventListener('scroll', () => { if (document.body.classList.contains('planner-fullpage')) horizontalScroll.scrollLeft = sheetScroll.scrollLeft; });
   horizontalScroll.addEventListener('scroll', () => { if (document.body.classList.contains('planner-fullpage')) sheetScroll.scrollLeft = horizontalScroll.scrollLeft; });
-  new ResizeObserver(updateHorizontalScroll).observe(sheetScroll);
+  new ResizeObserver(applyTableZoom).observe(sheetScroll);
 
   const expandButton = planner.querySelector('[data-plan-expand]');
   let scrollBeforeFullpage = 0;
@@ -390,7 +422,7 @@ if (planner) {
       if (expanded) address.searchParams.set('vising', 'fullside'); else address.searchParams.delete('vising');
       history.replaceState(null, '', address);
     }
-    if (expanded) { window.scrollTo(0, 0);sheetScroll.scrollLeft = 0;updateHorizontalScroll(); }
+    if (expanded) { window.scrollTo(0, 0);sheetScroll.scrollLeft = 0;applyTableZoom(); }
     else requestAnimationFrame(() => window.scrollTo(0, scrollBeforeFullpage));
   }
   expandButton.addEventListener('click', () => setFullpage(expandButton.getAttribute('aria-pressed') !== 'true'));

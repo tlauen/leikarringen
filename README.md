@@ -332,3 +332,13 @@ Fullsidearket har komprimerte kontrollar som rullar bort med resten av sida.
 Loddrett rulling skjer i dokumentet, medan tabellen berre rullar sidelengs.
 Eit lite, synkronisert vassrett rullefelt er tilgjengeleg øvst medan ein arbeider
 lenger nede i tabellen. Rettleiing og informasjon om prøvedata ligg under «Hjelp».
+
+### Zoom i semesterarket
+
+Zoomkontrollane skalerer berre sjølve tabellen. Minus/pluss gir manuell zoom,
+«100 %» gir vanleg storleik, og «Tilpass alle kolonnar» tilpassar automatisk
+alle ni kolonnane til tilgjengeleg breidd. Tilpassing er standard ved opning på
+desktop; mobil startar på 100 %. Tilpassinga blir rekna om ved endra vindauge,
+fullsidevising og byte mellom faner. Redigerte verdiar og radval er uendra.
+Vassrett rulling blir halden synkronisert med den faktiske, skalerte breidda.
+Valet gjeld berre fana og blir ikkje lagra permanent.

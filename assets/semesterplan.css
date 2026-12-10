@@ -132,3 +132,10 @@
  .planner-fullpage .plan-toolbar{font-size:.65rem;gap:8px}
  .planner-fullpage .plan-toolbar>div{gap:4px}
 }
+/* Zoom skalerer celler og kolonnebreidder samla, utan å krympe resten av panelet. */
+.plan-sheet{zoom:var(--plan-zoom,1)}
+.plan-toolbar>.plan-zoom-controls{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.plan-zoom-controls output{font-size:.75rem;min-width:46px;text-align:center;font-variant-numeric:tabular-nums;white-space:nowrap}
+.plan-zoom-controls [aria-pressed=true]{box-shadow:inset 0 0 0 1px var(--blue)}
+.planner-fullpage .plan-horizontal-scroll[hidden]{display:none}
+@media(max-width:760px){.plan-toolbar>.plan-zoom-controls{gap:4px;order:3;width:100%}.plan-zoom-controls .button{font-size:.7rem;padding:5px 8px;min-height:32px}.plan-zoom-controls output{font-size:.7rem;min-width:40px}}
