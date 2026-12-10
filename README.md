@@ -275,3 +275,31 @@ python3 -m unittest discover -s testar -p 'test_*.py'
 prisdataa som resten av nettsida. Under Sider i redaksjonen blir både spørsmåla
 og svara viste som tekstfelt frå den bygde nettsida. Endringar i desse felta er
 framleis berre ei lokal prøve utan lagring.
+
+## Eiga sidevising med modular og Markdown
+
+`/redaksjon/sider/` er ei oversikt med lenkje til ei eiga redigeringsvising per
+side. Desse visingane brukar heile arbeidsflata, utan den vanlege sidemenyen.
+Dei har opne/lukkelege modular, Markdown-verktøylinje, spørsmål/svar-felt,
+modulrekkjefølgje, synlegheitsval og førehandsvising av vald modul eller heile
+sideinnhaldet. Søketittel og skildring er samla i ein eigen del.
+
+Startinnhaldet kjem direkte frå den bygde offentlege HTML-en gjennom
+`verktoy/sideeditor.py`. Originalt modulinnhald blir bevart i førehandsvisinga
+fram til ein redigerer det. Ein tekstmodul som blir endra, blir vist som Markdown;
+komplekst oppsett blir ikkje rekonstruert frå Markdown. Felles prisar,
+kalenderdata, grupper, dokument, arkiv og styre blir viste som samlingsmodular
+med lenkje til rett redaksjonsdel, slik at prototypen ikkje får eigne kopiar av
+oppføringane som kan drive frå kvarandre.
+
+Alt er ei lokal prøve utan lagring eller publisering. Omlasting nullstiller
+endringane, og nettlesaren varslar før ein forlèt ei endra side. «Nullstill prøva»
+tilbakestiller innhald og SEO-felt. Originale modular kan nullstillast kvar for
+seg; nye tekstmodular kan leggjast til og fjernast i prøva. Ein lukka arbeidsmodul
+er framleis synleg i førehandsvisinga; berre synlegheitsvalet skjuler innhaldet.
+
+`assets/sideeditor.js` brukar lokale, versjonsfesta kopiar av Marked og DOMPurify
+(`assets/vendor/README.md` og vedlagde lisensar). Både Markdown og original HTML
+blir reinsa før vising. Førehandsvisinga ligg i ein iframe utan script- eller
+same-origin-tilgang, med ei avgrensa innhaldspolicy. Ingen CDN er nødvendig for
+editorbiblioteka. Mediespelarar, filter og skjema er ikkje aktive i førehandsvisinga.

@@ -39,6 +39,9 @@ def page(route, title, sub, body, active=None):
         css_version = hashlib.sha256((ROOT / 'assets/semesterplan.css').read_bytes()).hexdigest()[:12]
         export_version = hashlib.sha256((ROOT / "assets/spond-eksport.js").read_bytes()).hexdigest()[:12]
         filter_script = f'<link rel="stylesheet" href="{site}assets/semesterplan.css?v={css_version}"><script src="{site}assets/spond-eksport.js?v={export_version}" defer></script><script src="{site}assets/semesterplan.js?v={version}" defer></script>'
+    if route == 'sider':
+        editor_css_version = hashlib.sha256((ROOT / 'assets/sideeditor.css').read_bytes()).hexdigest()[:12]
+        filter_script += f'<link rel="stylesheet" href="{site}assets/sideeditor.css?v={editor_css_version}">'
     seo_version = hashlib.sha256((ROOT / 'assets/seo.js').read_bytes()).hexdigest()[:12]
     seo_css_version = hashlib.sha256((ROOT / 'assets/seo.css').read_bytes()).hexdigest()[:12]
     filter_script += f'<link rel="stylesheet" href="{site}assets/seo.css?v={seo_css_version}"><script src="{site}assets/seo.js?v={seo_version}" defer></script>'

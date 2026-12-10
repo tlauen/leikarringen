@@ -1,6 +1,5 @@
 """Redaksjonsvisingar av dei same oppføringane som den offentlege prototypen."""
 from html import escape
-from html.parser import HTMLParser
 from pathlib import Path
 import json
 from redaksjon_seo import seo_fields
@@ -10,38 +9,6 @@ ROOT = Path(__file__).resolve().parents[1]
 
 def load(name):
     return json.loads((ROOT / 'innhald' / name).read_text())
-
-
-class PageText(HTMLParser):
-    """Hent overskrifter og avsnitt frå det publiserte hovudinnhaldet."""
-    def __init__(self):
-        super().__init__(convert_charrefs=True)
-        self.in_main = False
-        self.tag = None
-        self.parts = []
-        self.blocks = []
-
-    def handle_starttag(self, tag, attrs):
-        if tag == 'main':
-            self.in_main = True
-        if self.in_main and tag in ('h1', 'h2', 'h3', 'p', 'figcaption', 'summary') and self.tag is None:
-            self.tag = tag
-            self.parts = []
-        if self.tag and tag == 'br':
-            self.parts.append('\n')
-
-    def handle_data(self, data):
-        if self.tag:
-            self.parts.append(data)
-
-    def handle_endtag(self, tag):
-        if tag == self.tag:
-            text = ''.join(self.parts).strip()
-            if text:
-                self.blocks.append((tag, text))
-            self.tag = None
-        if tag == 'main':
-            self.in_main = False
 
 
 def build_editor_content(page, field, disabled):
@@ -95,16 +62,5 @@ def build_editor_content(page, field, disabled):
         groups.append(record(group['namn'],fields,'../../ovingar/'+group['id']+'/','Dømetekst' if group['dome'] else 'Presentasjon frå nettsida'))
     collection('grupper','Grupper',groups,'Alle undergruppene, inkludert månadlege aktivitetar og det moglege spelemannslaget.')
 
-    # These pages contain layout in the public builder. Read their generated text
-    # so the editorial preview cannot silently drift from the published copy.
-    pages=[]
-    for route,title in [('', 'Framsida'),('om','Om oss'),('gammaldans','Gammaldans i Oslo'),('bli-med','Bli med'),('medlemsfordelar','Medlemsfordelar'),('medlemmar','For medlemmar'),('utlan','Utlån'),('arkiv','Film og bilete'),('songdans','Songdans'),('kontakt','Kontakt')]:
-        source=ROOT/route/'index.html'
-        if not source.exists():
-            raise RuntimeError('Bygg den offentlege nettsida først: python3 verktoy/bygg.py')
-        parser=PageText()
-        parser.feed(source.read_text())
-        fields=''.join(field('Overskrift' if tag.startswith('h') else 'Spørsmål / detaljoverskrift' if tag=='summary' else 'Tekst',text,'text' if tag.startswith('h') or tag=='summary' else 'textarea') for tag,text in parser.blocks)
-        fields += seo_fields(route)
-        pages.append(record(title,fields,'../../'+(route+'/' if route else ''),'Tekstfelta viser den bygde nettsida. Samlingar som grupper, dokument og songar har eigne oppføringar i menyen.'))
-    collection('sider','Sider',pages,'Overskrifter og tekstar slik dei står på den offentlege nettsida.')
+    from sideeditor import build_page_editors
+    build_page_editors(page)
