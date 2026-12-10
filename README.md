@@ -49,6 +49,27 @@ Unntaket er den opne visingsskissa, som ikkje har nokon lagringsfunksjon.
 
 ## Øvingar og semester
 
+### Hausten 2026 i førehandsvisinga
+
+`innhald/haust-2026.json` er felles datakjelde for kalenderen, gruppesidene og
+semesterlista i redaksjonsskissa. Ho har 90 oppføringar: 17 frå den datofesta planen
+for Folkedans for alle (inkludert helgekurset 26.–27. september), 63 frå vekeplanane
+for dei fire andre faste gruppene, og 10 uttrykkeleg autoriserte dømedatoar for
+Finnskogpolslaget og Søndansen. To av oppføringane frå vekeplanane viser inga øving.
+
+Grunnkurset startar 19. august og har inga øving 26. august. BULder og brak startar
+25. august og har inga øving i skuleferiane; 29. september er teken ut som haustferie
+i Oslo. Der kjelda berre gir ein vekedag, er datoar utleidde fram til 1./2. desember,
+med start 18./19. august for Songdansgruppa og Open sal. Desse grensene og eventuelle
+andre unntak er ikkje historisk stadfesta og er merkte i kalenderen. Dømedatoane har
+ikkje klokkeslett. Kjeldetilvisingar og datogrunnlag ligg i JSON-fila.
+
+Kalenderen kan filtrerast på gruppe og månad. Programmet er òg tilgjengeleg utan
+JavaScript. Redaksjonsskissa viser dei same dataa og ei eiga vising for kvar øving,
+men har framleis inga lagring. `verktoy/kalender.py` lagar felles kalenderinnhald.
+
+### Vanleg semesteroppsett
+
 - BULder og brak: tysdag 17:30–19:00.
 - Songdansgruppa: tysdag 18:00–19:30.
 - Folkedans for alle: tysdag 19:30–21:30.

@@ -2,6 +2,8 @@
 from pathlib import Path
 from html import escape
 import json
+import hashlib
+from kalender import EVENTS, NAMES, filters, event_list, source_notes
 
 ROOT = Path(__file__).resolve().parents[1]
 PENPOT = json.loads((ROOT / 'innhald/penpot-tekstar.json').read_text())
@@ -22,6 +24,10 @@ GROUPS = [
 NAV = [('ovingar/', 'Kalender'), ('om/', 'Om oss'), ('bli-med/', 'Bli med'), ('medlemmar/', 'For medlemmar'), ('arkiv/', 'Arkiv'), ('kontakt/', 'Kontakt')]
 
 
+def asset_url(prefix, name):
+    digest = hashlib.sha256((ROOT / 'assets' / name).read_bytes()).hexdigest()[:12]
+    return f'{prefix}assets/{name}?v={digest}'
+
 def write_page(route, title, content):
     depth = len(Path(route).parts) if route else 0
     prefix = '../' * depth or './'
@@ -32,7 +38,7 @@ def write_page(route, title, content):
 <title>{escape(title)} · Leikarringen i BUL Oslo</title>
 <meta name="description" content="Folkedans, songdans og danseglede i Leikarringen i BUL Oslo. Finn øvingstider og gruppa som passar for deg.">
 <meta name="robots" content="noindex"><link rel="icon" href="{prefix}assets/logo.svg" type="image/svg+xml">
-<link rel="stylesheet" href="{prefix}assets/site.css"><script src="{prefix}assets/site.js" defer></script></head>
+<link rel="stylesheet" href="{asset_url(prefix, "site.css")}"><script src="{asset_url(prefix, "site.js")}" defer></script></head>
 <body><a class="skip" href="#innhald">Hopp til innhaldet</a>
 <div class="bul"><div class="wrap"><a href="https://www.bul.no/">← Til BUL Oslo<span class="long"> / Bondeungdomslaget i Oslo</span></a></div></div>
 <div class="preview"><div class="wrap">Førehandsvising av ny nettstad · <a href="{BUL}">Sjå den noverande nettsida</a></div></div>
@@ -54,15 +60,17 @@ def photo():
 
 
 write_page('', 'Velkomen', f'''<section class="hero"><div><div class="hero-copy"><p class="eyebrow">Folkedans midt i Oslo</p><h1>Dans folkedans med oss!</h1><p class="lead">Me dansar, syng og lærer saman. Her er det plass til nye og røynde dansarar.</p></div><div class="actions"><a class="button" href="ovingar/">Finn ei øving</a><a class="button secondary" href="bli-med/">Ny hos oss?</a></div></div>{photo()}</section>
-<section><h2>{penpot_text("framside_ovingar")}</h2><p class="muted">{penpot_text("semester")}</p>{schedule()}<div class="actions"><a class="button" href="ovingar/">Sjå øvingsoversikta</a></div><p class="muted">Tidene er den faste vekeplanen. Sjå gjeldande semesterplan hos BUL for datoar og endringar.</p></section>
+<section><h2>{penpot_text("framside_ovingar")}</h2><p class="muted">{penpot_text("semester")}</p>{schedule()}<div class="actions"><a class="button" href="ovingar/">Sjå kalenderen</a></div><p class="muted">Tidene er den faste vekeplanen. I kalenderen finn du haustprogrammet for 2026 med datoar, tema og merknader.</p></section>
 <section class="columns"><div><h3><a href="medlemmar/">For medlemmar →</a></h3><p>Årsmøte, dokument og utlån.</p></div><div><h3><a href="medlemsfordelar/">Medlemsfordelar →</a></h3><p>Rabattar, kurs og opplevingar gjennom Noregs Ungdomslag.</p></div><div><h3><a href="arkiv/">Film og bilete →</a></h3><p>Opplev dansen og fellesskapet.</p></div></section>''')
 
-options = ''.join(f'<option value="{slug}">{name}</option>' for slug, name, *_ in GROUPS)
-write_page('ovingar', 'Øvingar', f'''<p class="eyebrow">Øvingar</p><h1>Finn di neste øving</h1><p class="lead">{penpot_text("ovingar_innleiing")}</p><div class="filters"><label>Vel gruppe<select data-group-filter><option value="alle">Alle grupper</option>{options}</select></label></div><p class="muted" data-count aria-live="polite">Viser 5 grupper</p>{schedule()}<div class="panel"><h2>Når er det øving?</h2><p>Me øver kvar veke frå januar til byrjinga av juni og frå slutten av august til byrjinga av desember. Feriar og andre unntak kan gi endringar.</p><p><a href="{BUL}">Sjå gjeldande semesterplan og tema hos BUL ↗</a></p></div>''')
+write_page('ovingar', 'Kalender · Hausten 2026', f'''<p class="eyebrow">Kalender · semesterarkiv</p><h1>Hausten 2026</h1><p class="lead">{penpot_text("ovingar_innleiing")}</p><div class="notice">Dette er haustprogrammet for 2026. Finnskogpolslaget og Søndansen har <strong>dømedatoar</strong>. For dei andre gruppene skil me mellom publiserte datoar og datoar utleidde frå vekeplanen.</div>{filters()}{event_list()}{source_notes()}''')
 
 for slug, name, day, time, description in GROUPS:
     group_intro = penpot_text("leikarring_forklaring").split("</p><p>")[0] if slug == "folkedans-for-alle" else escape(description)
-    write_page('ovingar/' + slug, name, f'''<a class="back" href="@@ovingar/">← Alle øvingane</a><p class="eyebrow">Øvingar</p><h1>{name}</h1><p class="lead">{day} {time}</p><div class="two-columns"><section><h2>Kom og dans med oss</h2><p>{group_intro}</p><p>Vårsemesteret går frå januar til byrjinga av juni. Haustsemesteret går frå slutten av august til byrjinga av desember.</p><p><a href="{BUL}">Sjå gjeldande semesterplan, øvingsstad og tema hos BUL ↗</a></p></section><aside class="panel"><h2>Før du kjem</h2><p><strong>Tid:</strong> {day.lower()} {time}</p><p><strong>Stad og datoar:</strong> Sjå semesterplanen hos BUL.</p><a class="button" href="@@bli-med/">Pris og innmelding</a></aside></div>''')
+    write_page('ovingar/' + slug, name, f'''<a class="back" href="@@ovingar/">← Alle øvingane</a><p class="eyebrow">Øvingar</p><h1>{name}</h1><p class="lead">{day} {time}</p><div class="two-columns"><section><h2>Kom og dans med oss</h2><p>{group_intro}</p><p>Vårsemesteret går frå januar til byrjinga av juni. Haustsemesteret går frå slutten av august til byrjinga av desember.</p><p><a href="@@ovingar/">Sjå heile haustprogrammet for 2026 →</a></p></section><aside class="panel"><h2>Før du kjem</h2><p><strong>Tid:</strong> {day.lower()} {time}</p><p><strong>Stad og datoar:</strong> Sjå semesterplanen hos BUL.</p><a class="button" href="@@bli-med/">Pris og innmelding</a></aside></div><section><h2>Hausten 2026</h2><p class="muted">Historisk semesterplan. Datoar merkte «Frå vekeplanen» må kontrollerast mot eventuelle endringar i Spond.</p>{filters(slug)}{event_list(slug)}{source_notes()}</section>''')
+
+for slug, name, day in [('finnskogpolslaget', 'Finnskogpolslaget', 'onsdag'), ('sondansen', 'Søndansen', 'sundag')]:
+    write_page('ovingar/' + slug, name, f'''<a class="back" href="@@ovingar/">← Kalenderen</a><p class="eyebrow">Månadlege øvingar</p><h1>{name}</h1><p class="lead">Éin {day} i månaden.</p><div class="notice">Datoane nedanfor er døme for å vise korleis ei månadleg øving kan sjå ut i kalenderen. Dei er ikkje historisk stadfesta. Klokkeslett er ikkje fastsette.</div>{filters(slug)}{event_list(slug)}''')
 
 write_page('om', 'Om oss', f'''<p class="eyebrow">Om oss</p><h1>Kva er ein leikarring?</h1><p class="lead">Eit fellesskap for dans, song, musikk og tradisjonar.</p><div class="two-columns"><div><h2>Folkedans for fleire</h2><p>Ein leikarring er ei gruppe som møtest for å danse folkedans. Hos oss kan du lære og danse saman med andre, anten du er ny eller har dansa lenge.</p><p>Me dansar det meste av norsk folkedans: runddans (gammaldans), turdansar, bygdedans og songdans, men òg 1900-talsdansar som swing og tango.</p><p>Du treng ikkje melde ifrå før ei vanleg øving – det er berre å møte opp. Sjå kalenderen for tidspunkt.</p><p>I tillegg til øvingane arrangerer me dansekveldar og deltek på kappleik, mellom anna Oslokappleiken og Landskappleiken.</p><section><h2>Ein del av BUL Oslo</h2><p>Leikarringen er eit særlag i Bondeungdomslaget i Oslo. Medlemskap og innmelding høyrer til BUL.</p><a class="button secondary" href="https://www.bul.no/">Les om BUL Oslo ↗</a></section></div>{photo()}</div>''')
 
@@ -79,9 +87,9 @@ reduced_prices = '<dl class="reduced-prices">' + ''.join(
     f'<div><dt>{escape(category)}</dt><dd>{amount}<span> kr</span></dd></div>'
     for category, amount in prices['etter_1_juli']
 ) + '</dl>'
-location = '''<section class="find-us" id="finn-fram" aria-labelledby="finn-fram-tittel"><div class="location-address"><p class="eyebrow">Her held me til</p><h2 id="finn-fram-tittel">Finn fram til BUL</h2><address><strong>BUL Oslo · Rosenkrantz’ gate 8</strong><br>0159 Oslo</address><p>Me øver hos Bondeungdomslaget i Oslo. Sjå informasjonen for øvinga di om kva sal de skal vere i.</p><a class="button" href="https://www.google.com/maps/search/?api=1&amp;query=Rosenkrantz%27+gate+8%2C+Oslo">Opne adressa i kart ↗</a></div><div class="location-travel"><h3>Slik kjem du deg hit</h3><p><strong>Med T-bane:</strong> Gå av på Stortinget eller Nationaltheatret og gå vidare til Rosenkrantz’ gate 8.</p><p><strong>Med tog:</strong> Gå av på Nationaltheatret. Derfrå er det gangavstand til BUL.</p><p><strong>Til fots:</strong> Adressa ligg i Oslo sentrum, ved Bondeheimen og Kaffistova.</p><a href="https://ruter.no/">Planlegg reisa hos Ruter ↗</a></div></section>'''
+location = '''<aside class="find-us" id="finn-fram" aria-labelledby="finn-fram-tittel"><p class="eyebrow">Her dansar me</p><h2 id="finn-fram-tittel">Rosenkrantz’ gate 8</h2><address>BUL Oslo · 0159 Oslo</address><p class="location-hint">Midt i sentrum, ved Bondeheimen og Kaffistova.</p><div class="location-links"><a href="https://www.google.com/maps/search/?api=1&amp;query=Rosenkrantz%27+gate+8%2C+Oslo">Opne i kart ↗</a><a href="https://ruter.no/">Finn reisa hos Ruter ↗</a></div><div class="travel-short"><p><strong>T-bane</strong> Stortinget eller Nationaltheatret</p><p><strong>Tog</strong> Nationaltheatret</p></div><details class="travel-details"><summary>Meir om å finne fram</summary><p>Frå stasjonen går du til Rosenkrantz’ gate 8. Kartlenkja viser adressa. Sjå informasjonen for øvinga di om kva sal de skal vere i.</p></details></aside>'''
 
-write_page('bli-med', 'Bli med', f'''<div class="membership-intro"><p class="eyebrow">Bli med</p><h1>Du er velkomen i ringen.</h1><p class="lead">Møt opp på ei øving i Rosenkrantz’ gate 8. Med medlemskap går du gratis på alle øvingane.</p><div class="actions"><a class="button" href="{escape(prices['innmelding'], quote=True)}">Meld deg inn ↗</a><a class="button secondary" href="#finn-fram">Finn fram til oss ↓</a></div></div>{location}
+write_page('bli-med', 'Bli med', f'''<div class="membership-welcome"><div class="membership-intro"><p class="eyebrow">Bli med</p><h1>Du er velkomen i ringen.</h1><p class="lead">Møt opp på ei øving i Rosenkrantz’ gate 8. Med medlemskap går du gratis på alle øvingane.</p><div class="actions"><a class="button" href="{escape(prices['innmelding'], quote=True)}">Meld deg inn ↗</a><a class="button secondary" href="#arsprisar">Sjå prisane ↓</a></div></div>{location}</div>
 <section class="membership-prices" aria-labelledby="arsprisar"><div class="price-heading"><h2 id="arsprisar">Medlemskap</h2><p class="muted">Medlemskontingent per kalenderår</p></div>{price_cards(prices['arsprisar'])}<div class="included"><span aria-hidden="true">✓</span><p>Alle øvingane er inkluderte. Du kan òg bli med på andre aktivitetar gjennom året.</p></div></section>
 <section class="reduced-price-band" aria-labelledby="haustprisar"><div><p class="eyebrow">For nye medlemmar</p><h2 id="haustprisar">Blir du med etter 1. juli?</h2><p>Då betaler du redusert kontingent for resten av året.</p></div>{reduced_prices}</section>
 <section class="trial-price" aria-labelledby="provetittel"><div><h2 id="provetittel">Vil du prøve ei øving først?</h2><p>Du kan vere med utan å melde deg inn.</p></div><p class="trial-amount">{prices['utan_medlemskap']}<span> kr <small>/ øving</small></span></p></section>
