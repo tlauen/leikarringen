@@ -1,0 +1,56 @@
+[
+  {
+    "id": "kom-inn-i-ringen",
+    "tittel": "Kom inn i ringen",
+    "tekst": "Kom inn i ringen, gje handa di hit,\nme finn oss ein rytme og følgjer eit steg.\nHer er det plass til ein dansar til,\nog ringen blir større når du blir med.\n\nSyng over golvet, lat tonen gå,\nfrå hand og til hand gjennom heile vår ring.\nMe lærer i lag og me prøver på nytt,\nså finn me vår dans og vår song i lag.",
+    "omtale": "Ny dømetekst og ein enkel instrumentalmelodi laga til prototypen. Dette er ikkje ein tradisjonell song eller eit opptak av Leikarringen.",
+    "lydfil": "assets/lyd/domemelodi.wav",
+    "soundcloud": "",
+    "dome": true
+  },
+  {
+    "id": "bind-deg-ein-blomekrans",
+    "tittel": "Bind deg ein blomekrans",
+    "tekst": "",
+    "omtale": "Opptak frå songdanssida til Leikarringen. Songtekst er ikkje lagd inn.",
+    "lydfil": "",
+    "soundcloud": "https://soundcloud.com/tlauen/bind-deg-ein-blomekrans",
+    "dome": false
+  },
+  {
+    "id": "lars-lenkelifot",
+    "tittel": "Lars Lenkelifot",
+    "tekst": "",
+    "omtale": "Opptak frå songdanssida til Leikarringen. Songtekst er ikkje lagd inn.",
+    "lydfil": "",
+    "soundcloud": "https://soundcloud.com/tlauen/lars-lenkelifot",
+    "dome": false
+  },
+  {
+    "id": "noringen",
+    "tittel": "Nøringen",
+    "tekst": "",
+    "omtale": "Opptak frå songdanssida til Leikarringen. Songtekst er ikkje lagd inn.",
+    "lydfil": "",
+    "soundcloud": "https://soundcloud.com/tlauen/noringen",
+    "dome": false
+  },
+  {
+    "id": "e-gjekk-me-opp-te-saeterli",
+    "tittel": "E gjekk me opp til sæterli",
+    "tekst": "",
+    "omtale": "Opptak frå songdanssida til Leikarringen. Songtekst er ikkje lagd inn.",
+    "lydfil": "",
+    "soundcloud": "https://soundcloud.com/tlauen/e-gjekk-me-opp-te-saeterli",
+    "dome": false
+  },
+  {
+    "id": "e-tenkjer-sa-tidt",
+    "tittel": "E tenkjer så tidt",
+    "tekst": "",
+    "omtale": "Opptak frå songdanssida til Leikarringen. Songtekst er ikkje lagd inn.",
+    "lydfil": "",
+    "soundcloud": "https://soundcloud.com/tlauen/e-tenkjer-sa-tidt",
+    "dome": false
+  }
+]

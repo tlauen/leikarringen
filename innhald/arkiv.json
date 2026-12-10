@@ -1,0 +1,38 @@
+[
+  {
+    "type": "YouTube-video",
+    "tittel": "Rugen frå Søgne",
+    "ar": 2022,
+    "omtale": "Leikarringen dansar Rugen frå Søgne.",
+    "kreditering": "Thor Hauknes, Kulturfotografen AS",
+    "media_id": "fYCDx91giEE",
+    "lenkje": "https://www.youtube.com/watch?v=fYCDx91giEE"
+  },
+  {
+    "type": "Flickr-bilete",
+    "tittel": "Leikfest 2025",
+    "alt": "Dansarar løftar armane i ein stor ring",
+    "fil": "assets/leikfest-2025.jpg",
+    "lenkje": "https://www.flickr.com/photos/leikarringen/54901411698/",
+    "ar": 2025,
+    "kreditering": "Leikarringen sitt Flickr-arkiv"
+  },
+  {
+    "type": "Flickr-bilete",
+    "tittel": "Musikk og dans på Leikfest 2025",
+    "alt": "Ein spelemann spelar medan eit par dansar i salen",
+    "fil": "assets/bilete/leikfest-musikk.jpg",
+    "lenkje": "https://www.flickr.com/photos/leikarringen/54901179426/",
+    "ar": 2025,
+    "kreditering": "Leikarringen sitt Flickr-arkiv"
+  },
+  {
+    "type": "Flickr-bilete",
+    "tittel": "Ringen på Leikfest 2025",
+    "alt": "Dansarar samla i ein ring i teatersalen",
+    "fil": "assets/bilete/leikfest-ring.jpg",
+    "lenkje": "https://www.flickr.com/photos/leikarringen/54901411703/",
+    "ar": 2025,
+    "kreditering": "Leikarringen sitt Flickr-arkiv"
+  }
+]

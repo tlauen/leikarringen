@@ -5,6 +5,7 @@ import json
 import hashlib
 from kalender import SEMESTER, EVENTS, NAMES, date_label, time_label
 from planleggingsark import build_planner
+from redaksjonsinnhald import build_editor_content
 
 ROOT = Path(__file__).resolve().parents[1]
 NAV = [('','Oversikt'),('ovingar/','Øvingar og semester'),('grupper/','Grupper'),('sider/','Sider'),('prisar/','Prisar og innmelding'),('dokument/','Medlemsdokument'),('utlan/','Utlån'),('arkiv/','Film og bilete'),('songdans/','Songdans'),('kontakt/','Styret og kontakt')]
@@ -73,26 +74,16 @@ page('oving','Rediger øving','Folkedans for alle · 12. januar 2027 · eksempel
 
 page('avlys','Avlys ei øving','Døme: Folkedans for alle · 12. januar 2027.',f'''<a class="back" href="@@oving/">← Tilbake til øvinga</a><div class="box"><h2>Gi dansarane ei forklaring</h2>{field('Grunn til avlysing','','textarea','Forklaringa skal bli synleg saman med datoen i semesterplanen.')}<fieldset><legend>Kva gjeld avlysinga?</legend><label class="choice"><input type="radio" name="omfang" checked>Berre denne øvinga</label><label class="choice"><input type="radio" name="omfang">Denne og seinare øvingar</label></fieldset><p>Datoen skal bli ståande i oversikta med status «Avlyst».</p>{disabled('Stadfest avlysing')}</div>''',active='ovingar/')
 
-possible_groups = '<li><a href="@@rytme-finnskog/">Finnskogpolslaget →</a><small>Éin onsdag i månaden · datoar og klokkeslett må veljast</small></li><li><a href="@@rytme-sondans/">Søndansen →</a><small>Éin sundag i månaden · datoar og klokkeslett må veljast</small></li>'
-group_list=''.join(f'<li><a href="@@ny-gruppe/">{n} →</a><small>{d} {t}</small></li>' for n,d,t in GROUPS)
-page('grupper','Grupper','Faste tider og standardinformasjon blir brukte når semesteret blir oppretta.',f'<a class="button" href="@@ny-gruppe/">+ Ny gruppe</a><ul class="record-list">{group_list}</ul><h2>Moglege tillegg</h2><ul class="record-list">{possible_groups}</ul>')
 page('ny-gruppe','Ny gruppe','Døme på korleis ein ny aktivitet kan leggjast til.',f'''<div class="box">{field('Namn','Kjellarstova Spelemannslag')}{field('Omtale','','textarea')}<div class="field-grid">{field('Vekedag','Torsdag|Måndag|Tysdag|Onsdag|Fredag|Laurdag|Sundag','select')}{field('Frå klokka','','time')}{field('Til klokka','','time')}</div>{field('Fast øvingsstad')}{field('Kontakt')}{field('Status','Utkast|Aktiv|Sett på pause','select')}<p class="field-help">Dette er eit døme på ei mogleg framtidig gruppe. Tidspunkt er ikkje avklart.</p>{disabled('Lagre gruppe')}</div>''',active='grupper/')
 
-page('sider','Sider','Rediger innhaldet med vanleg tekst og tydelege felt.',f'''<div class="box">{field('Vel side','Om oss|Bli med|Medlemsfordelar|For medlemmar|Kontakt','select')}{field('Tittel','Kva er ein leikarring?')}<p><strong>Tekst</strong></p><div class="editor-tools" aria-label="Vising av formateringsverktøy">Feit Kursiv Overskrift Lenke Punktliste</div>{field('Sideinnhald','Ein leikarring er ei gruppe som møtest for å danse folkedans. Hos oss kan du lære og danse saman med andre, anten du er ny eller har dansa lenge.','textarea')}<div class="actions">{disabled('+ Bilete eller vedlegg')}{disabled('Førehandsvis endringar')}</div></div><div class="toolbar">{disabled('Lagre utkast')}{disabled('Sjå over og publiser')}</div>''')
 prices = json.loads((ROOT / 'innhald/prisar.json').read_text())
 annual_fields = ''.join(field(category+' · kroner', str(amount), 'number') for category, amount in prices['arsprisar'])
 autumn_fields = ''.join(field(category+' · kroner', str(amount), 'number') for category, amount in prices['etter_1_juli'])
 page('prisar', 'Prisar og innmelding', 'Gjeldande opplysningar frå Leikarringen si medlemsside hos BUL.', f'''<div class="box"><h2>Medlemskap per kalenderår</h2><div class="field-grid">{annual_fields}</div></div><div class="box"><h2>Nye medlemmar etter 1. juli</h2><p>Redusert kontingent for resten av inneverande år.</p><div class="field-grid">{autumn_fields}</div></div><div class="box"><h2>Øving utan medlemskap</h2>{field('Pris i kroner', str(prices['utan_medlemskap']), 'number')}<p>Medlemmar går gratis på alle øvingar.</p></div><div class="box"><h2>Innmelding</h2>{field('Innmeldingslenkje', prices['innmelding'], 'url')}<p><a href="{prices['kjelde']}">Kjelde: Leikarringen si medlemsside hos BUL ↗</a></p><p class="field-help">Kontrollert 10. desember 2026. Prisar og innmeldingslenkje blir henta frå same innhaldsfil som den offentlege sida. Endringar i denne skissa blir ikkje lagra.</p></div>{disabled('Lagre prisar')}''', active='prisar/')
 
 
-def content_page(route,title,sub,fields,extra=''):
-    page(route,title,sub,f'<div class="box">{fields}{extra}</div><div class="toolbar">{disabled("Lagre utkast")}{disabled("Sjå over og publiser")}</div>')
+build_editor_content(page, field, disabled)
 
-content_page('dokument','Medlemsdokument','Årsmøtepapir, referat og protokollar. Dokumenta skal vere opne for alle.',field('Tittel','Årsmøtepapir (døme)')+'<div class="field-grid">'+field('År','2027','number')+field('Dokumenttype','Innkalling|Sakspapir|Referat|Protokoll|Årsmelding','select')+field('Møtedato','','date')+'</div>'+field('Kort omtale','','textarea'),'<p><strong>PDF eller anna vedlegg</strong></p>'+disabled('Last opp dokument')+'<p class="field-help">Ingen dokument er lasta opp i denne visingsskissa.</p>')
-content_page('utlan','Utlån','Gjer det lett å finne ut kva laget har og korleis ein kan låne det.',field('Namn på gjenstand')+field('Omtale','','textarea')+field('Lånevilkår og framgangsmåte','','textarea')+field('Kontaktperson')+field('Kontaktinformasjon')+field('Status','Til utlån|Mellombels utilgjengeleg','select'),disabled('Legg til bilete'))
-content_page('arkiv','Film og bilete','Legg inn lenkjer til filmar og album, med kreditering.',field('Type','Flickr-album|YouTube-video','select')+field('Tittel','Leikfest 2025')+field('Lenkje','https://www.flickr.com/photos/leikarringen/','url')+field('År','2025','number')+field('Omtale','','textarea')+field('Fotograf / filmskapar','','text','Bruk namnet som er oppgjeve i kjelda. Ikkje fyll inn ein ukjend fotograf.')+field('Alternativ tekst','Dansarar held kvarandre i hendene i ein stor ring.'),'<img class="thumb" src="@@../assets/leikfest-2025.jpg" alt="Dansarar i ring på Leikfest 2025"><p class="field-help">Biletdøme frå Leikarringen sitt Flickr-arkiv.</p>')
-content_page('songdans','Songdanstekst og lyd','Samle teksten, melodien og kjeldene i same oppføring.',field('Songtittel')+field('Songdanstekst','','textarea')+field('Kjelde og merknader','','textarea')+field('Lenkje til SoundCloud-opptak','','url')+field('Utøvar og kreditering'))
-content_page('kontakt','Styret og kontakt','Namn og kontaktinformasjon er ikkje fylte inn i skissa.',field('Verv','Leiar|Nestleiar|Styremedlem|Varamedlem|Anna','select')+field('Namn')+field('E-postadresse','','email')+field('Telefon','','tel')+field('Ansvarsområde')+field('Rekkjefølgje','1','number'))
 def rhythm_page(route, group, day, monthly=False):
     """Skisse av rytmeval; ingen datoar blir genererte eller lagra."""
     choices = ['Kvar veke', 'Annakvar veke', 'Éin gong i månaden', 'Tre av fire veker', 'Fritt valde datoar']

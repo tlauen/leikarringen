@@ -1,0 +1,42 @@
+{
+  "epost": "leikarringen@bul.no",
+  "dome": true,
+  "styret": [
+    {
+      "verv": "Leiar",
+      "namn": "Kari Dømesen",
+      "ansvar": "Overordna spørsmål om laget",
+      "epost": "leiar@example.invalid"
+    },
+    {
+      "verv": "Nestleiar",
+      "namn": "Ola Eksempel",
+      "ansvar": "Øvingar og aktivitet",
+      "epost": "nestleiar@example.invalid"
+    },
+    {
+      "verv": "Kasserar",
+      "namn": "Ingrid Dømesen",
+      "ansvar": "Medlemskap og kontingent",
+      "epost": "kasserar@example.invalid"
+    },
+    {
+      "verv": "Styremedlem",
+      "namn": "Per Eksempel",
+      "ansvar": "Arrangement og dugnad",
+      "epost": "styret@example.invalid"
+    },
+    {
+      "verv": "Styremedlem",
+      "namn": "Liv Dømesen",
+      "ansvar": "Informasjon og arkiv",
+      "epost": "informasjon@example.invalid"
+    },
+    {
+      "verv": "Varamedlem",
+      "namn": "Jon Eksempel",
+      "ansvar": "Vara for styret",
+      "epost": "vara@example.invalid"
+    }
+  ]
+}

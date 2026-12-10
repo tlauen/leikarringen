@@ -167,3 +167,20 @@ Nettstaden skal ha ei tydeleg lenkje tilbake til BUL øvst.
 
 Før innhaldet blir publisert må faktiske kontingentsatsar, øvingsstader, kontaktpersonar,
 utlånsutstyr, arkivlenkjer og krediteringar leggjast inn og kontrollerast.
+
+## Samsvar mellom nettstad og redaksjon
+
+Dokument, utlån og grupper blir viste frå dei same JSON-filene i `innhald/`.
+Songtekstar og lydopptak ligg i `songdans.json`, film og bilete i `arkiv.json`,
+og fellesadresse og døme-styre i `kontakt.json`. Begge visingane les desse
+filene; det finst ikkje eigne eksempeloppføringar for redaksjonspanelet.
+Semesterarket startar med dei offentlege verdiane, også eit tomt musikarfelt
+når ingen musikar er oppgitt. Interne avtalar er framleis oppdikta.
+
+`verktoy/redaksjonsinnhald.py` lagar oversikter og redigeringsfelt for alle
+oppføringane, med lenkjer til offentleg vising og dei faktiske PDF-/lydfilene.
+Under «Sider» blir tekstane henta frå den bygde offentlege HTML-en. Desse
+sidene har framleis oppsettet sitt i byggjeskripta; tekstuttrekket er berre ei
+redigeringsskisse utan lagring. Bygg alltid nettsida før redaksjonen med dei
+to kommandoane ovanfor. Endringar i skrivefelta blir ikkje synkroniserte eller
+lagra; samsvaret gjeld startinnhaldet i prototypen.

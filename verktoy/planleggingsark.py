@@ -13,7 +13,7 @@ def build_planner(events, names):
         short_date = '.'.join(reversed(event['dato'].split('-')))
         if event['sluttdato'] != event['dato']:
             short_date = event['dato'][-2:] + '–' + '.'.join(reversed(event['sluttdato'].split('-')))
-        values = [short_date, event['tema'], event['instruktor'], f'Dømemusikar {index % 3 + 1}', 'Døme: avtale A', f'Dømeansvarleg {index % 4 + 1}', '', event['omtale']]
+        values = [short_date, event['tema'], event['instruktor'], event.get('musikar', ''), 'Døme: avtale A', f'Dømeansvarleg {index % 4 + 1}', '', event['omtale']]
         fields = [('dato', 'Dato'), ('tema', 'Tema'), ('instruktor', 'Instruktør'), ('musikar', 'Musikar'), ('honorar', 'Avtalt honorar'), ('ansvar', 'Styreansvar'), ('kommentar', 'Kommentar'), ('omtale', 'Skildring')]
         cells = []
         for (key, label), value in zip(fields, values):
@@ -31,7 +31,7 @@ def build_planner(events, names):
 
     headings = ''.join(f'<th scope="col">{title}<small>{"Internt" if private else "Offentleg"}</small></th>' for title, private in [('Dato',False),('Tema',False),('Instruktør',False),('Musikar',False),('Avtalt honorar',True),('Styreansvar',True),('Kommentar',True),('Skildring',False)])
     return f'''<div class="planner" data-planner>
-<div class="plan-explanation"><strong>Arbeidsark med døme på interne avtalar.</strong><p>Honorar, styreansvar, musikaravtalar og kommentarar er oppdikta i denne opne prototypen. Du kan prøve redigering og publiseringsstega, men ingenting blir lagra eller sendt til nettsida.</p></div>
+<div class="plan-explanation"><strong>Arbeidsark med døme på interne avtalar.</strong><p>Honorar, styreansvar, avtalestatus og kommentarar er oppdikta i denne opne prototypen. Du kan prøve redigering og publiseringsstega, men ingenting blir lagra eller sendt til nettsida.</p></div>
 <div class="planner-filters"><label>Gruppe<select aria-label="Gruppe" data-plan-group><option value="alle">Alle grupper</option>{options}</select></label><label>Avtalestatus<select aria-label="Avtalestatus" data-plan-status-filter><option value="alle">Alle statusar</option><option value="ready">Klart</option><option value="pending">Avtalar pågår</option><option value="followup">Treng oppfølging</option><option value="pause">Inga øving</option></select></label></div>
 <div class="planner-tabs" role="tablist" aria-label="Vising av semesterplanen"><button role="tab" aria-selected="true" aria-controls="plan-work" id="tab-work" data-plan-tab="work">Arbeidsark</button><button role="tab" aria-selected="false" aria-controls="plan-public" id="tab-public" data-plan-tab="public">Offentleg førehandsvising</button></div>
 <div id="plan-work" role="tabpanel" aria-labelledby="tab-work"><div class="plan-toolbar"><p data-plan-count aria-live="polite"></p><div><button type="button" class="button secondary" data-select-ready>Vel klare rader</button><button type="button" class="button secondary" data-clear-selection>Fjern val</button></div></div><p class="plan-help">Skriv rett i cellene. Tab går bortover, Enter går nedover. Alt+Enter gir linjeskift. Du kan lime inn fleire celler frå Excel. Skriveendringar blir ikkje borte når du filtrerer.</p>
