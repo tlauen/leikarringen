@@ -367,5 +367,28 @@ if (planner) {
     if (visible[index]) field(visible[index], input.dataset.planField).focus();
   });
 
+  const expandButton = planner.querySelector('[data-plan-expand]');
+  let scrollBeforeFullpage = 0;
+  function setFullpage(expanded, updateAddress = true) {
+    if (expanded && !document.body.classList.contains('planner-fullpage')) scrollBeforeFullpage = window.scrollY;
+    document.body.classList.toggle('planner-fullpage', expanded);
+    expandButton.setAttribute('aria-pressed', String(expanded));
+    expandButton.textContent = expanded ? '← Vanleg vising' : 'Opne fullsidevising ↗';
+    if (updateAddress) {
+      const address = new URL(location.href);
+      if (expanded) address.searchParams.set('vising', 'fullside'); else address.searchParams.delete('vising');
+      history.replaceState(null, '', address);
+    }
+    if (expanded) { window.scrollTo(0, 0);planner.querySelector('.plan-sheet-scroll').scrollLeft = 0; }
+    else requestAnimationFrame(() => window.scrollTo(0, scrollBeforeFullpage));
+  }
+  expandButton.addEventListener('click', () => setFullpage(expandButton.getAttribute('aria-pressed') !== 'true'));
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && document.body.classList.contains('planner-fullpage') && !planner.querySelector('dialog[open]')) {
+      setFullpage(false);expandButton.focus();
+    }
+  });
+  if (new URL(location.href).searchParams.get('vising') === 'fullside') setFullpage(true, false);
+
   filterRows();
 }

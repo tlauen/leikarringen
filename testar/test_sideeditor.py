@@ -39,6 +39,20 @@ class EditorTests(unittest.TestCase):
         calendar=next(module for module in page_modules('') if module['kind']=='collection')
         self.assertEqual(calendar['source_route'],'ovingar')
 
+    def test_module_library_uses_real_shared_content(self):
+        html=(ROOT/'redaksjon/sider/bli-med/index.html').read_text()
+        payload=html.split('<script type="application/json" id="page-editor-data">',1)[1].split('</script>',1)[0]
+        data=json.loads(payload)
+        sources={item['source_route']:item for item in data['collections']}
+        self.assertIn('prisar',sources)
+        self.assertIn('dokument',sources)
+        self.assertIn('arsmotepapir-2026.pdf',sources['dokument']['html'])
+        self.assertEqual(len(data['images']),3)
+        self.assertIn('data-undo-remove',html)
+        self.assertIn('data-module-position',html)
+        for image in data['images']:
+            self.assertTrue((ROOT/image['src']).is_file())
+
     def test_markdown_keeps_links_images_and_formatting(self):
         parser=PageTree('om')
         parser.feed('<main><h2>Hei</h2><p><strong>Feit</strong> og <a href="../kontakt/">kontakt</a>.</p><img src="../assets/logo.svg" alt="Logo"><ul><li>Ein</li><li>To</li></ul></main>')

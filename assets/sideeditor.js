@@ -6,6 +6,8 @@ if (pageData) {
   let selectedId = modules[0]?.id;
   let nextId = modules.length + 1;
   let dirty = false;
+  const removedModules = [];
+  let pickedKind = "text";
   const container = document.querySelector('[data-editor-modules]');
   const outline = document.querySelector('[data-module-outline]');
   const preview = document.querySelector('[data-editor-preview]');
@@ -32,6 +34,10 @@ if (pageData) {
 
   function moduleHTML(module) {
     if (module.hidden) return '';
+    if (module.kind === 'image') {
+      const image = module.image;
+      return clean(`<figure><img src="${escape(image.src)}" alt="${escape(image.alt)}"><figcaption>${escape(image.caption)}</figcaption></figure>`);
+    }
     if (!module.changed || module.kind === 'collection') return clean(module.html);
     const anchor = module.anchor ? ` id="${escape(module.anchor)}"` : '';
     if (module.kind === 'faq') {
@@ -42,7 +48,7 @@ if (pageData) {
   }
   function renderPreview() {
     const chosen = scope.value === 'page' ? modules : modules.filter(module => module.id === selectedId);
-    const body = chosen.map(moduleHTML).join('') || '<p>Modulen er skjult i denne prøva.</p>';
+    const body = chosen.map(moduleHTML).join('') || (modules.length ? '<p>Ingen synleg modul i dette utvalet.</p>' : '<p>Sida har ingen modular enno. Vel «Legg til modul» for å begynne.</p>');
     // Iframe utan script/same-origin-tilgang, og sanitering også av Markdown-HTML.
     const origin = location.origin;
     const csp = `default-src 'none'; style-src 'unsafe-inline' ${origin} https://fonts.googleapis.com; font-src ${origin} https://fonts.gstatic.com; img-src ${origin} data:; media-src ${origin}; base-uri ${origin}; form-action 'none'`;
@@ -103,6 +109,7 @@ if (pageData) {
   }
   function redrawOutline() {
     outline.replaceChildren();
+    if (!modules.length) outline.append(element('p', 'Ingen modular på sida.'));
     modules.forEach((module, index) => {
       const node = button(`${index + 1}. ${module.title}${module.hidden ? ' · skjult' : ''}`, () => {
         const panel = container.querySelector(`[data-module-id="${module.id}"]`);
@@ -118,22 +125,23 @@ if (pageData) {
   }
   function renderModules() {
     container.replaceChildren();
+    if (!modules.length) container.append(element('p', 'Sida er tom i denne prøva. Legg til ein modul eller angre fjerninga.', 'empty-modules'));
     modules.forEach((module, index) => {
       const panel = element('details', undefined, 'editor-module');
       panel.dataset.moduleId = module.id;
       panel.open = module.open ?? (index === 0);
       const summary = element('summary');
       const name = element('span', module.title);
-      const type = module.kind === 'collection' ? 'Frå felles innhald' : module.kind === 'faq' ? 'Spørsmål og svar' : 'Markdown';
+      const type = module.kind === 'collection' ? 'Frå felles innhald' : module.kind === 'faq' ? 'Spørsmål og svar' : module.kind === 'image' ? 'Bilete' : 'Markdown';
       summary.append(name, element('small', type));
       const body = element('div', undefined, 'editor-module-body');
       panel.append(summary, body);
       panel.addEventListener('toggle', () => {
         module.open = panel.open;
-        if (panel.open) selectModule(module);
       });
+      summary.addEventListener('click', () => selectModule(module));
       body.addEventListener('focusin', () => { if (selectedId !== module.id) selectModule(module); });
-      body.append(textField('Modulnamn (i redaksjonen)', module.title, value => {
+      body.append(textField(module.kind === 'faq' ? 'Overskrift på sida' : 'Modulnamn (i redaksjonen)', module.title, value => {
         module.title = value;
         name.textContent = value || 'Utan namn';
         redrawOutline();
@@ -146,6 +154,24 @@ if (pageData) {
         link.href = `../../${module.source_route}/`;
         link.target = '_blank'; link.rel = 'noopener';
         body.append(link);
+      } else if (module.kind === 'image') {
+        const label = element('label', undefined, 'editor-field');
+        label.append(element('span', 'Vel bilete frå arkivet'));
+        const select = element('select');
+        select.append(new Option('Bruk adressa i feltet nedanfor', ''));
+        original.images.forEach((image, i) => select.append(new Option(image.caption, String(i))));
+        const current = original.images.findIndex(image => image.src === module.image.src);
+        select.value = current < 0 ? '' : String(current);
+        select.addEventListener('change', () => {
+          if (select.value === '') return;
+          module.image = structuredClone(original.images[Number(select.value)]);
+          change(module);renderModules();
+        });
+        label.append(select);body.append(label);
+        [['Biletadresse', 'src'], ['Alternativ tekst', 'alt'], ['Bilettekst og kreditering', 'caption']].forEach(([label, key]) => {
+          body.append(textField(label, module.image[key], value => { module.image[key] = value;change(module); }));
+        });
+        body.append(element('p', 'Bruk eit bilete de har rett til å bruke, og ta vare på krediteringa. Alternativ tekst skal forklare det biletet viser.', 'editor-help'));
       } else if (module.kind === 'faq') {
         module.items.forEach((item, itemIndex) => {
           const faq = element('details', undefined, 'editor-faq');
@@ -186,12 +212,21 @@ if (pageData) {
         move.disabled = index + offset < 0 || index + offset >= modules.length;
         actions.append(move);
       });
-      actions.append(button(module.added ? 'Fjern modulen' : 'Nullstill modulen', () => {
-        if (module.added) modules = modules.filter(item => item !== module);
-        else modules[index] = structuredClone(original.modules.find(item => item.id === module.id));
+      if (!module.added) actions.append(button('Nullstill modulen', () => {
+        modules[index] = structuredClone(original.modules.find(item => item.id === module.id));
+        selectedId = module.id;markDirty();renderModules();renderPreview();
+      }, 'quiet-button'));
+      actions.append(button('Fjern modulen', () => {
+        removedModules.push({module: structuredClone(module), index});
+        modules.splice(index, 1);
         selectedId = modules[Math.min(index, modules.length - 1)]?.id;
         markDirty();renderModules();renderPreview();
-      }, 'quiet-button'));
+        const feedback = document.querySelector('[data-module-feedback]');
+        feedback.hidden = false;
+        document.querySelector('[data-module-feedback-text]').textContent = `«${module.title}» er fjerna frå sida.` + (module.kind === 'collection' ? ' Oppføringane i felles innhald blir ikkje sletta.' : '');
+        container.querySelector(`[data-module-id="${selectedId}"] summary`)?.focus();
+        if (!modules.length) document.querySelector('[data-add-module]').focus();
+      }, 'remove-module'));
       body.append(actions);
       container.append(panel);
     });
@@ -206,15 +241,62 @@ if (pageData) {
     renderPreview();
   }));
   scope.addEventListener('change', renderPreview);
+  const picker = document.querySelector('[data-module-picker]');
+  const position = document.querySelector('[data-module-position]');
+  const collectionSelect = document.querySelector('[data-collection-select]');
+  original.collections.forEach((collection, index) => collectionSelect.append(new Option(collection.title, String(index))));
   document.querySelector('[data-add-module]').addEventListener('click', () => {
-    const module = {id: `ny-${nextId++}`, title: 'Ny tekstmodul', kind: 'text', markdown: '## Ny overskrift\n\nSkriv teksten din her.', html: '', changed: true, added: true, open: true};
+    position.replaceChildren(new Option('Sist på sida', 'end'), new Option('Først på sida', 'start'));
+    modules.forEach((module, index) => position.append(new Option(`Etter ${index + 1}. ${module.title}`, module.id)));
+    position.value = selectedId || 'end';
+    pickedKind = 'text';
+    document.querySelectorAll('[data-module-kind]').forEach(control => control.setAttribute('aria-pressed', String(control.dataset.moduleKind === pickedKind)));
+    document.querySelector('[data-collection-choice]').hidden = true;
+    picker.showModal();
+  });
+  document.querySelectorAll('[data-module-kind]').forEach(control => control.addEventListener('click', () => {
+    pickedKind = control.dataset.moduleKind;
+    document.querySelectorAll('[data-module-kind]').forEach(item => item.setAttribute('aria-pressed', String(item === control)));
+    document.querySelector('[data-collection-choice]').hidden = pickedKind !== 'collection';
+  }));
+  document.querySelector('[data-cancel-module]').addEventListener('click', () => picker.close());
+  document.querySelector('[data-confirm-module]').addEventListener('click', () => {
+    const module = {id: `ny-${nextId++}`, kind: pickedKind, html: '', changed: true, added: true, open: true};
+    if (pickedKind === 'collection') {
+      Object.assign(module, structuredClone(original.collections[Number(collectionSelect.value)]));
+      // Ein innsett samlingsmodul får ikkje ID-ar som kolliderer med andre modular.
+      const template = document.createElement('template');template.innerHTML = clean(module.html);
+      template.content.querySelectorAll('[id]').forEach(node => node.removeAttribute('id'));
+      module.html = template.innerHTML;
+    } else if (pickedKind === 'faq') {
+      Object.assign(module, {title: 'Ofte stilte spørsmål', items: [{question:'Nytt spørsmål', answer:'Skriv svaret her.', open:true}]});
+    } else if (pickedKind === 'image') {
+      Object.assign(module, {title:'Bilete', image:structuredClone(original.images[0])});
+    } else {
+      Object.assign(module, {title:'Ny tekstmodul', markdown:'## Ny overskrift\n\nSkriv teksten din her.'});
+    }
+    const index = position.value === 'end' ? modules.length : position.value === 'start' ? 0 : modules.findIndex(item => item.id === position.value) + 1;
+    picker.close();
     if (document.querySelector('[data-editor-layout]').dataset.mode === 'preview') document.querySelector('[data-editor-mode=split]').click();
-    modules.push(module);selectedId = module.id;markDirty();renderModules();renderPreview();
-    container.lastElementChild.scrollIntoView({block: 'start', behavior: 'smooth'});
+    modules.splice(index, 0, module);selectedId = module.id;scope.value = 'module';
+    markDirty();renderModules();renderPreview();
+    const panel = container.querySelector(`[data-module-id="${module.id}"]`);
+    panel.scrollIntoView({block:'start', behavior:'smooth'});panel.querySelector('input,textarea')?.focus({preventScroll:true});
+  });
+  document.querySelector('[data-undo-remove]').addEventListener('click', () => {
+    const last = removedModules.pop();
+    if (!last) return;
+    modules.splice(Math.min(last.index, modules.length), 0, last.module);selectedId = last.module.id;
+    last.module.open = true;markDirty();renderModules();renderPreview();
+    document.querySelector('[data-module-feedback]').hidden = !removedModules.length;
+    if (removedModules.length) document.querySelector('[data-module-feedback-text]').textContent = 'Du kan òg angre den førre fjerninga.';
+    const panel = container.querySelector(`[data-module-id="${last.module.id}"]`);
+    panel.scrollIntoView({block:'start',behavior:'smooth'});panel.querySelector('summary').focus();
   });
   document.querySelector('[data-reset-page]').addEventListener('click', () => {
     if (dirty && !confirm('Nullstille alle endringane i denne prøva? Ingenting er lagra.')) return;
     modules = structuredClone(original.modules);selectedId = modules[0]?.id;dirty = false;
+    removedModules.length = 0;document.querySelector('[data-module-feedback]').hidden = true;
     document.querySelectorAll('[data-seo-title], [data-seo-description]').forEach(input => {
       input.value = input.defaultValue;input.dispatchEvent(new Event('input'));
     });

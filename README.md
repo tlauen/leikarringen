@@ -303,3 +303,27 @@ er framleis synleg i førehandsvisinga; berre synlegheitsvalet skjuler innhaldet
 blir reinsa før vising. Førehandsvisinga ligg i ein iframe utan script- eller
 same-origin-tilgang, med ei avgrensa innhaldspolicy. Ingen CDN er nødvendig for
 editorbiblioteka. Mediespelarar, filter og skjema er ikkje aktive i førehandsvisinga.
+
+### Legg til, fjern og angre modular
+
+«Legg til modul» opnar ein veljar med tekst (Markdown), spørsmål/svar, bilete
+og felles innhald. Vel plassering først, sist eller etter ein eksisterande modul.
+Biletmodulen brukar dei eksisterande arkivbileta og har felt for adresse,
+alternativ tekst og kreditering. Ingen fil blir lasta opp. Felles innhald blir
+henta frå dei same offentlege samlingsmodulane som editoren elles viser.
+
+Alle modular kan fjernast frå sideutkastet, også dei opphavlege samlingsmodulane.
+Dette slettar ikkje oppføringane i dokumentarkivet, prislista eller dei andre
+felles datakjeldene. «Angre siste fjerning» hentar tilbake modulen med dei lokale
+endringane og plasseringa han hadde då han vart fjerna. Fleire fjerningar kan
+angrast i omvend rekkjefølgje. Ei tom side kan fyllast opp att. Heile funksjonen
+er framleis ei prøve i nettlesarfana, utan permanent lagring.
+
+### Semesterarket i fullsidevising
+
+«Opne fullsidevising» under Øvingar og semester brukar heile arbeidsflata og
+skjuler sidemenyen. Filter, publisering og Spond-eksport ligg over arket. Det er
+same DOM og same tilstand, så innhald, filter, radval og publiseringsprøva blir
+tekne vare på når ein går inn og ut. «Vanleg vising» eller Escape går tilbake;
+Escape lukkar først ein eventuell open dialog. Ei direkte lenkje kan bruke
+`/redaksjon/ovingar/?vising=fullside`. Omlasting nullstiller framleis prøvedata.
