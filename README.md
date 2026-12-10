@@ -327,3 +327,8 @@ same DOM og same tilstand, så innhald, filter, radval og publiseringsprøva bli
 tekne vare på når ein går inn og ut. «Vanleg vising» eller Escape går tilbake;
 Escape lukkar først ein eventuell open dialog. Ei direkte lenkje kan bruke
 `/redaksjon/ovingar/?vising=fullside`. Omlasting nullstiller framleis prøvedata.
+
+Fullsidearket har komprimerte kontrollar som rullar bort med resten av sida.
+Loddrett rulling skjer i dokumentet, medan tabellen berre rullar sidelengs.
+Eit lite, synkronisert vassrett rullefelt er tilgjengeleg øvst medan ein arbeider
+lenger nede i tabellen. Rettleiing og informasjon om prøvedata ligg under «Hjelp».

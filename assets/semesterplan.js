@@ -367,6 +367,17 @@ if (planner) {
     if (visible[index]) field(visible[index], input.dataset.planField).focus();
   });
 
+  // Berre vassrett rulling skjer i arket i fullsidevisinga. Sida rullar loddrett.
+  const sheetScroll = planner.querySelector('.plan-sheet-scroll');
+  const horizontalScroll = planner.querySelector('[data-plan-horizontal]');
+  function updateHorizontalScroll() {
+    horizontalScroll.firstElementChild.style.width = `${planner.querySelector('.plan-sheet').scrollWidth}px`;
+    if (document.body.classList.contains('planner-fullpage')) horizontalScroll.scrollLeft = sheetScroll.scrollLeft;
+  }
+  sheetScroll.addEventListener('scroll', () => { if (document.body.classList.contains('planner-fullpage')) horizontalScroll.scrollLeft = sheetScroll.scrollLeft; });
+  horizontalScroll.addEventListener('scroll', () => { if (document.body.classList.contains('planner-fullpage')) sheetScroll.scrollLeft = horizontalScroll.scrollLeft; });
+  new ResizeObserver(updateHorizontalScroll).observe(sheetScroll);
+
   const expandButton = planner.querySelector('[data-plan-expand]');
   let scrollBeforeFullpage = 0;
   function setFullpage(expanded, updateAddress = true) {
@@ -379,7 +390,7 @@ if (planner) {
       if (expanded) address.searchParams.set('vising', 'fullside'); else address.searchParams.delete('vising');
       history.replaceState(null, '', address);
     }
-    if (expanded) { window.scrollTo(0, 0);planner.querySelector('.plan-sheet-scroll').scrollLeft = 0; }
+    if (expanded) { window.scrollTo(0, 0);sheetScroll.scrollLeft = 0;updateHorizontalScroll(); }
     else requestAnimationFrame(() => window.scrollTo(0, scrollBeforeFullpage));
   }
   expandButton.addEventListener('click', () => setFullpage(expandButton.getAttribute('aria-pressed') !== 'true'));
