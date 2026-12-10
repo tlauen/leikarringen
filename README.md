@@ -26,8 +26,9 @@ python3 -m http.server 8000
 
 Opne http://localhost:8000/. HTML-filene blir bygde frå Python-malane i `verktoy/`
 og er sjekka inn, slik at GitHub Pages kan vise dei direkte frå `main` og `/ (root)`.
-CSS og offentleg gruppefilter ligg i `assets/`. Redaksjonsskissa har ingen JavaScript
-eller nettverkskall som lagrar data. Bygginga treng berre Python sitt standardbibliotek.
+CSS og kalenderfilter ligg i `assets/`. Gruppefilteret i redaksjonsskissa køyrer lokalt
+i nettlesaren og tek vare på prøvetekst når ein byter gruppe. Ingen endringar blir
+lagra eller sende til ein server. Bygginga treng berre Python sitt standardbibliotek.
 
 Penpot har sider for designsystem, nettstad på datamaskin, redaksjonspanel og mobil.
 Skissene er eit diskusjonsgrunnlag. Datoar og tema i semesterflyten er døme.
