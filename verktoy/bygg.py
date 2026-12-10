@@ -1,0 +1,69 @@
+"""Bygg den statiske førehandsvisinga. Køyr med python3 verktoy/bygg.py."""
+from pathlib import Path
+from html import escape
+
+ROOT = Path(__file__).resolve().parents[1]
+BUL = 'https://www.bul.no/leikarringen/'
+FLICKR = 'https://www.flickr.com/photos/leikarringen/'
+PHOTO = FLICKR + '54901411698/'
+GROUPS = [
+    ('bulder-og-brak', 'BULder og brak', 'Tysdagar', '17:30–19:00', 'Halling for ungdom. Ta kontakt før du kjem på prøvetime.'),
+    ('songdansgruppa', 'Songdansgruppa', 'Tysdagar', '18:00–19:30', 'I songdansen er det songen som gir musikken til dansen. Me syng og dansar saman.'),
+    ('folkedans-for-alle', 'Folkedans for alle', 'Tysdagar', '19:30–21:30', 'Folkedans for nye og røynde dansarar. Temaet varierer gjennom semesteret.'),
+    ('grunnkurs', 'Grunnkurs i folkedans', 'Onsdagar', '19:30–21:00', 'Ein inngang til folkedansen for deg som vil lære grunnlaget.'),
+    ('open-sal', 'Open sal', 'Onsdagar', '20:00–22:00', 'Open sal for medlemmar som vil danse og øve.'),
+]
+NAV = [('ovingar/', 'Øvingar'), ('om/', 'Om oss'), ('bli-med/', 'Bli med'), ('medlemmar/', 'For medlemmar'), ('arkiv/', 'Arkiv'), ('kontakt/', 'Kontakt')]
+
+
+def write_page(route, title, content):
+    depth = len(Path(route).parts) if route else 0
+    prefix = '../' * depth or './'
+    def nav():
+        return ''.join(f'<a href="{prefix}{url}"' + (' aria-current="page"' if route == url.rstrip('/') else '') + f'>{label}</a>' for url, label in NAV)
+    html = f'''<!doctype html>
+<html lang="nn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{escape(title)} · Leikarringen i BUL Oslo</title>
+<meta name="description" content="Folkedans, songdans og danseglede i Leikarringen i BUL Oslo. Finn øvingstider og gruppa som passar for deg.">
+<meta name="robots" content="noindex"><link rel="icon" href="{prefix}assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="{prefix}assets/site.css"><script src="{prefix}assets/site.js" defer></script></head>
+<body><a class="skip" href="#innhald">Hopp til innhaldet</a>
+<div class="bul"><div class="wrap"><a href="https://www.bul.no/">← Til BUL Oslo<span class="long"> / Bondeungdomslaget i Oslo</span></a></div></div>
+<div class="preview"><div class="wrap">Førehandsvising av ny nettstad · <a href="{BUL}">Sjå den noverande nettsida</a></div></div>
+<header class="site-header"><div class="wrap header-inner"><a class="brand" href="{prefix}"><img src="{prefix}assets/logo.svg" alt="" width="90" height="90">Leikarringen</a>
+<nav class="desktop-nav" aria-label="Hovudmeny">{nav()}</nav><details class="menu"><summary aria-label="Opne eller lukk menyen"></summary><nav aria-label="Mobilmeny">{nav()}</nav></details></div></header>
+<main id="innhald" class="wrap">{content.replace('@@', prefix)}</main>
+<footer class="site-footer"><div class="wrap"><h2>Leikarringen i BUL Oslo</h2><p>Eit særlag i Bondeungdomslaget i Oslo</p><div class="footer-links"><a href="{prefix}kontakt/">Kontakt styret</a><a href="https://www.bul.no/">bul.no ↗</a><a href="{FLICKR}">Flickr ↗</a><a href="{prefix}redaksjon/">Sjå redaksjonspanelet</a></div></div></footer></body></html>'''
+    dest = ROOT / route / 'index.html'
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    dest.write_text(html)
+
+
+def schedule():
+    return '<div class="schedule">' + ''.join(f'<a href="@@ovingar/{slug}/" data-group="{slug}"><span class="when">{day} {time}</span><strong>{name}</strong><span class="arrow" aria-hidden="true">→</span></a>' for slug, name, day, time, _ in GROUPS) + '</div>'
+
+
+def photo():
+    return f'<figure><img src="@@assets/leikfest-2025.jpg" alt="Dansarar held kvarandre i hendene i ein stor ring under Leikfest 2025" width="1024" height="683"><figcaption><a href="{PHOTO}">Leikfest 2025 · Leikarringen sitt Flickr-arkiv ↗</a></figcaption></figure>'
+
+
+write_page('', 'Velkomen', f'''<section class="hero"><div><div class="hero-copy"><p class="eyebrow">Folkedans midt i Oslo</p><h1>Finn danseglede.<br>Finn ein leikarring.</h1><p class="lead">Me dansar, syng og lærer saman. Her er det plass til nye og røynde dansarar.</p></div><div class="actions"><a class="button" href="ovingar/">Finn ei øving</a><a class="button secondary" href="bli-med/">Ny hos oss?</a></div></div>{photo()}</section>
+<section><h2>Dette øver me på kvar veke</h2><p class="muted">Januar–byrjinga av juni · Slutten av august–byrjinga av desember</p>{schedule()}<div class="actions"><a class="button" href="ovingar/">Sjå øvingsoversikta</a></div><p class="muted">Tidene er den faste vekeplanen. Sjå gjeldande semesterplan hos BUL for datoar og endringar.</p></section>
+<section class="columns"><div><h3><a href="medlemmar/">For medlemmar →</a></h3><p>Årsmøte, dokument og utlån.</p></div><div><h3><a href="songdans/">Songdans →</a></h3><p>Songen gir musikken til dansen.</p></div><div><h3><a href="arkiv/">Film og bilete →</a></h3><p>Opplev dansen og fellesskapet.</p></div></section>''')
+
+options = ''.join(f'<option value="{slug}">{name}</option>' for slug, name, *_ in GROUPS)
+write_page('ovingar', 'Øvingar', f'''<p class="eyebrow">Øvingar</p><h1>Finn di øving.</h1><p class="lead">Fem grupper, to faste øvingskveldar. Sjå kva som passar for deg.</p><div class="filters"><label>Vel gruppe<select data-group-filter><option value="alle">Alle grupper</option>{options}</select></label></div><p class="muted" data-count aria-live="polite">Viser 5 grupper</p>{schedule()}<div class="panel"><h2>Når er det øving?</h2><p>Me øver kvar veke frå januar til byrjinga av juni og frå slutten av august til byrjinga av desember. Feriar og andre unntak kan gi endringar.</p><p><a href="{BUL}">Sjå gjeldande semesterplan og tema hos BUL ↗</a></p></div>''')
+
+for slug, name, day, time, description in GROUPS:
+    write_page('ovingar/' + slug, name, f'''<a class="back" href="@@ovingar/">← Alle øvingane</a><p class="eyebrow">Øvingar</p><h1>{name}</h1><p class="lead">{day} {time}</p><div class="two-columns"><section><h2>Kom og dans med oss</h2><p>{description}</p><p>Vårsemesteret går frå januar til byrjinga av juni. Haustsemesteret går frå slutten av august til byrjinga av desember.</p><p><a href="{BUL}">Sjå gjeldande semesterplan, øvingsstad og tema hos BUL ↗</a></p></section><aside class="panel"><h2>Før du kjem</h2><p><strong>Tid:</strong> {day.lower()} {time}</p><p><strong>Stad og datoar:</strong> Sjå semesterplanen hos BUL.</p><a class="button" href="@@bli-med/">Pris og innmelding</a></aside></div>''')
+
+write_page('om', 'Om oss', f'''<p class="eyebrow">Om oss</p><h1>Kva er ein leikarring?</h1><p class="lead">Eit fellesskap for dans, song, musikk og tradisjonar.</p><div class="two-columns"><div><h2>Folkedans for fleire</h2><p>Ein leikarring er ei gruppe som møtest for å danse folkedans. Hos oss kan du lære og danse saman med andre, anten du er ny eller har dansa lenge.</p><p>Leikarringen dansar mellom anna runddans, turdans, bygdedans og songdans.</p><section><h2>Ein del av BUL Oslo</h2><p>Leikarringen er eit særlag i Bondeungdomslaget i Oslo. Medlemskap og innmelding høyrer til BUL.</p><a class="button secondary" href="https://www.bul.no/">Les om BUL Oslo ↗</a></section></div>{photo()}</div>''')
+
+write_page('bli-med', 'Bli med', f'''<p class="eyebrow">Bli med</p><h1>Du er velkomen i ringen.</h1><p class="lead">Finn ei gruppe som passar, sjå prisane og meld deg inn i BUL Oslo.</p><ol class="numbered"><li><h2>Finn ei øving</h2><p><a href="@@ovingar/">Sjå tidspunkt og les om dei ulike gruppene.</a></p></li><li><h2>Sjå kva det kostar</h2><p>Medlemskontingent og eventuell betaling per øving er ulike ting. Sjå gjeldande satsar og vilkår på BUL si nettside.</p></li><li><h2>Meld deg inn</h2><p>Innmelding skjer gjennom BUL. Vel Leikarringen når du melder deg inn.</p></li></ol><div class="actions"><a class="button" href="{BUL}">Prisar og innmelding hos BUL ↗</a></div><div class="notice">Denne førehandsvisinga har førebels ikkje ei eiga oppdatert prisliste. Bruk informasjonen hos BUL før du melder deg inn.</div>''')
+
+write_page('medlemmar', 'For medlemmar', f'''<p class="eyebrow">For medlemmar</p><h1>Det praktiske, samla.</h1><p class="lead">Årsmøte, dokument og det du kan låne av laget. Informasjonen er open for alle.</p><div class="two-columns"><section><h2>Årsmøte og dokument</h2><p>Her skal innkallingar, sakspapir, referat og protokollar samlast etter år.</p><a class="button secondary" href="{BUL}">Finn årsmøtestoff hos BUL ↗</a></section><section class="panel"><h2>Utlån</h2><p>Utstyr, vilkår og korleis du avtalar eit lån.</p><a href="@@utlan/">Sjå informasjon om utlån →</a></section></div>''')
+write_page('utlan', 'Utlån', '''<a class="back" href="@@medlemmar/">← For medlemmar</a><p class="eyebrow">Utlån</p><h1>Lån av Leikarringen</h1><p class="lead">Oversikta er open for alle.</p><div class="panel"><h2>Utlånsoversikta kjem her</h2><p>Me må gå gjennom kva laget har til utlån og legge inn vilkår og kontaktperson før oversikta er klar.</p><p><a href="@@kontakt/">Finn kontaktinformasjon til laget →</a></p></div>''')
+write_page('arkiv', 'Film og bilete', f'''<p class="eyebrow">Arkiv</p><h1>Dansen lever vidare.</h1><p class="lead">Film, bilete og songar frå Leikarringen.</p><div class="two-columns">{photo()}<div><section><h2>Bilete frå Leikarringen</h2><p>Dans, fest og fellesskap i biletarkivet vårt.</p><a class="button" href="{FLICKR}">Opne biletarkivet på Flickr ↗</a></section><section><h2>Film og songdans</h2><p>Filmoversikta og songdansarkivet er ikkje flytta til denne førehandsvisinga enno.</p><a href="@@songdans/">Les om songdans →</a></section></div></div>''')
+write_page('songdans', 'Songdans', '''<p class="eyebrow">Songdans</p><h1>Når songen ber dansen.</h1><p class="lead">I songdansen er det stemmene våre som gir musikken. Me syng og dansar saman.</p><div class="two-columns"><div><h2>Songdansgruppa</h2><p>Me øver tysdagar kl. 18:00–19:30 i semesteret.</p><a class="button" href="@@ovingar/songdansgruppa/">Sjå øvingstidene</a></div><aside class="panel"><h2>Tekst og lyd</h2><p>Songdanstekstar og lydopptak frå SoundCloud skal samlast her. Arkivet er ikkje lagt inn i førehandsvisinga enno.</p></aside></div>''')
+write_page('kontakt', 'Kontakt', f'''<p class="eyebrow">Kontakt</p><h1>Ta kontakt med oss.</h1><p class="lead">Spørsmål om øvingar, medlemskap eller laget?</p><div class="panel"><h2>Kontakt styret</h2><p>Oppdatert kontaktinformasjon finn du på Leikarringen si side hos BUL.</p><a class="button" href="{BUL}">Kontakt Leikarringen hos BUL ↗</a></div>''')
+print('Bygde den offentlege førehandsvisinga.')

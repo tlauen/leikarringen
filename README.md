@@ -5,7 +5,29 @@ Ny nettstad for Leikarringen, eit særlag i Bondeungdomslaget i Oslo.
 ## Status
 
 Første designutkast ligg i [Penpot](https://design.penpot.app/?screen=workspace&team-id=3db45ae8-1dfd-81ce-8009-01c2e7f75c05&project-id=91105550-651e-80c4-8009-137362322b75&file-id=91105550-651e-80c4-8009-13736bed3707&page-id=e6da21d2-4c81-80bc-8009-137756c915e0).
-Nettsida og redaksjonspanelet er ikkje implementerte. Teknologi og drift er ikkje valde.
+Ei statisk førehandsvising er publisert med GitHub Pages:
+https://tlauen.github.io/leikarringen/
+
+Redaksjonspanelet kan sjåast ope på https://tlauen.github.io/leikarringen/redaksjon/.
+Det er ei visingsskisse med eksempeldata, utan innlogging, lagring eller publisering.
+Menypunkt og semestersteg er lenkjer mellom statiske skjermbilete. Skrivefelt kan prøvast,
+men verdiane blir borte når sida blir lasta på nytt. Lagringsknappar er deaktiverte.
+Teknologi og drift for eit fungerande redaksjonspanel er ikkje valde.
+
+### Bygg og førehandsvis lokalt
+
+Køyr frå prosjektmappa:
+
+```sh
+python3 verktoy/bygg.py
+python3 verktoy/bygg_redaksjon.py
+python3 -m http.server 8000
+```
+
+Opne http://localhost:8000/. HTML-filene blir bygde frå Python-malane i `verktoy/`
+og er sjekka inn, slik at GitHub Pages kan vise dei direkte frå `main` og `/ (root)`.
+CSS og offentleg gruppefilter ligg i `assets/`. Redaksjonsskissa har ingen JavaScript
+eller nettverkskall som lagrar data. Bygginga treng berre Python sitt standardbibliotek.
 
 Penpot har sider for designsystem, nettstad på datamaskin, redaksjonspanel og mobil.
 Skissene er eit diskusjonsgrunnlag. Datoar og tema i semesterflyten er døme.
@@ -22,7 +44,8 @@ Skissene er eit diskusjonsgrunnlag. Datoar og tema i semesterflyten er døme.
 - Styret, kontaktinformasjon og øvingsstader.
 
 Alle offentlege sider, inkludert medlemsdokument og utlånsoversikt, skal vere opne utan innlogging.
-Redaksjonspanelet krev innlogging. Alle innhaldstypar skal kunne redigerast der.
+Det ferdige redaksjonspanelet skal krevje innlogging. Alle innhaldstypar skal kunne redigerast der.
+Unntaket er den opne visingsskissa, som ikkje har nokon lagringsfunksjon.
 
 ## Øvingar og semester
 
