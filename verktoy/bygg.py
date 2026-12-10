@@ -19,14 +19,14 @@ GROUPS = [
     ('grunnkurs', 'Grunnkurs i folkedans', 'Onsdagar', '19:30–21:00', 'Ein inngang til folkedansen for deg som vil lære grunnlaget.'),
     ('open-sal', 'Open sal', 'Onsdagar', '20:00–22:00', 'Open sal for medlemmar som vil danse og øve.'),
 ]
-NAV = [('ovingar/', 'Øvingar'), ('om/', 'Om oss'), ('bli-med/', 'Bli med'), ('medlemmar/', 'For medlemmar'), ('arkiv/', 'Arkiv'), ('kontakt/', 'Kontakt')]
+NAV = [('ovingar/', 'Kalender'), ('om/', 'Om oss'), ('bli-med/', 'Bli med'), ('medlemmar/', 'For medlemmar'), ('arkiv/', 'Arkiv'), ('kontakt/', 'Kontakt')]
 
 
 def write_page(route, title, content):
     depth = len(Path(route).parts) if route else 0
     prefix = '../' * depth or './'
     def nav():
-        return ''.join(f'<a href="{prefix}{url}"' + (' aria-current="page"' if route == url.rstrip('/') else '') + f'>{label}</a>' for url, label in NAV)
+        return ''.join(f'<a href="{prefix}{url}"' + (' class="nav-join"' if url == 'bli-med/' else '') + (' aria-current="page"' if route == url.rstrip('/') else '') + f'>{label}</a>' for url, label in NAV)
     html = f'''<!doctype html>
 <html lang="nn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{escape(title)} · Leikarringen i BUL Oslo</title>
@@ -36,10 +36,10 @@ def write_page(route, title, content):
 <body><a class="skip" href="#innhald">Hopp til innhaldet</a>
 <div class="bul"><div class="wrap"><a href="https://www.bul.no/">← Til BUL Oslo<span class="long"> / Bondeungdomslaget i Oslo</span></a></div></div>
 <div class="preview"><div class="wrap">Førehandsvising av ny nettstad · <a href="{BUL}">Sjå den noverande nettsida</a></div></div>
-<header class="site-header"><div class="wrap header-inner"><a class="brand" href="{prefix}"><img src="{prefix}assets/logo.svg" alt="" width="90" height="90">Leikarringen</a>
+<header class="site-header"><div class="wrap header-inner"><a class="brand" href="{prefix}"><img src="{prefix}assets/logo-header.svg" alt="" width="90" height="90">Leikarringen</a>
 <nav class="desktop-nav" aria-label="Hovudmeny">{nav()}</nav><details class="menu"><summary aria-label="Opne eller lukk menyen"></summary><nav aria-label="Mobilmeny">{nav()}</nav></details></div></header>
 <main id="innhald" class="wrap">{content.replace('@@', prefix)}</main>
-<footer class="site-footer"><div class="wrap"><h2>Leikarringen i BUL Oslo</h2><p>Eit særlag i Bondeungdomslaget i Oslo</p><div class="footer-links"><a href="{prefix}kontakt/">Kontakt styret</a><a href="https://www.bul.no/">bul.no ↗</a><a href="{FLICKR}">Flickr ↗</a><a href="{prefix}redaksjon/">Sjå redaksjonspanelet</a></div></div></footer></body></html>'''
+<footer class="site-footer"><div class="wrap"><div class="footer-identity"><img src="{prefix}assets/logo-footer.svg" alt="Logo for Leikarringen i Bondeungdomslaget i Oslo" width="132" height="132"><div><h2>Leikarringen i BUL Oslo</h2><p>Eit særlag i Bondeungdomslaget i Oslo</p></div></div><div class="footer-links"><a href="{prefix}kontakt/">Kontakt styret</a><a href="https://www.bul.no/">bul.no ↗</a><a href="{FLICKR}">Flickr ↗</a><a href="{prefix}redaksjon/">Sjå redaksjonspanelet</a></div></div></footer></body></html>'''
     dest = ROOT / route / 'index.html'
     dest.parent.mkdir(parents=True, exist_ok=True)
     dest.write_text(html)
@@ -64,7 +64,7 @@ for slug, name, day, time, description in GROUPS:
     group_intro = penpot_text("leikarring_forklaring").split("</p><p>")[0] if slug == "folkedans-for-alle" else escape(description)
     write_page('ovingar/' + slug, name, f'''<a class="back" href="@@ovingar/">← Alle øvingane</a><p class="eyebrow">Øvingar</p><h1>{name}</h1><p class="lead">{day} {time}</p><div class="two-columns"><section><h2>Kom og dans med oss</h2><p>{group_intro}</p><p>Vårsemesteret går frå januar til byrjinga av juni. Haustsemesteret går frå slutten av august til byrjinga av desember.</p><p><a href="{BUL}">Sjå gjeldande semesterplan, øvingsstad og tema hos BUL ↗</a></p></section><aside class="panel"><h2>Før du kjem</h2><p><strong>Tid:</strong> {day.lower()} {time}</p><p><strong>Stad og datoar:</strong> Sjå semesterplanen hos BUL.</p><a class="button" href="@@bli-med/">Pris og innmelding</a></aside></div>''')
 
-write_page('om', 'Om oss', f'''<p class="eyebrow">Om oss</p><h1>Kva er ein leikarring?</h1><p class="lead">Eit fellesskap for dans, song, musikk og tradisjonar.</p><div class="two-columns"><div><h2>Folkedans for fleire</h2><p>Ein leikarring er ei gruppe som møtest for å danse folkedans. Hos oss kan du lære og danse saman med andre, anten du er ny eller har dansa lenge.</p><p>Leikarringen dansar mellom anna runddans, turdans, bygdedans og songdans.</p><section><h2>Ein del av BUL Oslo</h2><p>Leikarringen er eit særlag i Bondeungdomslaget i Oslo. Medlemskap og innmelding høyrer til BUL.</p><a class="button secondary" href="https://www.bul.no/">Les om BUL Oslo ↗</a></section></div>{photo()}</div>''')
+write_page('om', 'Om oss', f'''<p class="eyebrow">Om oss</p><h1>Kva er ein leikarring?</h1><p class="lead">Eit fellesskap for dans, song, musikk og tradisjonar.</p><div class="two-columns"><div><h2>Folkedans for fleire</h2><p>Ein leikarring er ei gruppe som møtest for å danse folkedans. Hos oss kan du lære og danse saman med andre, anten du er ny eller har dansa lenge.</p><p>Me dansar det meste av norsk folkedans: runddans (gammaldans), turdansar, bygdedans og songdans, men òg 1900-talsdansar som swing og tango.</p><p>Du treng ikkje melde ifrå før ei vanleg øving – det er berre å møte opp. Sjå kalenderen for tidspunkt.</p><p>I tillegg til øvingane arrangerer me dansekveldar og deltek på kappleik, mellom anna Oslokappleiken og Landskappleiken.</p><section><h2>Ein del av BUL Oslo</h2><p>Leikarringen er eit særlag i Bondeungdomslaget i Oslo. Medlemskap og innmelding høyrer til BUL.</p><a class="button secondary" href="https://www.bul.no/">Les om BUL Oslo ↗</a></section></div>{photo()}</div>''')
 
 prices = json.loads((ROOT / 'innhald/prisar.json').read_text())
 def price_cards(rows):
@@ -79,7 +79,9 @@ reduced_prices = '<dl class="reduced-prices">' + ''.join(
     f'<div><dt>{escape(category)}</dt><dd>{amount}<span> kr</span></dd></div>'
     for category, amount in prices['etter_1_juli']
 ) + '</dl>'
-write_page('bli-med', 'Bli med', f'''<div class="membership-intro"><p class="eyebrow">Bli med</p><h1>Du er velkomen i ringen.</h1><p class="lead">Møt opp på ei øving i Rosenkrantz’ gate 8. Med medlemskap går du gratis på alle øvingane.</p><div class="actions"><a class="button" href="{escape(prices['innmelding'], quote=True)}">Meld deg inn ↗</a><a class="button secondary" href="@@ovingar/">Finn ei øving</a></div></div>
+location = '''<section class="find-us" id="finn-fram" aria-labelledby="finn-fram-tittel"><div class="location-address"><p class="eyebrow">Her held me til</p><h2 id="finn-fram-tittel">Finn fram til BUL</h2><address><strong>BUL Oslo · Rosenkrantz’ gate 8</strong><br>0159 Oslo</address><p>Me øver hos Bondeungdomslaget i Oslo. Sjå informasjonen for øvinga di om kva sal de skal vere i.</p><a class="button" href="https://www.google.com/maps/search/?api=1&amp;query=Rosenkrantz%27+gate+8%2C+Oslo">Opne adressa i kart ↗</a></div><div class="location-travel"><h3>Slik kjem du deg hit</h3><p><strong>Med T-bane:</strong> Gå av på Stortinget eller Nationaltheatret og gå vidare til Rosenkrantz’ gate 8.</p><p><strong>Med tog:</strong> Gå av på Nationaltheatret. Derfrå er det gangavstand til BUL.</p><p><strong>Til fots:</strong> Adressa ligg i Oslo sentrum, ved Bondeheimen og Kaffistova.</p><a href="https://ruter.no/">Planlegg reisa hos Ruter ↗</a></div></section>'''
+
+write_page('bli-med', 'Bli med', f'''<div class="membership-intro"><p class="eyebrow">Bli med</p><h1>Du er velkomen i ringen.</h1><p class="lead">Møt opp på ei øving i Rosenkrantz’ gate 8. Med medlemskap går du gratis på alle øvingane.</p><div class="actions"><a class="button" href="{escape(prices['innmelding'], quote=True)}">Meld deg inn ↗</a><a class="button secondary" href="#finn-fram">Finn fram til oss ↓</a></div></div>{location}
 <section class="membership-prices" aria-labelledby="arsprisar"><div class="price-heading"><h2 id="arsprisar">Medlemskap</h2><p class="muted">Medlemskontingent per kalenderår</p></div>{price_cards(prices['arsprisar'])}<div class="included"><span aria-hidden="true">✓</span><p>Alle øvingane er inkluderte. Du kan òg bli med på andre aktivitetar gjennom året.</p></div></section>
 <section class="reduced-price-band" aria-labelledby="haustprisar"><div><p class="eyebrow">For nye medlemmar</p><h2 id="haustprisar">Blir du med etter 1. juli?</h2><p>Då betaler du redusert kontingent for resten av året.</p></div>{reduced_prices}</section>
 <section class="trial-price" aria-labelledby="provetittel"><div><h2 id="provetittel">Vil du prøve ei øving først?</h2><p>Du kan vere med utan å melde deg inn.</p></div><p class="trial-amount">{prices['utan_medlemskap']}<span> kr <small>/ øving</small></span></p></section>
@@ -95,5 +97,17 @@ benefit_list = '<ul class="link-list">' + ''.join(
     for name, description, slug in benefits['fordelar']
 ) + '</ul>'
 write_page('medlemsfordelar', 'Medlemsfordelar', f'''<p class="eyebrow">Medlemskap</p><h1>Meir å vere med på.</h1><p class="lead">Som medlem i Noregs Ungdomslag får du rabattar, kurs og kulturopplevingar. Her er fordelane NU tilbyr enkeltmedlemmar.</p><div class="panel"><h2>Slik brukar du fordelane</h2><p>Fleire avtalar krev gyldig medlemskort. Følg lenkja ved kvar fordel for vilkår og informasjon om bestilling.</p><a href="https://www.ungdomslag.no/ressursar/rettleiingar/medlemskort">Finn medlemskortet ditt ↗</a></div><section><h2>Fordelar for deg som medlem</h2>{benefit_list}</section><section><h2>Fordelar for laget</h2><p>NU har òg eigne avtalar og støtteordningar for lokallag.</p><a href="https://www.ungdomslag.no/fordeler-ved-lagsmedlemskap">Les om lagsfordelane hos NU ↗</a></section><section><p class="muted">Kjelde: <a href="{benefits["kjelde"]}">Noregs Ungdomslag</a>. Opplysningane er kontrollerte 10. desember 2026. Gjeldande vilkår finn du hos NU.</p><a class="button" href="@@bli-med/">Bli med i Leikarringen</a></section>''')
-write_page('kontakt', 'Kontakt', f'''<p class="eyebrow">Kontakt</p><h1>Ta kontakt med oss.</h1><p class="lead">Spørsmål om øvingar, medlemskap eller laget?</p><div class="panel"><h2>Kontakt styret</h2><p>Oppdatert kontaktinformasjon finn du på Leikarringen si side hos BUL.</p><a class="button" href="{BUL}">Kontakt Leikarringen hos BUL ↗</a></div>''')
+demo_board = [
+    ('Leiar', 'Kari Dømesen', 'Overordna spørsmål om laget', 'leiar@example.invalid'),
+    ('Nestleiar', 'Ola Eksempel', 'Øvingar og aktivitet', 'nestleiar@example.invalid'),
+    ('Kasserar', 'Ingrid Dømesen', 'Medlemskap og kontingent', 'kasserar@example.invalid'),
+    ('Styremedlem', 'Per Eksempel', 'Arrangement og dugnad', 'styret@example.invalid'),
+    ('Styremedlem', 'Liv Dømesen', 'Informasjon og arkiv', 'informasjon@example.invalid'),
+    ('Varamedlem', 'Jon Eksempel', 'Vara for styret', 'vara@example.invalid'),
+]
+board_cards = '<div class="board-grid">' + ''.join(
+    f'<article class="board-person"><p class="eyebrow">{role}</p><h3>{name}</h3><p>{responsibility}</p><p class="demo-email">{email}</p></article>'
+    for role, name, responsibility, email in demo_board
+) + '</div>'
+write_page('kontakt', 'Kontakt', f'''<p class="eyebrow">Kontakt</p><h1>Ta kontakt med oss.</h1><p class="lead">Spørsmål om øvingar, medlemskap eller laget?</p><div class="contact-real"><div><h2>Vil du kontakte Leikarringen?</h2><p>Bruk den oppdaterte kontaktinformasjonen på BUL si nettside.</p></div><a class="button" href="{BUL}blimedlem/">Kontakt Leikarringen hos BUL ↗</a></div><section aria-labelledby="styret-tittel"><h2 id="styret-tittel">Slik kan styret presenterast</h2><div class="notice"><strong>Døme-styre – ikkje det verkelege styret.</strong><br>Alle namn, ansvarsområde og e-postadresser nedanfor er oppdikta. Adressene kan ikkje brukast.</div>{board_cards}</section><section><h2>Her finn du oss</h2><p>BUL Oslo, Rosenkrantz’ gate 8, 0159 Oslo.</p><a href="@@bli-med/#finn-fram">Sjå vegvising og kollektivtransport →</a></section>''')
 print('Bygde den offentlege førehandsvisinga.')
