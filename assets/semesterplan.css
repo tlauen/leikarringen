@@ -66,3 +66,5 @@
   .plan-dialog { padding: 22px; }
   .plan-dialog [data-agreement-fields] label { align-items: stretch; flex-direction: column; gap: 6px; }
 }
+
+[data-spond-preview] { max-height: 35vh; overflow: auto; padding-right: 12px; }

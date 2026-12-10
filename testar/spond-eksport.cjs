@@ -1,0 +1,34 @@
+// Køyr med node testar/spond-eksport.cjs. Ingen pakkar eller nettverk trengst.
+const assert = require('node:assert/strict');
+const {calendar} = require('../assets/spond-eksport.js');
+const base = {id:'oving-2026-08-18',dato:'2026-08-18',sluttdato:'2026-08-18',fra:'19:30',til:'21:30',gruppenamn:'Folkedans for alle',tema:'Rørospols',instruktor:'Døme',musikar:'',omtale:'',stad:'Rosenkrantz’ gate 8'};
+const now = new Date('2026-12-10T12:00:00Z');
+const make = extra => calendar([{...base,...extra}],now);
+let result=make({});
+assert(result.includes('DTSTART:20260818T173000Z\r\nDTEND:20260818T193000Z'));
+assert(make({dato:'2026-11-03',sluttdato:'2026-11-03'}).includes('DTSTART:20261103T183000Z'));
+// Den same veka si øving skal behalde norsk klokkeslett over DST-skiftet.
+assert(make({dato:'2026-03-28',sluttdato:'2026-03-28'}).includes('DTSTART:20260328T183000Z'));
+assert(make({dato:'2026-03-29',sluttdato:'2026-03-29'}).includes('DTSTART:20260329T173000Z'));
+assert.throws(()=>make({dato:'2026-03-29',sluttdato:'2026-03-29',fra:'02:30',til:'04:00'}));
+result=make({dato:'2026-09-26',sluttdato:'2026-09-27',fra:'',til:''});
+assert(result.includes('DTSTART;VALUE=DATE:20260926\r\nDTEND;VALUE=DATE:20260928'));
+assert(make({dato:'2026-12-31',sluttdato:'2026-12-31',fra:'',til:''}).includes('DTEND;VALUE=DATE:20270101'));
+assert.throws(()=>make({dato:'2026-02-31'}));
+assert.throws(()=>make({fra:'25:30'}));
+assert.throws(()=>make({fra:'',til:'21:00'}));
+assert.throws(()=>make({til:'18:00'}));
+assert.throws(()=>make({sluttdato:'2026-08-17'}));
+assert.throws(()=>calendar([]));
+assert.throws(()=>make({id:'bad\r\nBEGIN:VEVENT'}));
+const privateText='PRIVAT-AVTALE-9876';
+result=make({honorar:privateText,ansvar:privateText,kommentar:privateText,tema:'Æøå🎻'.repeat(70),omtale:'Hei, her; \\ test\r\nBEGIN:VEVENT\nLyd'});
+assert(!result.includes(privateText));
+assert.equal((result.match(/\r\nBEGIN:VEVENT\r\n/g)||[]).length,1);
+assert(!result.replace(/\r\n/g,'').match(/[\r\n]/));
+for(const line of result.split('\r\n'))assert(Buffer.byteLength(line,'utf8')<=75);
+const unfolded=result.replace(/\r\n /g,'');
+assert(unfolded.includes('SUMMARY:Folkedans for alle – '+'Æøå🎻'.repeat(70)));
+assert(unfolded.includes('Hei\\, her\\; \\\\ test\\nBEGIN:VEVENT\\nLyd'));
+assert.equal(make({tema:'Anna tema'}).match(/UID:(.*)/)[1],make({dato:'2026-08-19',sluttdato:'2026-08-19'}).match(/UID:(.*)/)[1]);
+console.log('OK: norsk sommar-/vintertid, datoar, datospenn, stabil ID, UTF-8, linjefolding og ingen interne felt.');

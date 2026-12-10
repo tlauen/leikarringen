@@ -233,6 +233,76 @@ if (planner) {
   });
   planner.querySelectorAll('[data-close-dialog]').forEach(button => button.addEventListener('click', () => button.closest('dialog').close()));
 
+  const spondDialog = planner.querySelector('[data-spond-dialog]');
+  const spondScope = planner.querySelector('[data-spond-scope]');
+  const spondMode = planner.querySelector('[data-spond-mode]');
+  const spondWarning = planner.querySelector('[data-spond-warning]');
+  const spondDownload = planner.querySelector('[data-download-spond]');
+
+  function spondRows() {
+    const selected = spondScope.value === 'all' ? rows : spondScope.value === 'visible' ? visibleRows()
+      : visibleRows().filter(row => row.querySelector('[data-plan-select]').checked);
+    return {selected, exported: selected.filter(row => !state.get(row).pause)};
+  }
+
+  function spondEvents() {
+    // Bygg eit nytt objekt: aldri serialiser arbeidsraden eller interne avtalar.
+    return spondRows().exported.map(row => ({
+      ...publicFields(row, spondMode.value),
+      id: row.dataset.eventId,
+      fra: row.dataset.startTime,
+      til: row.dataset.endTime,
+      stad: row.dataset.place,
+    }));
+  }
+
+  function refreshSpond() {
+    const {selected, exported} = spondRows();
+    const events = spondEvents();
+    let problem = '';
+    try { SpondExport.calendar(events); } catch (error) { problem = error.message; }
+    spondDownload.disabled = Boolean(problem);
+    const untimed = events.filter(event => !event.fra && !event.til).length;
+    const groups = new Set(events.map(event => event.gruppenamn)).size;
+    spondWarning.textContent = `${events.length} øvingar i fila. ${selected.length - exported.length} rader med inga øving er utelatne.`
+      + (untimed ? ` ${untimed} har ikkje klokkeslett og blir heildagar.` : '')
+      + (groups > 1 ? ` Utvalet inneheld ${groups} grupper. Spond vel mottakargruppe ved import; bruk gruppefilteret om du vil ha separate filer.` : '')
+      + (problem ? ` Kan ikkje eksportere: ${problem}` : ' Sjå over utvalet før nedlasting.');
+    const container = planner.querySelector('[data-spond-preview]');
+    renderPublic(container, events);
+    events.forEach((event, index) => {
+      const article = container.children[index];
+      appendText(article, 'p', event.fra ? `${event.fra}–${event.til} · norsk tid` : 'Klokkeslett ikkje fastsett');
+      appendText(article, 'p', event.stad);
+    });
+  }
+
+  planner.querySelector('[data-open-spond]').addEventListener('click', () => {
+    spondScope.value = visibleRows().some(row => row.querySelector('[data-plan-select]').checked) ? 'selected' : 'visible';
+    spondMode.value = 'full';
+    refreshSpond();
+    spondDialog.showModal();
+  });
+  spondScope.addEventListener('change', refreshSpond);
+  spondMode.addEventListener('change', refreshSpond);
+  spondDownload.addEventListener('click', () => {
+    try {
+      const events = spondEvents();
+      const calendar = SpondExport.calendar(events);
+      const url = URL.createObjectURL(new Blob([calendar], {type: 'text/calendar;charset=utf-8'}));
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = `leikarringen-spond-${new Date().toISOString().slice(0, 10)}.ics`;
+      document.body.append(link); link.click(); link.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      spondDialog.close();
+      message.textContent = `Kalenderfil med ${events.length} øvingar er lasta ned. Importer fila i Spond og sjå over før du lagrar. Ingenting er sendt automatisk.`;
+    } catch (error) {
+      spondWarning.textContent = `Kan ikkje eksportere: ${error.message}`;
+      spondDownload.disabled = true;
+    }
+  });
+
   // TSV frå Excel/Sheets: støttar hermeteikn, doble hermeteikn og linjeskift i celler.
   function parseTsv(text) {
     const result = [], row = [];

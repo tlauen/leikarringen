@@ -184,3 +184,33 @@ sidene har framleis oppsettet sitt i byggjeskripta; tekstuttrekket er berre ei
 redigeringsskisse utan lagring. Bygg alltid nettsida før redaksjonen med dei
 to kommandoane ovanfor. Endringar i skrivefelta blir ikkje synkroniserte eller
 lagra; samsvaret gjeld startinnhaldet i prototypen.
+
+### Eksport til Spond
+
+«Eksporter til Spond» i semesterarket lastar ned ei faktisk `.ics`-fil lokalt.
+Eksporten brukar dei noverande offentlege felta i arbeidsarket, inkludert endringar
+som enno ikkje er publiserte i prøva. Vel éi eller fleire synlege rader, alle
+synlege rader eller heile semesteret uavhengig av filter. Rader med «Inga øving»
+blir utelatne. Eit eige val utelèt tema, instruktør, musikar og skildring.
+Honorar, styreansvar, kommentarar og avtalestatus er aldri med.
+
+Klokkeslett og stad kjem frå den same semesterplanen og gruppeinformasjonen
+som nettsida. Fila brukar UTC-tider rekna frå `Europe/Oslo`, også over sommar-/
+vintertid. Datoar utan klokkeslett blir heildagar, og datospenn inkluderer siste
+dag. Ugyldige datoar eller tider stoppar nedlastinga. Arrangementa har stabile
+UID-ar, men det er ikkje stadfesta at Spond bruker desse til å unngå duplikat.
+
+Importer fila i Spond på nett: rett gruppe → Arrangement → Planlegg sesongen →
+Importer. Kontroller tider og mottakarar før lagring. Det er ein eingongsimport,
+ikje automatisk synkronisering. Filtrer gjerne på éi gruppe og importer ei fil
+per Spond-gruppe. Ny import kan gi doble arrangement. Hjelp:
+https://help.spond.com/app/nb/articles/133121-sesongplanlegger
+
+Eksporten er kontrollert som iCalendar-fil og i nettlesaren, men import i ein
+innlogga Spond-konto er ikkje testa. Ingen kontoopplysningar blir brukte eller
+sende. `assets/spond-eksport.js` lagar filformatet; `assets/semesterplan.js`
+avgrensar utvalet og lastar ned fila. Køyr formattestane med:
+
+```sh
+node testar/spond-eksport.cjs
+```
