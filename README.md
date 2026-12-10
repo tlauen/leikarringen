@@ -35,6 +35,23 @@ Skissene er eit diskusjonsgrunnlag. Datoar og tema i semesterflyten er døme.
 
 ## Innhald
 
+Prototypen har utfylt innhald på alle dei offentlege sidene. «Om oss» presenterer
+åtte grupper; `innhald/grupper.json` held kjelder og skil mellom kjeldebasert omtale
+og dømetekst. Det er òg laga ei eiga side for kvar gruppe. Kjellarstova Spelemannslag
+er framleis merkt som eit mogleg framtidig tilbod.
+
+Dokumentarkivet har tre originale PDF-ar frå årsmøtet i 2026, kopierte uendra frå
+den gamle nettsida, og to oppdikta møte-PDF-ar. Dømedokumenta er merkte både i
+oversikta, på lesesida og inne i sjølve PDF-en. Filene ligg i `dokument/`, medan
+`innhald/dokument.json` inneheld titlar, år, kjelder og dømemerking.
+
+`innhald/utlan.json` har tre tydeleg merkte døme på utlånsutstyr og vilkår.
+Film- og biletarkivet viser ekte materiale frå YouTube og Flickr. Songdanssida har
+dei fem SoundCloud-opptaka frå den gamle sida, søk på tittel og ein original
+dømesong med tekst og ein enkel syntetisk instrumentalmelodi til prototypen.
+Eksterne video- og lydspelarar blir først lasta inn ved eit aktivt val.
+`verktoy/bygg_innhald.py` byggjer desse sidene.
+
 - Øvingar med tidspunkt, stad, tema, skildring og status.
 - Om folkedans, leikarring og tilknytinga til BUL Oslo.
 - Aktivitetsprisar, medlemskontingent, prøvetime og innmelding.

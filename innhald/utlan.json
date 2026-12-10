@@ -1,0 +1,5 @@
+[
+  {"id":"lydanlegg","namn":"Lite lydanlegg","kategori":"Lyd","dome":true,"omtale":"Eit portabelt anlegg med høgtalar, mikrofon og kablar. Passar til ei mindre danseøving, ein songdans eller eit møte.","vilkar":"Avtal utlevering og levering med utlånsansvarleg. Kontroller kablane saman før du tek utstyret med, og lever alt samla tilbake."},
+  {"id":"bunadsutstyr","namn":"Drakt- og framsyningsutstyr","kategori":"Framsyning","dome":true,"omtale":"Døme på ei samling vestar, skjorter og tilbehøyr som kan brukast ved framsyningar. Storleikar og innhald blir avtalte før utlån.","vilkar":"Prøv utstyret på førehand. Avtal reinsing og behandling med utlånsansvarleg; ikkje vask eller endre plagga utan avtale."},
+  {"id":"danseboker","namn":"Dansebøker og rettleiingar","kategori":"Bøker","dome":true,"omtale":"Døme på bøker med danseskildringar og historisk materiale, til førebuing av øvingar og fordjuping i tradisjonen.","vilkar":"Avtal låneperiode. Bruk bokmerke, og unngå notat i bøkene. Meld frå om du treng lengre lånetid."}
+]

@@ -9,7 +9,8 @@
     "BULder og brak: oppstart 25. august og fri i skuleferiane er stadfesta. Andre datoar er utleidde frå tysdagsrytmen til 1. desember; 29. september er haustferie i Oslo.",
     "Songdansgruppa og Open sal: datoar er utleidde frå fast vekeplan, med semesterperiode 18./19. august til 1./2. desember. Start, slutt og eventuelle unntak må kontrollerast.",
     "Programmet viser planlagde aktivitetar i eit historisk semester, ikkje dokumentasjon på gjennomførte øvingar.",
-    "Finnskogpolslaget og Søndansen: fem dømedatoar kvar, valde etter ønske frå brukaren. Ikkje historisk stadfesta. Klokkeslett er ikkje fastsette."
+    "Finnskogpolslaget og Søndansen: fem dømedatoar kvar, valde etter ønske frå brukaren. Ikkje historisk stadfesta. Klokkeslett er ikkje fastsette.",
+    "Tema og utfyllande skildringar for andre grupper enn Folkedans for alle er dømeinnhald laga til prototypen."
   ],
   "arrangement": [
     {
@@ -19,11 +20,12 @@
       "sluttdato": "2026-08-18",
       "fra": "18:00",
       "til": "19:30",
-      "tema": "",
+      "tema": "Songdans i ring",
       "instruktor": "",
-      "omtale": "Songdans for alle.",
+      "omtale": "Dømeskildring: Me øver på å halde songen og dansestega saman.",
       "status": "planlagt",
-      "datogrunnlag": "vekeplan"
+      "datogrunnlag": "vekeplan",
+      "tema_dome": true
     },
     {
       "id": "folkedans-for-alle-2026-08-18",
@@ -45,11 +47,12 @@
       "sluttdato": "2026-08-19",
       "fra": "19:30",
       "til": "21:00",
-      "tema": "",
+      "tema": "Vals og reinlender",
       "instruktor": "",
-      "omtale": "Tema for kursa blir offentleggjorde i Spond.",
+      "omtale": "Dømeskildring: Me lærer grunnstega og prøver dei i samdans.",
       "status": "planlagt",
-      "datogrunnlag": "vekeplan"
+      "datogrunnlag": "vekeplan",
+      "tema_dome": true
     },
     {
       "id": "open-sal-2026-08-19",
@@ -58,11 +61,12 @@
       "sluttdato": "2026-08-19",
       "fra": "20:00",
       "til": "22:00",
-      "tema": "",
+      "tema": "Eigenøving",
       "instruktor": "",
-      "omtale": "Lagsrommet er ope for medlemmar. Aktivitet blir avtalt i Spond.",
+      "omtale": "Dømeskildring: Ta med ein dans du vil arbeide vidare med. Me fordeler golvet og hjelper kvarandre.",
       "status": "planlagt",
-      "datogrunnlag": "vekeplan"
+      "datogrunnlag": "vekeplan",
+      "tema_dome": true
     },
     {
       "id": "sondansen-2026-08-23",
@@ -71,11 +75,12 @@
       "sluttdato": "2026-08-23",
       "fra": null,
       "til": null,
-      "tema": "",
+      "tema": "Kontradans",
       "instruktor": "",
-      "omtale": "Dømedato vald for å vise ei månadleg øving. Datoen er ikkje historisk stadfesta; klokkeslett er ikkje fastsett.",
+      "omtale": "Dømeskildring: Me øver på formasjonar og samspelet mellom para.",
       "status": "dome",
-      "datogrunnlag": "dome"
+      "datogrunnlag": "dome",
+      "tema_dome": true
     },
     {
       "id": "bulder-og-brak-2026-08-25",
@@ -84,11 +89,12 @@
       "sluttdato": "2026-08-25",
       "fra": "17:30",
       "til": "19:00",
-      "tema": "",
+      "tema": "Hallingsteg og rytme",
       "instruktor": "",
-      "omtale": "Halling for barn og ungdom, om lag 7–18 år.",
+      "omtale": "Dømeskildring: Me arbeider med grunnsteg og rytme, med god tid til å prøve sjølv.",
       "status": "planlagt",
-      "datogrunnlag": "vekeplan"
+      "datogrunnlag": "vekeplan",
+      "tema_dome": true
     },
     {
       "id": "songdansgruppa-2026-08-25",
@@ -97,11 +103,12 @@
       "sluttdato": "2026-08-25",
       "fra": "18:00",
       "til": "19:30",
-      "tema": "",
+      "tema": "Balladar og småviser",
       "instruktor": "",
-      "omtale": "Songdans for alle.",
+      "omtale": "Dømeskildring: Me repeterer ein lengre ballade og avsluttar med korte danseviser.",
       "status": "planlagt",
-      "datogrunnlag": "vekeplan"
+      "datogrunnlag": "vekeplan",
+      "tema_dome": true
     },
     {
       "id": "folkedans-for-alle-2026-08-25",
@@ -123,11 +130,12 @@
       "sluttdato": "2026-08-26",
       "fra": null,
       "til": null,
-      "tema": "",
+      "tema": "Rytme og grunnsteg",
       "instruktor": "",
-      "omtale": "Dømedato vald for å vise ei månadleg øving. Datoen er ikkje historisk stadfesta; klokkeslett er ikkje fastsett.",
+      "omtale": "Dømeskildring: Me øver roleg på puls og grunnsteg før me dansar saman.",
       "status": "dome",
-      "datogrunnlag": "dome"
+      "datogrunnlag": "dome",
+      "tema_dome": true
     },
     {
       "id": "grunnkurs-2026-08-26",
@@ -149,11 +157,12 @@
       "sluttdato": "2026-08-26",
       "fra": "20:00",
       "til": "22:00",
-      "tema": "",
+      "tema": "Fordjuping i pols",
       "instruktor": "",
-      "omtale": "Lagsrommet er ope for medlemmar. Aktivitet blir avtalt i Spond.",
+      "omtale": "Dømeskildring: Me bruker kvelden til repetisjon, samdans og eigne spørsmål.",
       "status": "planlagt",
-      "datogrunnlag": "vekeplan"
+      "datogrunnlag": "vekeplan",
+      "tema_dome": true
     },
     {
       "id": "bulder-og-brak-2026-09-01",
@@ -162,11 +171,12 @@
       "sluttdato": "2026-09-01",
       "fra": "17:30",
       "til": "19:00",
-      "tema": "",
+      "tema": "Spenst og balanse",
       "instruktor": "",
-      "omtale": "Halling for barn og ungdom, om lag 7–18 år.",
+      "omtale": "Dømeskildring: Me øver på kontroll og balanse og set saman ei kort danserekkje.",
       "status": "planlagt",
-      "datogrunnlag": "vekeplan"
+      "datogrunnlag": "vekeplan",
+      "tema_dome": true
     },
     {
       "id": "songdansgruppa-2026-09-01",
@@ -175,11 +185,12 @@
       "sluttdato": "2026-09-01",
       "fra": "18:00",
       "til": "19:30",
-      "tema": "",
+      "tema": "Tekst, rytme og flyt",
       "instruktor": "",
-      "omtale": "Songdans for alle.",
+      "omtale": "Dømeskildring: Me arbeider med tekstuttale og korleis rytmen ber dansen.",
       "status": "planlagt",
-      "datogrunnlag": "vekeplan"
+      "datogrunnlag": "vekeplan",
+      "tema_dome": true
     },
     {
       "id": "folkedans-for-alle-2026-09-01",
@@ -201,11 +212,12 @@
       "sluttdato": "2026-09-02",
       "fra": "19:30",
       "til": "21:00",
-      "tema": "",
+      "tema": "Polka og masurka",
       "instruktor": "",
-      "omtale": "Tema for kursa blir offentleggjorde i Spond.",
+      "omtale": "Dømeskildring: Me øver på rytme og enkle variasjonar.",
       "status": "planlagt",
-      "datogrunnlag": "vekeplan"
+      "datogrunnlag": "vekeplan",
+      "tema_dome": true
     },
     {
       "id": "open-sal-2026-09-02",
@@ -214,11 +226,12 @@
       "sluttdato": "2026-09-02",
       "fra": "20:00",
       "til": "22:00",
-      "tema": "",
+      "tema": "Turdans i lag",
       "instruktor": "",
-      "omtale": "Lagsrommet er ope for medlemmar. Aktivitet blir avtalt i Spond.",
+      "omtale": "Dømeskildring: Me samlar ei lita gruppe og repeterer dansar frå repertoaret.",
       "status": "planlagt",
-      "datogrunnlag": "vekeplan"
+      "datogrunnlag": "vekeplan",
+      "tema_dome": true
     },
     {
       "id": "bulder-og-brak-2026-09-08",
@@ -227,11 +240,12 @@
       "sluttdato": "2026-09-08",
       "fra": "17:30",
       "til": "19:00",
-      "tema": "",
+      "tema": "Samdans og uttrykk",
       "instruktor": "",
-      "omtale": "Halling for barn og ungdom, om lag 7–18 år.",
+      "omtale": "Dømeskildring: Me dansar i lag og prøver ulike måtar å variere uttrykket på.",
       "status": "planlagt",
-      "datogrunnlag": "vekeplan"
+      "datogrunnlag": "vekeplan",
+      "tema_dome": true
     },
     {
       "id": "songdansgruppa-2026-09-08",
@@ -240,11 +254,12 @@
       "sluttdato": "2026-09-08",
       "fra": "18:00",
       "til": "19:30",
-      "tema": "",
+      "tema": "Songdans i ring",
       "instruktor": "",
-      "omtale": "Songdans for alle.",
+      "omtale": "Dømeskildring: Me øver på å halde songen og dansestega saman.",
       "status": "planlagt",
-      "datogrunnlag": "vekeplan"
+      "datogrunnlag": "vekeplan",
+      "tema_dome": true
     },
     {
       "id": "folkedans-for-alle-2026-09-08",
@@ -266,11 +281,12 @@
       "sluttdato": "2026-09-09",
       "fra": "19:30",
       "til": "21:00",
-      "tema": "",
+      "tema": "Turdans frå grunnen",
       "instruktor": "",
-      "omtale": "Tema for kursa blir offentleggjorde i Spond.",
+      "omtale": "Dømeskildring: Me prøver enkle formasjonar og øver på å finne plassen vår i dansen.",
       "status": "planlagt",
-      "datogrunnlag": "vekeplan"
+      "datogrunnlag": "vekeplan",
+      "tema_dome": true
     },
     {
       "id": "open-sal-2026-09-09",
@@ -279,11 +295,12 @@
       "sluttdato": "2026-09-09",
       "fra": "20:00",
       "til": "22:00",
-      "tema": "",
+      "tema": "Eigenøving",
       "instruktor": "",
-      "omtale": "Lagsrommet er ope for medlemmar. Aktivitet blir avtalt i Spond.",
+      "omtale": "Dømeskildring: Ta med ein dans du vil arbeide vidare med. Me fordeler golvet og hjelper kvarandre.",
       "status": "planlagt",
-      "datogrunnlag": "vekeplan"
+      "datogrunnlag": "vekeplan",
+      "tema_dome": true
     },
     {
       "id": "sondansen-2026-09-13",
@@ -292,11 +309,12 @@
       "sluttdato": "2026-09-13",
       "fra": null,
       "til": null,
-      "tema": "",
+      "tema": "Balldans",
       "instruktor": "",
-      "omtale": "Dømedato vald for å vise ei månadleg øving. Datoen er ikkje historisk stadfesta; klokkeslett er ikkje fastsett.",
+      "omtale": "Dømeskildring: Me repeterer nokre balldansar og set dei saman til ei lita danseøkt.",
       "status": "dome",
-      "datogrunnlag": "dome"
+      "datogrunnlag": "dome",
+      "tema_dome": true
     },
     {
       "id": "bulder-og-brak-2026-09-15",
@@ -305,11 +323,12 @@
       "sluttdato": "2026-09-15",
       "fra": "17:30",
       "til": "19:00",
-      "tema": "",
+      "tema": "Hallingsteg og rytme",
       "instruktor": "",
-      "omtale": "Halling for barn og ungdom, om lag 7–18 år.",
+      "omtale": "Dømeskildring: Me arbeider med grunnsteg og rytme, med god tid til å prøve sjølv.",
       "status": "planlagt",
-      "datogrunnlag": "vekeplan"
+      "datogrunnlag": "vekeplan",
+      "tema_dome": true
     },
     {
       "id": "songdansgruppa-2026-09-15",
@@ -318,11 +337,12 @@
       "sluttdato": "2026-09-15",
       "fra": "18:00",
       "til": "19:30",
-      "tema": "",
+      "tema": "Balladar og småviser",
       "instruktor": "",
-      "omtale": "Songdans for alle.",
+      "omtale": "Dømeskildring: Me repeterer ein lengre ballade og avsluttar med korte danseviser.",
       "status": "planlagt",
-      "datogrunnlag": "vekeplan"
+      "datogrunnlag": "vekeplan",
+      "tema_dome": true
     },
     {
       "id": "folkedans-for-alle-2026-09-15",
@@ -344,11 +364,12 @@
       "sluttdato": "2026-09-16",
       "fra": "19:30",
       "til": "21:00",
-      "tema": "",
+      "tema": "Vals og reinlender",
       "instruktor": "",
-      "omtale": "Tema for kursa blir offentleggjorde i Spond.",
+      "omtale": "Dømeskildring: Me lærer grunnstega og prøver dei i samdans.",
       "status": "planlagt",
-      "datogrunnlag": "vekeplan"
+      "datogrunnlag": "vekeplan",
+      "tema_dome": true
     },
     {
       "id": "open-sal-2026-09-16",
@@ -357,11 +378,12 @@
       "sluttdato": "2026-09-16",
       "fra": "20:00",
       "til": "22:00",
-      "tema": "",
+      "tema": "Fordjuping i pols",
       "instruktor": "",
-      "omtale": "Lagsrommet er ope for medlemmar. Aktivitet blir avtalt i Spond.",
+      "omtale": "Dømeskildring: Me bruker kvelden til repetisjon, samdans og eigne spørsmål.",
       "status": "planlagt",
-      "datogrunnlag": "vekeplan"
+      "datogrunnlag": "vekeplan",
+      "tema_dome": true
     },
     {
       "id": "bulder-og-brak-2026-09-22",
@@ -370,11 +392,12 @@
       "sluttdato": "2026-09-22",
       "fra": "17:30",
       "til": "19:00",
-      "tema": "",
+      "tema": "Spenst og balanse",
       "instruktor": "",
-      "omtale": "Halling for barn og ungdom, om lag 7–18 år.",
+      "omtale": "Dømeskildring: Me øver på kontroll og balanse og set saman ei kort danserekkje.",
       "status": "planlagt",
-      "datogrunnlag": "vekeplan"
+      "datogrunnlag": "vekeplan",
+      "tema_dome": true
     },
     {
       "id": "songdansgruppa-2026-09-22",
@@ -383,11 +406,12 @@
       "sluttdato": "2026-09-22",
       "fra": "18:00",
       "til": "19:30",
-      "tema": "",
+      "tema": "Tekst, rytme og flyt",
       "instruktor": "",
-      "omtale": "Songdans for alle.",
+      "omtale": "Dømeskildring: Me arbeider med tekstuttale og korleis rytmen ber dansen.",
       "status": "planlagt",
-      "datogrunnlag": "vekeplan"
+      "datogrunnlag": "vekeplan",
+      "tema_dome": true
     },
     {
       "id": "folkedans-for-alle-2026-09-22",
@@ -409,11 +433,12 @@
       "sluttdato": "2026-09-23",
       "fra": null,
       "til": null,
-      "tema": "",
+      "tema": "Samdans og variasjon",
       "instruktor": "",
-      "omtale": "Dømedato vald for å vise ei månadleg øving. Datoen er ikkje historisk stadfesta; klokkeslett er ikkje fastsett.",
+      "omtale": "Dømeskildring: Me prøver variasjonar og finn flyten mellom dei.",
       "status": "dome",
-      "datogrunnlag": "dome"
+      "datogrunnlag": "dome",
+      "tema_dome": true
     },
     {
       "id": "grunnkurs-2026-09-23",
@@ -422,11 +447,12 @@
       "sluttdato": "2026-09-23",
       "fra": "19:30",
       "til": "21:00",
-      "tema": "",
+      "tema": "Polka og masurka",
       "instruktor": "",
-      "omtale": "Tema for kursa blir offentleggjorde i Spond.",
+      "omtale": "Dømeskildring: Me øver på rytme og enkle variasjonar.",
       "status": "planlagt",
-      "datogrunnlag": "vekeplan"
+      "datogrunnlag": "vekeplan",
+      "tema_dome": true
     },
     {
       "id": "open-sal-2026-09-23",
@@ -435,11 +461,12 @@
       "sluttdato": "2026-09-23",
       "fra": "20:00",
       "til": "22:00",
-      "tema": "",
+      "tema": "Turdans i lag",
       "instruktor": "",
-      "omtale": "Lagsrommet er ope for medlemmar. Aktivitet blir avtalt i Spond.",
+      "omtale": "Dømeskildring: Me samlar ei lita gruppe og repeterer dansar frå repertoaret.",
       "status": "planlagt",
-      "datogrunnlag": "vekeplan"
+      "datogrunnlag": "vekeplan",
+      "tema_dome": true
     },
     {
       "id": "folkedans-for-alle-2026-09-26",
@@ -474,11 +501,12 @@
       "sluttdato": "2026-09-29",
       "fra": "18:00",
       "til": "19:30",
-      "tema": "",
+      "tema": "Songdans i ring",
       "instruktor": "",
-      "omtale": "Songdans for alle.",
+      "omtale": "Dømeskildring: Me øver på å halde songen og dansestega saman.",
       "status": "planlagt",
-      "datogrunnlag": "vekeplan"
+      "datogrunnlag": "vekeplan",
+      "tema_dome": true
     },
     {
       "id": "folkedans-for-alle-2026-09-29",
@@ -500,11 +528,12 @@
       "sluttdato": "2026-09-30",
       "fra": "19:30",
       "til": "21:00",
-      "tema": "",
+      "tema": "Turdans frå grunnen",
       "instruktor": "",
-      "omtale": "Tema for kursa blir offentleggjorde i Spond.",
+      "omtale": "Dømeskildring: Me prøver enkle formasjonar og øver på å finne plassen vår i dansen.",
       "status": "planlagt",
-      "datogrunnlag": "vekeplan"
+      "datogrunnlag": "vekeplan",
+      "tema_dome": true
     },
     {
       "id": "open-sal-2026-09-30",
@@ -513,11 +542,12 @@
       "sluttdato": "2026-09-30",
       "fra": "20:00",
       "til": "22:00",
-      "tema": "",
+      "tema": "Eigenøving",
       "instruktor": "",
-      "omtale": "Lagsrommet er ope for medlemmar. Aktivitet blir avtalt i Spond.",
+      "omtale": "Dømeskildring: Ta med ein dans du vil arbeide vidare med. Me fordeler golvet og hjelper kvarandre.",
       "status": "planlagt",
-      "datogrunnlag": "vekeplan"
+      "datogrunnlag": "vekeplan",
+      "tema_dome": true
     },
     {
       "id": "bulder-og-brak-2026-10-06",
@@ -526,11 +556,12 @@
       "sluttdato": "2026-10-06",
       "fra": "17:30",
       "til": "19:00",
-      "tema": "",
+      "tema": "Samdans og uttrykk",
       "instruktor": "",
-      "omtale": "Halling for barn og ungdom, om lag 7–18 år.",
+      "omtale": "Dømeskildring: Me dansar i lag og prøver ulike måtar å variere uttrykket på.",
       "status": "planlagt",
-      "datogrunnlag": "vekeplan"
+      "datogrunnlag": "vekeplan",
+      "tema_dome": true
     },
     {
       "id": "songdansgruppa-2026-10-06",
@@ -539,11 +570,12 @@
       "sluttdato": "2026-10-06",
       "fra": "18:00",
       "til": "19:30",
-      "tema": "",
+      "tema": "Balladar og småviser",
       "instruktor": "",
-      "omtale": "Songdans for alle.",
+      "omtale": "Dømeskildring: Me repeterer ein lengre ballade og avsluttar med korte danseviser.",
       "status": "planlagt",
-      "datogrunnlag": "vekeplan"
+      "datogrunnlag": "vekeplan",
+      "tema_dome": true
     },
     {
       "id": "folkedans-for-alle-2026-10-06",
@@ -565,11 +597,12 @@
       "sluttdato": "2026-10-07",
       "fra": "19:30",
       "til": "21:00",
-      "tema": "",
+      "tema": "Vals og reinlender",
       "instruktor": "",
-      "omtale": "Tema for kursa blir offentleggjorde i Spond.",
+      "omtale": "Dømeskildring: Me lærer grunnstega og prøver dei i samdans.",
       "status": "planlagt",
-      "datogrunnlag": "vekeplan"
+      "datogrunnlag": "vekeplan",
+      "tema_dome": true
     },
     {
       "id": "open-sal-2026-10-07",
@@ -578,11 +611,12 @@
       "sluttdato": "2026-10-07",
       "fra": "20:00",
       "til": "22:00",
-      "tema": "",
+      "tema": "Fordjuping i pols",
       "instruktor": "",
-      "omtale": "Lagsrommet er ope for medlemmar. Aktivitet blir avtalt i Spond.",
+      "omtale": "Dømeskildring: Me bruker kvelden til repetisjon, samdans og eigne spørsmål.",
       "status": "planlagt",
-      "datogrunnlag": "vekeplan"
+      "datogrunnlag": "vekeplan",
+      "tema_dome": true
     },
     {
       "id": "bulder-og-brak-2026-10-13",
@@ -591,11 +625,12 @@
       "sluttdato": "2026-10-13",
       "fra": "17:30",
       "til": "19:00",
-      "tema": "",
+      "tema": "Hallingsteg og rytme",
       "instruktor": "",
-      "omtale": "Halling for barn og ungdom, om lag 7–18 år.",
+      "omtale": "Dømeskildring: Me arbeider med grunnsteg og rytme, med god tid til å prøve sjølv.",
       "status": "planlagt",
-      "datogrunnlag": "vekeplan"
+      "datogrunnlag": "vekeplan",
+      "tema_dome": true
     },
     {
       "id": "songdansgruppa-2026-10-13",
@@ -604,11 +639,12 @@
       "sluttdato": "2026-10-13",
       "fra": "18:00",
       "til": "19:30",
-      "tema": "",
+      "tema": "Tekst, rytme og flyt",
       "instruktor": "",
-      "omtale": "Songdans for alle.",
+      "omtale": "Dømeskildring: Me arbeider med tekstuttale og korleis rytmen ber dansen.",
       "status": "planlagt",
-      "datogrunnlag": "vekeplan"
+      "datogrunnlag": "vekeplan",
+      "tema_dome": true
     },
     {
       "id": "folkedans-for-alle-2026-10-13",
@@ -630,11 +666,12 @@
       "sluttdato": "2026-10-14",
       "fra": null,
       "til": null,
-      "tema": "",
+      "tema": "Rytme og grunnsteg",
       "instruktor": "",
-      "omtale": "Dømedato vald for å vise ei månadleg øving. Datoen er ikkje historisk stadfesta; klokkeslett er ikkje fastsett.",
+      "omtale": "Dømeskildring: Me øver roleg på puls og grunnsteg før me dansar saman.",
       "status": "dome",
-      "datogrunnlag": "dome"
+      "datogrunnlag": "dome",
+      "tema_dome": true
     },
     {
       "id": "grunnkurs-2026-10-14",
@@ -643,11 +680,12 @@
       "sluttdato": "2026-10-14",
       "fra": "19:30",
       "til": "21:00",
-      "tema": "",
+      "tema": "Polka og masurka",
       "instruktor": "",
-      "omtale": "Tema for kursa blir offentleggjorde i Spond.",
+      "omtale": "Dømeskildring: Me øver på rytme og enkle variasjonar.",
       "status": "planlagt",
-      "datogrunnlag": "vekeplan"
+      "datogrunnlag": "vekeplan",
+      "tema_dome": true
     },
     {
       "id": "open-sal-2026-10-14",
@@ -656,11 +694,12 @@
       "sluttdato": "2026-10-14",
       "fra": "20:00",
       "til": "22:00",
-      "tema": "",
+      "tema": "Turdans i lag",
       "instruktor": "",
-      "omtale": "Lagsrommet er ope for medlemmar. Aktivitet blir avtalt i Spond.",
+      "omtale": "Dømeskildring: Me samlar ei lita gruppe og repeterer dansar frå repertoaret.",
       "status": "planlagt",
-      "datogrunnlag": "vekeplan"
+      "datogrunnlag": "vekeplan",
+      "tema_dome": true
     },
     {
       "id": "bulder-og-brak-2026-10-20",
@@ -669,11 +708,12 @@
       "sluttdato": "2026-10-20",
       "fra": "17:30",
       "til": "19:00",
-      "tema": "",
+      "tema": "Spenst og balanse",
       "instruktor": "",
-      "omtale": "Halling for barn og ungdom, om lag 7–18 år.",
+      "omtale": "Dømeskildring: Me øver på kontroll og balanse og set saman ei kort danserekkje.",
       "status": "planlagt",
-      "datogrunnlag": "vekeplan"
+      "datogrunnlag": "vekeplan",
+      "tema_dome": true
     },
     {
       "id": "songdansgruppa-2026-10-20",
@@ -682,11 +722,12 @@
       "sluttdato": "2026-10-20",
       "fra": "18:00",
       "til": "19:30",
-      "tema": "",
+      "tema": "Songdans i ring",
       "instruktor": "",
-      "omtale": "Songdans for alle.",
+      "omtale": "Dømeskildring: Me øver på å halde songen og dansestega saman.",
       "status": "planlagt",
-      "datogrunnlag": "vekeplan"
+      "datogrunnlag": "vekeplan",
+      "tema_dome": true
     },
     {
       "id": "folkedans-for-alle-2026-10-20",
@@ -708,11 +749,12 @@
       "sluttdato": "2026-10-21",
       "fra": "19:30",
       "til": "21:00",
-      "tema": "",
+      "tema": "Turdans frå grunnen",
       "instruktor": "",
-      "omtale": "Tema for kursa blir offentleggjorde i Spond.",
+      "omtale": "Dømeskildring: Me prøver enkle formasjonar og øver på å finne plassen vår i dansen.",
       "status": "planlagt",
-      "datogrunnlag": "vekeplan"
+      "datogrunnlag": "vekeplan",
+      "tema_dome": true
     },
     {
       "id": "open-sal-2026-10-21",
@@ -721,11 +763,12 @@
       "sluttdato": "2026-10-21",
       "fra": "20:00",
       "til": "22:00",
-      "tema": "",
+      "tema": "Eigenøving",
       "instruktor": "",
-      "omtale": "Lagsrommet er ope for medlemmar. Aktivitet blir avtalt i Spond.",
+      "omtale": "Dømeskildring: Ta med ein dans du vil arbeide vidare med. Me fordeler golvet og hjelper kvarandre.",
       "status": "planlagt",
-      "datogrunnlag": "vekeplan"
+      "datogrunnlag": "vekeplan",
+      "tema_dome": true
     },
     {
       "id": "sondansen-2026-10-25",
@@ -734,11 +777,12 @@
       "sluttdato": "2026-10-25",
       "fra": null,
       "til": null,
-      "tema": "",
+      "tema": "Kontradans",
       "instruktor": "",
-      "omtale": "Dømedato vald for å vise ei månadleg øving. Datoen er ikkje historisk stadfesta; klokkeslett er ikkje fastsett.",
+      "omtale": "Dømeskildring: Me øver på formasjonar og samspelet mellom para.",
       "status": "dome",
-      "datogrunnlag": "dome"
+      "datogrunnlag": "dome",
+      "tema_dome": true
     },
     {
       "id": "bulder-og-brak-2026-10-27",
@@ -747,11 +791,12 @@
       "sluttdato": "2026-10-27",
       "fra": "17:30",
       "til": "19:00",
-      "tema": "",
+      "tema": "Samdans og uttrykk",
       "instruktor": "",
-      "omtale": "Halling for barn og ungdom, om lag 7–18 år.",
+      "omtale": "Dømeskildring: Me dansar i lag og prøver ulike måtar å variere uttrykket på.",
       "status": "planlagt",
-      "datogrunnlag": "vekeplan"
+      "datogrunnlag": "vekeplan",
+      "tema_dome": true
     },
     {
       "id": "songdansgruppa-2026-10-27",
@@ -760,11 +805,12 @@
       "sluttdato": "2026-10-27",
       "fra": "18:00",
       "til": "19:30",
-      "tema": "",
+      "tema": "Balladar og småviser",
       "instruktor": "",
-      "omtale": "Songdans for alle.",
+      "omtale": "Dømeskildring: Me repeterer ein lengre ballade og avsluttar med korte danseviser.",
       "status": "planlagt",
-      "datogrunnlag": "vekeplan"
+      "datogrunnlag": "vekeplan",
+      "tema_dome": true
     },
     {
       "id": "folkedans-for-alle-2026-10-27",
@@ -786,11 +832,12 @@
       "sluttdato": "2026-10-28",
       "fra": "19:30",
       "til": "21:00",
-      "tema": "",
+      "tema": "Vals og reinlender",
       "instruktor": "",
-      "omtale": "Tema for kursa blir offentleggjorde i Spond.",
+      "omtale": "Dømeskildring: Me lærer grunnstega og prøver dei i samdans.",
       "status": "planlagt",
-      "datogrunnlag": "vekeplan"
+      "datogrunnlag": "vekeplan",
+      "tema_dome": true
     },
     {
       "id": "open-sal-2026-10-28",
@@ -799,11 +846,12 @@
       "sluttdato": "2026-10-28",
       "fra": "20:00",
       "til": "22:00",
-      "tema": "",
+      "tema": "Fordjuping i pols",
       "instruktor": "",
-      "omtale": "Lagsrommet er ope for medlemmar. Aktivitet blir avtalt i Spond.",
+      "omtale": "Dømeskildring: Me bruker kvelden til repetisjon, samdans og eigne spørsmål.",
       "status": "planlagt",
-      "datogrunnlag": "vekeplan"
+      "datogrunnlag": "vekeplan",
+      "tema_dome": true
     },
     {
       "id": "bulder-og-brak-2026-11-03",
@@ -812,11 +860,12 @@
       "sluttdato": "2026-11-03",
       "fra": "17:30",
       "til": "19:00",
-      "tema": "",
+      "tema": "Hallingsteg og rytme",
       "instruktor": "",
-      "omtale": "Halling for barn og ungdom, om lag 7–18 år.",
+      "omtale": "Dømeskildring: Me arbeider med grunnsteg og rytme, med god tid til å prøve sjølv.",
       "status": "planlagt",
-      "datogrunnlag": "vekeplan"
+      "datogrunnlag": "vekeplan",
+      "tema_dome": true
     },
     {
       "id": "songdansgruppa-2026-11-03",
@@ -825,11 +874,12 @@
       "sluttdato": "2026-11-03",
       "fra": "18:00",
       "til": "19:30",
-      "tema": "",
+      "tema": "Tekst, rytme og flyt",
       "instruktor": "",
-      "omtale": "Songdans for alle.",
+      "omtale": "Dømeskildring: Me arbeider med tekstuttale og korleis rytmen ber dansen.",
       "status": "planlagt",
-      "datogrunnlag": "vekeplan"
+      "datogrunnlag": "vekeplan",
+      "tema_dome": true
     },
     {
       "id": "folkedans-for-alle-2026-11-03",
@@ -851,11 +901,12 @@
       "sluttdato": "2026-11-04",
       "fra": "19:30",
       "til": "21:00",
-      "tema": "",
+      "tema": "Polka og masurka",
       "instruktor": "",
-      "omtale": "Tema for kursa blir offentleggjorde i Spond.",
+      "omtale": "Dømeskildring: Me øver på rytme og enkle variasjonar.",
       "status": "planlagt",
-      "datogrunnlag": "vekeplan"
+      "datogrunnlag": "vekeplan",
+      "tema_dome": true
     },
     {
       "id": "open-sal-2026-11-04",
@@ -864,11 +915,12 @@
       "sluttdato": "2026-11-04",
       "fra": "20:00",
       "til": "22:00",
-      "tema": "",
+      "tema": "Turdans i lag",
       "instruktor": "",
-      "omtale": "Lagsrommet er ope for medlemmar. Aktivitet blir avtalt i Spond.",
+      "omtale": "Dømeskildring: Me samlar ei lita gruppe og repeterer dansar frå repertoaret.",
       "status": "planlagt",
-      "datogrunnlag": "vekeplan"
+      "datogrunnlag": "vekeplan",
+      "tema_dome": true
     },
     {
       "id": "bulder-og-brak-2026-11-10",
@@ -877,11 +929,12 @@
       "sluttdato": "2026-11-10",
       "fra": "17:30",
       "til": "19:00",
-      "tema": "",
+      "tema": "Spenst og balanse",
       "instruktor": "",
-      "omtale": "Halling for barn og ungdom, om lag 7–18 år.",
+      "omtale": "Dømeskildring: Me øver på kontroll og balanse og set saman ei kort danserekkje.",
       "status": "planlagt",
-      "datogrunnlag": "vekeplan"
+      "datogrunnlag": "vekeplan",
+      "tema_dome": true
     },
     {
       "id": "songdansgruppa-2026-11-10",
@@ -890,11 +943,12 @@
       "sluttdato": "2026-11-10",
       "fra": "18:00",
       "til": "19:30",
-      "tema": "",
+      "tema": "Songdans i ring",
       "instruktor": "",
-      "omtale": "Songdans for alle.",
+      "omtale": "Dømeskildring: Me øver på å halde songen og dansestega saman.",
       "status": "planlagt",
-      "datogrunnlag": "vekeplan"
+      "datogrunnlag": "vekeplan",
+      "tema_dome": true
     },
     {
       "id": "folkedans-for-alle-2026-11-10",
@@ -916,11 +970,12 @@
       "sluttdato": "2026-11-11",
       "fra": "19:30",
       "til": "21:00",
-      "tema": "",
+      "tema": "Turdans frå grunnen",
       "instruktor": "",
-      "omtale": "Tema for kursa blir offentleggjorde i Spond.",
+      "omtale": "Dømeskildring: Me prøver enkle formasjonar og øver på å finne plassen vår i dansen.",
       "status": "planlagt",
-      "datogrunnlag": "vekeplan"
+      "datogrunnlag": "vekeplan",
+      "tema_dome": true
     },
     {
       "id": "open-sal-2026-11-11",
@@ -929,11 +984,12 @@
       "sluttdato": "2026-11-11",
       "fra": "20:00",
       "til": "22:00",
-      "tema": "",
+      "tema": "Eigenøving",
       "instruktor": "",
-      "omtale": "Lagsrommet er ope for medlemmar. Aktivitet blir avtalt i Spond.",
+      "omtale": "Dømeskildring: Ta med ein dans du vil arbeide vidare med. Me fordeler golvet og hjelper kvarandre.",
       "status": "planlagt",
-      "datogrunnlag": "vekeplan"
+      "datogrunnlag": "vekeplan",
+      "tema_dome": true
     },
     {
       "id": "sondansen-2026-11-15",
@@ -942,11 +998,12 @@
       "sluttdato": "2026-11-15",
       "fra": null,
       "til": null,
-      "tema": "",
+      "tema": "Balldans",
       "instruktor": "",
-      "omtale": "Dømedato vald for å vise ei månadleg øving. Datoen er ikkje historisk stadfesta; klokkeslett er ikkje fastsett.",
+      "omtale": "Dømeskildring: Me repeterer nokre balldansar og set dei saman til ei lita danseøkt.",
       "status": "dome",
-      "datogrunnlag": "dome"
+      "datogrunnlag": "dome",
+      "tema_dome": true
     },
     {
       "id": "bulder-og-brak-2026-11-17",
@@ -955,11 +1012,12 @@
       "sluttdato": "2026-11-17",
       "fra": "17:30",
       "til": "19:00",
-      "tema": "",
+      "tema": "Samdans og uttrykk",
       "instruktor": "",
-      "omtale": "Halling for barn og ungdom, om lag 7–18 år.",
+      "omtale": "Dømeskildring: Me dansar i lag og prøver ulike måtar å variere uttrykket på.",
       "status": "planlagt",
-      "datogrunnlag": "vekeplan"
+      "datogrunnlag": "vekeplan",
+      "tema_dome": true
     },
     {
       "id": "songdansgruppa-2026-11-17",
@@ -968,11 +1026,12 @@
       "sluttdato": "2026-11-17",
       "fra": "18:00",
       "til": "19:30",
-      "tema": "",
+      "tema": "Balladar og småviser",
       "instruktor": "",
-      "omtale": "Songdans for alle.",
+      "omtale": "Dømeskildring: Me repeterer ein lengre ballade og avsluttar med korte danseviser.",
       "status": "planlagt",
-      "datogrunnlag": "vekeplan"
+      "datogrunnlag": "vekeplan",
+      "tema_dome": true
     },
     {
       "id": "folkedans-for-alle-2026-11-17",
@@ -994,11 +1053,12 @@
       "sluttdato": "2026-11-18",
       "fra": null,
       "til": null,
-      "tema": "",
+      "tema": "Samdans og variasjon",
       "instruktor": "",
-      "omtale": "Dømedato vald for å vise ei månadleg øving. Datoen er ikkje historisk stadfesta; klokkeslett er ikkje fastsett.",
+      "omtale": "Dømeskildring: Me prøver variasjonar og finn flyten mellom dei.",
       "status": "dome",
-      "datogrunnlag": "dome"
+      "datogrunnlag": "dome",
+      "tema_dome": true
     },
     {
       "id": "grunnkurs-2026-11-18",
@@ -1007,11 +1067,12 @@
       "sluttdato": "2026-11-18",
       "fra": "19:30",
       "til": "21:00",
-      "tema": "",
+      "tema": "Vals og reinlender",
       "instruktor": "",
-      "omtale": "Tema for kursa blir offentleggjorde i Spond.",
+      "omtale": "Dømeskildring: Me lærer grunnstega og prøver dei i samdans.",
       "status": "planlagt",
-      "datogrunnlag": "vekeplan"
+      "datogrunnlag": "vekeplan",
+      "tema_dome": true
     },
     {
       "id": "open-sal-2026-11-18",
@@ -1020,11 +1081,12 @@
       "sluttdato": "2026-11-18",
       "fra": "20:00",
       "til": "22:00",
-      "tema": "",
+      "tema": "Fordjuping i pols",
       "instruktor": "",
-      "omtale": "Lagsrommet er ope for medlemmar. Aktivitet blir avtalt i Spond.",
+      "omtale": "Dømeskildring: Me bruker kvelden til repetisjon, samdans og eigne spørsmål.",
       "status": "planlagt",
-      "datogrunnlag": "vekeplan"
+      "datogrunnlag": "vekeplan",
+      "tema_dome": true
     },
     {
       "id": "bulder-og-brak-2026-11-24",
@@ -1033,11 +1095,12 @@
       "sluttdato": "2026-11-24",
       "fra": "17:30",
       "til": "19:00",
-      "tema": "",
+      "tema": "Hallingsteg og rytme",
       "instruktor": "",
-      "omtale": "Halling for barn og ungdom, om lag 7–18 år.",
+      "omtale": "Dømeskildring: Me arbeider med grunnsteg og rytme, med god tid til å prøve sjølv.",
       "status": "planlagt",
-      "datogrunnlag": "vekeplan"
+      "datogrunnlag": "vekeplan",
+      "tema_dome": true
     },
     {
       "id": "songdansgruppa-2026-11-24",
@@ -1046,11 +1109,12 @@
       "sluttdato": "2026-11-24",
       "fra": "18:00",
       "til": "19:30",
-      "tema": "",
+      "tema": "Tekst, rytme og flyt",
       "instruktor": "",
-      "omtale": "Songdans for alle.",
+      "omtale": "Dømeskildring: Me arbeider med tekstuttale og korleis rytmen ber dansen.",
       "status": "planlagt",
-      "datogrunnlag": "vekeplan"
+      "datogrunnlag": "vekeplan",
+      "tema_dome": true
     },
     {
       "id": "folkedans-for-alle-2026-11-24",
@@ -1072,11 +1136,12 @@
       "sluttdato": "2026-11-25",
       "fra": "19:30",
       "til": "21:00",
-      "tema": "",
+      "tema": "Polka og masurka",
       "instruktor": "",
-      "omtale": "Tema for kursa blir offentleggjorde i Spond.",
+      "omtale": "Dømeskildring: Me øver på rytme og enkle variasjonar.",
       "status": "planlagt",
-      "datogrunnlag": "vekeplan"
+      "datogrunnlag": "vekeplan",
+      "tema_dome": true
     },
     {
       "id": "open-sal-2026-11-25",
@@ -1085,11 +1150,12 @@
       "sluttdato": "2026-11-25",
       "fra": "20:00",
       "til": "22:00",
-      "tema": "",
+      "tema": "Turdans i lag",
       "instruktor": "",
-      "omtale": "Lagsrommet er ope for medlemmar. Aktivitet blir avtalt i Spond.",
+      "omtale": "Dømeskildring: Me samlar ei lita gruppe og repeterer dansar frå repertoaret.",
       "status": "planlagt",
-      "datogrunnlag": "vekeplan"
+      "datogrunnlag": "vekeplan",
+      "tema_dome": true
     },
     {
       "id": "bulder-og-brak-2026-12-01",
@@ -1098,11 +1164,12 @@
       "sluttdato": "2026-12-01",
       "fra": "17:30",
       "til": "19:00",
-      "tema": "",
+      "tema": "Spenst og balanse",
       "instruktor": "",
-      "omtale": "Halling for barn og ungdom, om lag 7–18 år.",
+      "omtale": "Dømeskildring: Me øver på kontroll og balanse og set saman ei kort danserekkje.",
       "status": "planlagt",
-      "datogrunnlag": "vekeplan"
+      "datogrunnlag": "vekeplan",
+      "tema_dome": true
     },
     {
       "id": "songdansgruppa-2026-12-01",
@@ -1111,11 +1178,12 @@
       "sluttdato": "2026-12-01",
       "fra": "18:00",
       "til": "19:30",
-      "tema": "",
+      "tema": "Songdans i ring",
       "instruktor": "",
-      "omtale": "Songdans for alle.",
+      "omtale": "Dømeskildring: Me øver på å halde songen og dansestega saman.",
       "status": "planlagt",
-      "datogrunnlag": "vekeplan"
+      "datogrunnlag": "vekeplan",
+      "tema_dome": true
     },
     {
       "id": "folkedans-for-alle-2026-12-01",
@@ -1137,11 +1205,12 @@
       "sluttdato": "2026-12-02",
       "fra": null,
       "til": null,
-      "tema": "",
+      "tema": "Rytme og grunnsteg",
       "instruktor": "",
-      "omtale": "Dømedato vald for å vise ei månadleg øving. Datoen er ikkje historisk stadfesta; klokkeslett er ikkje fastsett.",
+      "omtale": "Dømeskildring: Me øver roleg på puls og grunnsteg før me dansar saman.",
       "status": "dome",
-      "datogrunnlag": "dome"
+      "datogrunnlag": "dome",
+      "tema_dome": true
     },
     {
       "id": "grunnkurs-2026-12-02",
@@ -1150,11 +1219,12 @@
       "sluttdato": "2026-12-02",
       "fra": "19:30",
       "til": "21:00",
-      "tema": "",
+      "tema": "Turdans frå grunnen",
       "instruktor": "",
-      "omtale": "Tema for kursa blir offentleggjorde i Spond.",
+      "omtale": "Dømeskildring: Me prøver enkle formasjonar og øver på å finne plassen vår i dansen.",
       "status": "planlagt",
-      "datogrunnlag": "vekeplan"
+      "datogrunnlag": "vekeplan",
+      "tema_dome": true
     },
     {
       "id": "open-sal-2026-12-02",
@@ -1163,11 +1233,12 @@
       "sluttdato": "2026-12-02",
       "fra": "20:00",
       "til": "22:00",
-      "tema": "",
+      "tema": "Eigenøving",
       "instruktor": "",
-      "omtale": "Lagsrommet er ope for medlemmar. Aktivitet blir avtalt i Spond.",
+      "omtale": "Dømeskildring: Ta med ein dans du vil arbeide vidare med. Me fordeler golvet og hjelper kvarandre.",
       "status": "planlagt",
-      "datogrunnlag": "vekeplan"
+      "datogrunnlag": "vekeplan",
+      "tema_dome": true
     },
     {
       "id": "sondansen-2026-12-06",
@@ -1176,11 +1247,12 @@
       "sluttdato": "2026-12-06",
       "fra": null,
       "til": null,
-      "tema": "",
+      "tema": "Kontradans",
       "instruktor": "",
-      "omtale": "Dømedato vald for å vise ei månadleg øving. Datoen er ikkje historisk stadfesta; klokkeslett er ikkje fastsett.",
+      "omtale": "Dømeskildring: Me øver på formasjonar og samspelet mellom para.",
       "status": "dome",
-      "datogrunnlag": "dome"
+      "datogrunnlag": "dome",
+      "tema_dome": true
     }
   ]
 }
