@@ -60,13 +60,14 @@ def event_list(group=None):
             else:
                 status = ''
             teacher = f'<p><strong>Instruktør:</strong> {escape(e["instruktor"])}</p>' if e['instruktor'] else ''
+            musician = f'<p><strong>Musikar:</strong> {escape(e["musikar"])}</p>' if e.get('musikar') else ''
             provenance = {'datofesta': 'Dato og tema er henta frå den publiserte semesterplanen.', 'vekeplan': 'Datoen er utleidd frå vekeplanen. Sjå merknadene om oppstart, avslutning og unntak.', 'dome': 'Dømedato for vising av kalenderen. Dette er ikkje ein stadfesta historisk aktivitet.'}[e['datogrunnlag']]
             if e.get('tema_dome'):
                 provenance += ' Tema og skildring er dømeinnhald til prototypen.'
             note = f'<p>{escape(e["omtale"])}</p>' if e['omtale'] else ''
             output.append(f'''<details class="event-item" id="{e['id']}" data-event data-group="{e['gruppe']}" data-month="{day:%Y-%m}">
 <summary><span class="event-date"><time datetime="{e['dato']}">{date_label(e)}</time><small>{DAYS[day.weekday()]}</small></span><span class="event-title"><strong>{NAMES[e['gruppe']]}</strong>{theme}</span><span class="event-when">{time_label(e)}{status}</span><span class="event-expand" aria-hidden="true">+</span></summary>
-<div class="event-description">{teacher}{note}<p><a href="@@ovingar/{e['gruppe']}/">Om gruppa og praktisk informasjon →</a></p><p class="muted">{provenance}</p></div></details>''')
+<div class="event-description">{teacher}{musician}{note}<p><a href="@@ovingar/{e['gruppe']}/">Om gruppa og praktisk informasjon →</a></p><p class="muted">{provenance}</p></div></details>''')
         output.append('</section>')
     output.append('</div><p class="panel" data-calendar-empty hidden>Ingen oppføringar passar med valet. Prøv ei anna gruppe eller ein annan månad.</p>')
     return ''.join(output)

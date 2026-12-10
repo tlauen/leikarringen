@@ -67,6 +67,40 @@ Unntaket er den opne visingsskissa, som ikkje har nokon lagringsfunksjon.
 
 ## Øvingar og semester
 
+### Arbeidsark og publisering
+
+`/redaksjon/ovingar/` har eit lokalt planleggingsark med kolonnane dato, tema,
+instruktør, musikar, avtalt honorar, styreansvar, kommentar og offentleg skildring.
+Tab flyttar fokus bortover og Enter nedover. Alt+Enter gir linjeskift. Innliming
+frå Excel støttar fleire rader og kolonnar, også siterte celler med linjeskift.
+Ei innliming som går utanfor dei synlege radene/kolonnane, blir avvist samla.
+
+Interne verdiar i den opne prototypen er oppdikta. Ingen interne opplysningar
+frå det vedlagde reknearkbiletet er kopierte inn. Avtalestatus blir vist med tekst
+og radfarge. Instruktør, musikar, honorar og styreansvar kan vere avtalte, uavklarte
+eller ikkje relevante. Endring av desse felta krev ny avklaring av den aktuelle
+avtalen; endring av dato krev ny avklaring av alle avtalane.
+
+Offentleg førehandsvising byggjer eit nytt objekt med berre dato/datospenn, tema,
+instruktør, musikar og skildring, med offentleg gruppenamn som kontekst. Honorar,
+styreansvar, kommentar og avtalestatus er aldri med i dette objektet. Ein kan
+publisere éi rad, valde synlege rader eller heile semesteret. Dialogen har eit val
+for berre datoar og grupper, utan tema, instruktør, musikar og skildring. Dette
+erstattar den offentlege kopien i prøva med det førehandsviste innhaldet.
+Publisering krev gyldige datoar, men krev ikkje ferdige avtalar eller utfylt tema.
+Avtalestatus er uavhengig av publisering. Filtrering tek vare på prøvetekst, og
+skjulte radval blir ikkje tekne med ved publisering av valde rader. «Heile semesteret»
+tek uttrykkeleg med alle radene uavhengig av filter og viser talet før stadfesting.
+
+«Publisering» oppdaterer berre ein kopi i minnet i nettlesarfana. Den verkelege
+nettsida og filene i repoet blir ikkje endra; omlasting tilbakestiller prøva.
+Det finst ingen lokal lagring eller nettverkskall for arbeidsarket. For produksjon
+må interne avtalar lagrast bak innlogging, og ei eiga publiseringsteneste må
+handheve same avgrensing av offentlege felt på tenarsida.
+
+HTML blir bygd i `verktoy/planleggingsark.py`. Oppførsel og vising ligg i
+`assets/semesterplan.js` og `assets/semesterplan.css`.
+
 ### Hausten 2026 i førehandsvisinga
 
 `innhald/haust-2026.json` er felles datakjelde for kalenderen, gruppesidene og
