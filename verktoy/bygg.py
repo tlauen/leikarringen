@@ -3,10 +3,14 @@ from pathlib import Path
 from html import escape
 import json
 import hashlib
-from kalender import EVENTS, NAMES, filters, event_list, source_notes
+from kalender import EVENTS, NAMES, filters, event_list, source_notes, time_label
 from bygg_innhald import build_content
+from bygg_dansetilbod import build_dance_page
+from seo import SiteSEO
+from bygg_arrangement import build_event_pages
 
 ROOT = Path(__file__).resolve().parents[1]
+SEO = SiteSEO()
 PENPOT = json.loads((ROOT / 'innhald/penpot-tekstar.json').read_text())
 
 def penpot_text(key):
@@ -29,16 +33,16 @@ def asset_url(prefix, name):
     digest = hashlib.sha256((ROOT / 'assets' / name).read_bytes()).hexdigest()[:12]
     return f'{prefix}assets/{name}?v={digest}'
 
-def write_page(route, title, content):
+def write_page(route, title, content, *, description=None, approved=False):
     depth = len(Path(route).parts) if route else 0
     prefix = '../' * depth or './'
     def nav():
         return ''.join(f'<a href="{prefix}{url}"' + (' class="nav-join"' if url == 'bli-med/' else '') + (' aria-current="page"' if route == url.rstrip('/') else '') + f'>{label}</a>' for url, label in NAV)
+    metadata = SEO.metadata(route, title, content, description=description, approved=approved or SEO.config["sider"].get(route, {}).get("godkjend", False))
     html = f'''<!doctype html>
 <html lang="nn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{escape(title)} · Leikarringen i BUL Oslo</title>
-<meta name="description" content="Folkedans, songdans og danseglede i Leikarringen i BUL Oslo. Finn øvingstider og gruppa som passar for deg.">
-<meta name="robots" content="noindex"><link rel="icon" href="{prefix}assets/logo.svg" type="image/svg+xml">
+{metadata}
+<link rel="icon" href="{prefix}assets/logo.svg" type="image/svg+xml">
 <link rel="stylesheet" href="{asset_url(prefix, "site.css")}"><script src="{asset_url(prefix, "site.js")}" defer></script></head>
 <body><a class="skip" href="#innhald">Hopp til innhaldet</a>
 <div class="bul"><div class="wrap"><a href="https://www.bul.no/">← Til BUL Oslo<span class="long"> / Bondeungdomslaget i Oslo</span></a></div></div>
@@ -60,8 +64,9 @@ def photo():
     return f'<figure><img src="@@assets/leikfest-2025.jpg" alt="Dansarar held kvarandre i hendene i ein stor ring under Leikfest 2025" width="1024" height="683"><figcaption><a href="{PHOTO}">Leikfest 2025 · Leikarringen sitt Flickr-arkiv ↗</a></figcaption></figure>'
 
 
-write_page('', 'Velkomen', f'''<section class="hero"><div><div class="hero-copy"><p class="eyebrow">Folkedans midt i Oslo</p><h1>Dans folkedans med oss!</h1><p class="lead">Me dansar, syng og lærer saman. Her er det plass til nye og røynde dansarar.</p></div><div class="actions"><a class="button" href="ovingar/">Finn ei øving</a><a class="button secondary" href="bli-med/">Ny hos oss?</a></div></div>{photo()}</section>
+write_page('', 'Velkomen', f'''<section class="hero"><div><div class="hero-copy"><p class="eyebrow">Folkedans midt i Oslo</p><h1>Dans folkedans med oss!</h1><p class="lead">Me dansar, syng og lærer saman i Oslo sentrum. Her er det plass til nye og røynde dansarar.</p></div><div class="actions"><a class="button" href="ovingar/">Finn ei øving</a><a class="button secondary" href="bli-med/">Ny hos oss?</a></div></div>{photo()}</section>
 <section><h2>{penpot_text("framside_ovingar")}</h2><p class="muted">{penpot_text("semester")}</p>{schedule()}<div class="actions"><a class="button" href="ovingar/">Sjå kalenderen</a></div><p class="muted">Tidene er den faste vekeplanen. I kalenderen finn du haustprogrammet for 2026 med datoar, tema og merknader.</p></section>
+<section><h2>Finn din veg inn i folkedansen</h2><p>Vil du lære å danse? <a href="ovingar/grunnkurs/">Les om grunnkurset i folkedans i Oslo</a>, eller bli kjend med <a href="gammaldans/">gammaldans, vals, polka og reinlender</a>.</p></section>
 <section class="columns"><div><h3><a href="medlemmar/">For medlemmar →</a></h3><p>Årsmøte, dokument og utlån.</p></div><div><h3><a href="medlemsfordelar/">Medlemsfordelar →</a></h3><p>Rabattar, kurs og opplevingar gjennom Noregs Ungdomslag.</p></div><div><h3><a href="arkiv/">Film og bilete →</a></h3><p>Opplev dansen og fellesskapet.</p></div></section>''')
 
 write_page('ovingar', 'Kalender · Hausten 2026', f'''<p class="eyebrow">Kalender · semesterarkiv</p><h1>Hausten 2026</h1><p class="lead">{penpot_text("ovingar_innleiing")}</p><div class="notice">Dette er haustprogrammet for 2026. Finnskogpolslaget og Søndansen har <strong>dømedatoar</strong>. For dei andre gruppene skil me mellom publiserte datoar og datoar utleidde frå vekeplanen. Tema og skildringar for andre grupper enn Folkedans for alle er døme.</div>{filters()}{event_list()}{source_notes()}''')
@@ -94,4 +99,8 @@ benefit_list = '<ul class="link-list">' + ''.join(
 ) + '</ul>'
 write_page('medlemsfordelar', 'Medlemsfordelar', f'''<p class="eyebrow">Medlemskap</p><h1>Meir å vere med på.</h1><p class="lead">Som medlem i Noregs Ungdomslag får du rabattar, kurs og kulturopplevingar. Her er fordelane NU tilbyr enkeltmedlemmar.</p><div class="panel"><h2>Slik brukar du fordelane</h2><p>Fleire avtalar krev gyldig medlemskort. Følg lenkja ved kvar fordel for vilkår og informasjon om bestilling.</p><a href="https://www.ungdomslag.no/ressursar/rettleiingar/medlemskort">Finn medlemskortet ditt ↗</a></div><section><h2>Fordelar for deg som medlem</h2>{benefit_list}</section><section><h2>Fordelar for laget</h2><p>NU har òg eigne avtalar og støtteordningar for lokallag.</p><a href="https://www.ungdomslag.no/fordeler-ved-lagsmedlemskap">Les om lagsfordelane hos NU ↗</a></section><section><p class="muted">Kjelde: <a href="{benefits["kjelde"]}">Noregs Ungdomslag</a>. Opplysningane er kontrollerte 10. desember 2026. Gjeldande vilkår finn du hos NU.</p><a class="button" href="@@bli-med/">Bli med i Leikarringen</a></section>''')
 build_content(write_page, photo, penpot_text)
+build_dance_page(write_page)
+
+build_event_pages(write_page, SEO)
+SEO.write_outputs()
 print('Bygde den offentlege førehandsvisinga.')

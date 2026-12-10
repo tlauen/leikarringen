@@ -1,0 +1,20 @@
+{
+  "tittel": "Gammaldans i Oslo",
+  "innleiing": "Vil du danse vals, polka eller reinlender? I Leikarringen i BUL Oslo kan du møte folkedansen gjennom grunnkurs og øvingar i Oslo sentrum.",
+  "avsnitt": [
+    "Gammaldans, òg skrive gammeldans, er ei samlenemning for fleire pardansar. Du møter òg nemninga runddans. Vals, polka og reinlender er døme på dansar i denne familien.",
+    "På grunnkurset kan du lære folkedans frå grunnen. Folkedans for alle har eit variert program for nye og røynde dansarar. Kva dansar me arbeider med den enkelte kvelden, finn du i semesterplanen. Me har ikkje eigne faste kurs i kvar av dansane."
+  ],
+  "dansar": [
+    {"id": "vals", "namn": "Vals", "omtale": "Vals er ein pardans i tretakt. På ei øving kan du arbeide med grunnsteg, samdans og det å finne flyten rundt i salen."},
+    {"id": "polka", "namn": "Polka", "omtale": "Polka er ein livleg pardans med mange variantar. Steg, rytme og samspelet med partnaren er ein del av det du kan øve på."},
+    {"id": "reinlender", "namn": "Reinlender", "omtale": "Reinlender er ein pardans der steg og vendingar blir sette saman i eit attkjenneleg mønster. Repetisjon gir rom for å bli trygg på rytmen og danse saman."
+    }
+  ],
+  "sporsmal": [
+    {"sporsmal": "Eg har aldri dansa før. Kvar byrjar eg?", "svar": "Grunnkurset er til for deg som vil lære frå grunnen. Les presentasjonen av kurset og ta kontakt om du er usikker på kva gruppe som passar."},
+    {"sporsmal": "Må eg ha med dansepartnar?", "svar": "Ta kontakt med oss før første øving dersom du kjem utan partnar, så kan me forklare korleis øvinga er lagd opp."},
+    {"sporsmal": "Kvar dansar de?", "svar": "Me held til hos BUL i Rosenkrantz’ gate 8, 0159 Oslo. Sjå øvingsinformasjonen for kva sal de skal vere i."},
+    {"sporsmal": "Kva kostar det?", "svar": "Du finn oppdaterte medlemsprisar og pris for enkeltøving på «Bli med». Der kan du òg melde deg inn."}
+  ]
+}

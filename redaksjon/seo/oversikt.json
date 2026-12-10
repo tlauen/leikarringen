@@ -1,0 +1,914 @@
+[
+  {
+    "route": "",
+    "tittel": "Folkedans i Oslo – dans med Leikarringen i BUL",
+    "skildring": "Dans folkedans i Oslo sentrum med Leikarringen i BUL. Finn gruppene våre, grunnkurs, øvingstider, prisar og vegen til Rosenkrantz’ gate 8.",
+    "url": "https://tlauen.github.io/leikarringen/",
+    "robots": "noindex, follow",
+    "godkjend": false
+  },
+  {
+    "route": "ovingar",
+    "tittel": "Folkedans i Oslo – kalender og semesterplan",
+    "skildring": "Sjå øvingar, tema og instruktørar for gruppene i Leikarringen i BUL Oslo. Kalenderen viser hausten 2026 og merkte dømedatoar.",
+    "url": "https://tlauen.github.io/leikarringen/ovingar/",
+    "robots": "noindex, follow",
+    "godkjend": false
+  },
+  {
+    "route": "bli-med",
+    "tittel": "Bli med på folkedans i Oslo – prisar og vegvising",
+    "skildring": "Finn prisar, innmelding og vegen til Leikarringen i BUL Oslo. Me dansar i Rosenkrantz’ gate 8, nær Stortinget og Nationaltheatret.",
+    "url": "https://tlauen.github.io/leikarringen/bli-med/",
+    "robots": "noindex, follow",
+    "godkjend": false
+  },
+  {
+    "route": "medlemsfordelar",
+    "tittel": "Medlemsfordelar i Leikarringen og Noregs Ungdomslag",
+    "skildring": "Sjå rabattar, kurs og kulturopplevingar gjennom Noregs Ungdomslag, og korleis du som medlem i Leikarringen kan bruke fordelane.",
+    "url": "https://tlauen.github.io/leikarringen/medlemsfordelar/",
+    "robots": "noindex, follow",
+    "godkjend": false
+  },
+  {
+    "route": "ovingar/folkedans-for-alle",
+    "tittel": "Folkedans for alle i Oslo – øvingar og danseglede",
+    "skildring": "Folkedans for nye og røynde dansarar i Oslo sentrum. Sjå tema, instruktørar og datoar for Folkedans for alle i Leikarringen i BUL.",
+    "url": "https://tlauen.github.io/leikarringen/ovingar/folkedans-for-alle/",
+    "robots": "noindex, follow",
+    "godkjend": false
+  },
+  {
+    "route": "ovingar/bulder-og-brak",
+    "tittel": "BULder og brak · Leikarringen i BUL Oslo",
+    "skildring": "BULder og brak er ei gruppe med unge, ivrige hallingdansarar. Gruppa vart danna i 2009 og er ein del av Leikarringen. Både jenter og gutar er velkomne. BULder og brak i Oslo. Tysdagar 17:30–19:00.",
+    "url": "https://tlauen.github.io/leikarringen/ovingar/bulder-og-brak/",
+    "robots": "noindex, follow",
+    "godkjend": false
+  },
+  {
+    "route": "ovingar/songdansgruppa",
+    "tittel": "Songdansgruppa · Leikarringen i BUL Oslo",
+    "skildring": "I songdansen er det songen som gir musikken til dansen. Songdans har lenge hatt ein eigen plass i Leikarringen, både på øving, på 17. mai og på leikfestar og stordanskveldar. Songdansgruppa i Oslo. Tysdagar 18:00–19:30.",
+    "url": "https://tlauen.github.io/leikarringen/ovingar/songdansgruppa/",
+    "robots": "noindex, follow",
+    "godkjend": false
+  },
+  {
+    "route": "ovingar/grunnkurs",
+    "tittel": "Grunnkurs i folkedans i Oslo – lær å danse",
+    "skildring": "Vil du lære folkedans frå grunnen? Les om grunnkurset i Leikarringen i BUL Oslo, sjå semesterplanen og finn prisar og øvingsstad.",
+    "url": "https://tlauen.github.io/leikarringen/ovingar/grunnkurs/",
+    "robots": "noindex, follow",
+    "godkjend": false
+  },
+  {
+    "route": "ovingar/open-sal",
+    "tittel": "Open sal · Leikarringen i BUL Oslo",
+    "skildring": "På onsdagskveldane er lagsrommet ope for medlemmar som vil ta initiativ til meir dans. Det kan vere fordjuping i ein dans, eit lite kurs eller ein lågterskel dansekveld. Open sal i Oslo. Onsdagar 20:00–22:00.",
+    "url": "https://tlauen.github.io/leikarringen/ovingar/open-sal/",
+    "robots": "noindex, follow",
+    "godkjend": false
+  },
+  {
+    "route": "ovingar/finnskogpolslaget",
+    "tittel": "Finnskogpolslaget · Leikarringen i BUL Oslo",
+    "skildring": "Ei gruppe for deg som vil bruke meir tid på polsdansen frå Finnskogen. Me øver på samdans, rytme og variasjonar, med høve til å fordjupe oss over fleire samlingar. Finnskogpolslaget i Oslo. Éin onsdag i månaden.",
+    "url": "https://tlauen.github.io/leikarringen/ovingar/finnskogpolslaget/",
+    "robots": "noindex, follow",
+    "godkjend": false
+  },
+  {
+    "route": "ovingar/sondansen",
+    "tittel": "Søndansen · Leikarringen i BUL Oslo",
+    "skildring": "Søndansen samlar dansarar som er glade i kontradans, rekkjedans og balldans. Her dansar me i formasjonar og opplever samspelet mellom musikken, paret og heile gruppa. Søndansen i Oslo. Éin sundag i månaden.",
+    "url": "https://tlauen.github.io/leikarringen/ovingar/sondansen/",
+    "robots": "noindex, follow",
+    "godkjend": false
+  },
+  {
+    "route": "ovingar/kjellarstova-spelemannslag",
+    "tittel": "Kjellarstova Spelemannslag · Leikarringen i BUL Oslo",
+    "skildring": "Eit mogleg møtestad for spelemenn som vil spele til dans og utvikle eit felles repertoar. Me ser føre oss samspel med vekt på slåttar som fungerer godt på dansegolvet. Kjellarstova Spelemannslag i Oslo. Mogleg torsdagsaktivitet.",
+    "url": "https://tlauen.github.io/leikarringen/ovingar/kjellarstova-spelemannslag/",
+    "robots": "noindex, follow",
+    "godkjend": false
+  },
+  {
+    "route": "om",
+    "tittel": "Leikarring i Oslo – om Leikarringen og gruppene våre",
+    "skildring": "Kva er ein leikarring? Bli kjend med folkedansen, fellesskapet og undergruppene i Leikarringen, eit særlag i Bondeungdomslaget i Oslo.",
+    "url": "https://tlauen.github.io/leikarringen/om/",
+    "robots": "noindex, follow",
+    "godkjend": false
+  },
+  {
+    "route": "medlemmar/dokument/arsmotepapir-2026",
+    "tittel": "Innkalling og sakspapir · Leikarringen i BUL Oslo",
+    "skildring": "Sakliste og møtepapir til årsmøtet 24. februar 2026.",
+    "url": "https://tlauen.github.io/leikarringen/medlemmar/dokument/arsmotepapir-2026/",
+    "robots": "noindex, follow",
+    "godkjend": false
+  },
+  {
+    "route": "medlemmar/dokument/arsmeldingar-2026",
+    "tittel": "Årsmeldingar · Leikarringen i BUL Oslo",
+    "skildring": "Meldingar frå styret og gruppene, lagde fram på årsmøtet i 2026.",
+    "url": "https://tlauen.github.io/leikarringen/medlemmar/dokument/arsmeldingar-2026/",
+    "robots": "noindex, follow",
+    "godkjend": false
+  },
+  {
+    "route": "medlemmar/dokument/arbeidsplan-2026",
+    "tittel": "Arbeidsplan 2026 · Leikarringen i BUL Oslo",
+    "skildring": "Mål, tiltak og faste aktivitetar i arbeidsplanen.",
+    "url": "https://tlauen.github.io/leikarringen/medlemmar/dokument/arbeidsplan-2026/",
+    "robots": "noindex, follow",
+    "godkjend": false
+  },
+  {
+    "route": "medlemmar/dokument/protokoll-dome-2026",
+    "tittel": "Protokoll frå årsmøte – døme · Leikarringen i BUL Oslo",
+    "skildring": "Oppdikta dokument som viser korleis ein møteprotokoll kan presenterast.",
+    "url": "https://tlauen.github.io/leikarringen/medlemmar/dokument/protokoll-dome-2026/",
+    "robots": "noindex, follow",
+    "godkjend": false
+  },
+  {
+    "route": "medlemmar/dokument/referat-dome-2025",
+    "tittel": "Referat frå styremøte – døme · Leikarringen i BUL Oslo",
+    "skildring": "Oppdikta referat med saksliste og oppfølging av aktivitet, utlån og informasjon.",
+    "url": "https://tlauen.github.io/leikarringen/medlemmar/dokument/referat-dome-2025/",
+    "robots": "noindex, follow",
+    "godkjend": false
+  },
+  {
+    "route": "medlemmar",
+    "tittel": "For medlemmar – dokument og Spond i Leikarringen",
+    "skildring": "Finn årsmøtepapir, protokollar, Spond-gruppekode og lenkjer til utlån og medlemsfordelar i Leikarringen i BUL Oslo.",
+    "url": "https://tlauen.github.io/leikarringen/medlemmar/",
+    "robots": "noindex, follow",
+    "godkjend": false
+  },
+  {
+    "route": "utlan",
+    "tittel": "Utlån i Leikarringen – utstyr og lånevilkår",
+    "skildring": "Sjå prototypen på Leikarringen si utlånsoversikt: utstyr, omtalar, vilkår og framgangsmåte for å avtale lån.",
+    "url": "https://tlauen.github.io/leikarringen/utlan/",
+    "robots": "noindex, follow",
+    "godkjend": false
+  },
+  {
+    "route": "arkiv",
+    "tittel": "Folkedans på film og bilete – Leikarringen i BUL Oslo",
+    "skildring": "Opplev folkedansen og fellesskapet i Leikarringen gjennom film og bilete. Sjå Rugen frå Søgne og bilete frå Leikfest.",
+    "url": "https://tlauen.github.io/leikarringen/arkiv/",
+    "robots": "noindex, follow",
+    "godkjend": false
+  },
+  {
+    "route": "songdans",
+    "tittel": "Songdans – songtekstar og lyd frå Leikarringen",
+    "skildring": "Høyr songdansopptak frå Leikarringen sitt arkiv og sjå korleis songtekst og melodi kan samlast. Les òg om Songdansgruppa i Oslo.",
+    "url": "https://tlauen.github.io/leikarringen/songdans/",
+    "robots": "noindex, follow",
+    "godkjend": false
+  },
+  {
+    "route": "kontakt",
+    "tittel": "Kontakt Leikarringen i BUL Oslo",
+    "skildring": "Kontakt Leikarringen på leikarringen@bul.no. Finn øvingsadressa i Rosenkrantz’ gate 8 og sjå presentasjonen av styret i prototypen.",
+    "url": "https://tlauen.github.io/leikarringen/kontakt/",
+    "robots": "noindex, follow",
+    "godkjend": false
+  },
+  {
+    "route": "gammaldans",
+    "tittel": "Gammaldans i Oslo – vals, polka og reinlender",
+    "skildring": "Nysgjerrig på gammaldans i Oslo? Les om vals, polka og reinlender, og finn grunnkurset og folkedansøvingane til Leikarringen i BUL Oslo.",
+    "url": "https://tlauen.github.io/leikarringen/gammaldans/",
+    "robots": "noindex, follow",
+    "godkjend": false
+  },
+  {
+    "route": "arrangement/songdansgruppa-2026-08-18",
+    "tittel": "Songdansgruppa – Songdans i ring · 18. august 2026 · Leikarringen i BUL Oslo",
+    "skildring": "Songdansgruppa – Songdans i ring i Oslo, 18. august 2026. 18:00–19:30. Dømeskildring: Me øver på å halde songen og dansestega saman.",
+    "url": "https://tlauen.github.io/leikarringen/arrangement/songdansgruppa-2026-08-18/",
+    "robots": "noindex, follow",
+    "godkjend": false
+  },
+  {
+    "route": "arrangement/folkedans-for-alle-2026-08-18",
+    "tittel": "Folkedans for alle – Dansefest · 18. august 2026 · Leikarringen i BUL Oslo",
+    "skildring": "Folkedans for alle – Dansefest i Oslo, 18. august 2026. 19:30–21:30. ",
+    "url": "https://tlauen.github.io/leikarringen/arrangement/folkedans-for-alle-2026-08-18/",
+    "robots": "noindex, follow",
+    "godkjend": false
+  },
+  {
+    "route": "arrangement/grunnkurs-2026-08-19",
+    "tittel": "Grunnkurs i folkedans – Vals og reinlender · 19. august 2026 · Leikarringen i BUL Oslo",
+    "skildring": "Grunnkurs i folkedans – Vals og reinlender i Oslo, 19. august 2026. 19:30–21:00. Dømeskildring: Me lærer grunnstega og prøver dei i samdans.",
+    "url": "https://tlauen.github.io/leikarringen/arrangement/grunnkurs-2026-08-19/",
+    "robots": "noindex, follow",
+    "godkjend": false
+  },
+  {
+    "route": "arrangement/open-sal-2026-08-19",
+    "tittel": "Open sal – Eigenøving · 19. august 2026 · Leikarringen i BUL Oslo",
+    "skildring": "Open sal – Eigenøving i Oslo, 19. august 2026. 20:00–22:00. Dømeskildring: Ta med ein dans du vil arbeide vidare med. Me fordeler golvet og hjelper kvarandre.",
+    "url": "https://tlauen.github.io/leikarringen/arrangement/open-sal-2026-08-19/",
+    "robots": "noindex, follow",
+    "godkjend": false
+  },
+  {
+    "route": "arrangement/sondansen-2026-08-23",
+    "tittel": "Søndansen – Kontradans · 23. august 2026 · Leikarringen i BUL Oslo",
+    "skildring": "Søndansen – Kontradans i Oslo, 23. august 2026. Klokkeslett ikkje fastsett. Dømeskildring: Me øver på formasjonar og samspelet mellom para.",
+    "url": "https://tlauen.github.io/leikarringen/arrangement/sondansen-2026-08-23/",
+    "robots": "noindex, follow",
+    "godkjend": false
+  },
+  {
+    "route": "arrangement/bulder-og-brak-2026-08-25",
+    "tittel": "BULder og brak – Hallingsteg og rytme · 25. august 2026 · Leikarringen i BUL Oslo",
+    "skildring": "BULder og brak – Hallingsteg og rytme i Oslo, 25. august 2026. 17:30–19:00. Dømeskildring: Me arbeider med grunnsteg og rytme, med god tid til å prøve sjølv.",
+    "url": "https://tlauen.github.io/leikarringen/arrangement/bulder-og-brak-2026-08-25/",
+    "robots": "noindex, follow",
+    "godkjend": false
+  },
+  {
+    "route": "arrangement/songdansgruppa-2026-08-25",
+    "tittel": "Songdansgruppa – Balladar og småviser · 25. august 2026 · Leikarringen i BUL Oslo",
+    "skildring": "Songdansgruppa – Balladar og småviser i Oslo, 25. august 2026. 18:00–19:30. Dømeskildring: Me repeterer ein lengre ballade og avsluttar med korte danseviser.",
+    "url": "https://tlauen.github.io/leikarringen/arrangement/songdansgruppa-2026-08-25/",
+    "robots": "noindex, follow",
+    "godkjend": false
+  },
+  {
+    "route": "arrangement/folkedans-for-alle-2026-08-25",
+    "tittel": "Folkedans for alle – Rørospols · 25. august 2026 · Leikarringen i BUL Oslo",
+    "skildring": "Folkedans for alle – Rørospols i Oslo, 25. august 2026. 19:30–21:30. ",
+    "url": "https://tlauen.github.io/leikarringen/arrangement/folkedans-for-alle-2026-08-25/",
+    "robots": "noindex, follow",
+    "godkjend": false
+  },
+  {
+    "route": "arrangement/finnskogpolslaget-2026-08-26",
+    "tittel": "Finnskogpolslaget – Rytme og grunnsteg · 26. august 2026 · Leikarringen i BUL Oslo",
+    "skildring": "Finnskogpolslaget – Rytme og grunnsteg i Oslo, 26. august 2026. Klokkeslett ikkje fastsett. Dømeskildring: Me øver roleg på puls og grunnsteg før me dansar saman.",
+    "url": "https://tlauen.github.io/leikarringen/arrangement/finnskogpolslaget-2026-08-26/",
+    "robots": "noindex, follow",
+    "godkjend": false
+  },
+  {
+    "route": "arrangement/grunnkurs-2026-08-26",
+    "tittel": "Grunnkurs i folkedans · 26. august 2026 · Leikarringen i BUL Oslo",
+    "skildring": "Grunnkurs i folkedans i Oslo, 26. august 2026. 19:30–21:00. Inga øving grunna dugnadsarbeid.",
+    "url": "https://tlauen.github.io/leikarringen/arrangement/grunnkurs-2026-08-26/",
+    "robots": "noindex, follow",
+    "godkjend": false
+  },
+  {
+    "route": "arrangement/open-sal-2026-08-26",
+    "tittel": "Open sal – Fordjuping i pols · 26. august 2026 · Leikarringen i BUL Oslo",
+    "skildring": "Open sal – Fordjuping i pols i Oslo, 26. august 2026. 20:00–22:00. Dømeskildring: Me bruker kvelden til repetisjon, samdans og eigne spørsmål.",
+    "url": "https://tlauen.github.io/leikarringen/arrangement/open-sal-2026-08-26/",
+    "robots": "noindex, follow",
+    "godkjend": false
+  },
+  {
+    "route": "arrangement/bulder-og-brak-2026-09-01",
+    "tittel": "BULder og brak – Spenst og balanse · 1. september 2026 · Leikarringen i BUL Oslo",
+    "skildring": "BULder og brak – Spenst og balanse i Oslo, 1. september 2026. 17:30–19:00. Dømeskildring: Me øver på kontroll og balanse og set saman ei kort danserekkje.",
+    "url": "https://tlauen.github.io/leikarringen/arrangement/bulder-og-brak-2026-09-01/",
+    "robots": "noindex, follow",
+    "godkjend": false
+  },
+  {
+    "route": "arrangement/songdansgruppa-2026-09-01",
+    "tittel": "Songdansgruppa – Tekst, rytme og flyt · 1. september 2026 · Leikarringen i BUL Oslo",
+    "skildring": "Songdansgruppa – Tekst, rytme og flyt i Oslo, 1. september 2026. 18:00–19:30. Dømeskildring: Me arbeider med tekstuttale og korleis rytmen ber dansen.",
+    "url": "https://tlauen.github.io/leikarringen/arrangement/songdansgruppa-2026-09-01/",
+    "robots": "noindex, follow",
+    "godkjend": false
+  },
+  {
+    "route": "arrangement/folkedans-for-alle-2026-09-01",
+    "tittel": "Folkedans for alle – Nordisk turdanskveld · 1. september 2026 · Leikarringen i BUL Oslo",
+    "skildring": "Folkedans for alle – Nordisk turdanskveld i Oslo, 1. september 2026. 19:30–21:30. ",
+    "url": "https://tlauen.github.io/leikarringen/arrangement/folkedans-for-alle-2026-09-01/",
+    "robots": "noindex, follow",
+    "godkjend": false
+  },
+  {
+    "route": "arrangement/grunnkurs-2026-09-02",
+    "tittel": "Grunnkurs i folkedans – Polka og masurka · 2. september 2026 · Leikarringen i BUL Oslo",
+    "skildring": "Grunnkurs i folkedans – Polka og masurka i Oslo, 2. september 2026. 19:30–21:00. Dømeskildring: Me øver på rytme og enkle variasjonar.",
+    "url": "https://tlauen.github.io/leikarringen/arrangement/grunnkurs-2026-09-02/",
+    "robots": "noindex, follow",
+    "godkjend": false
+  },
+  {
+    "route": "arrangement/open-sal-2026-09-02",
+    "tittel": "Open sal – Turdans i lag · 2. september 2026 · Leikarringen i BUL Oslo",
+    "skildring": "Open sal – Turdans i lag i Oslo, 2. september 2026. 20:00–22:00. Dømeskildring: Me samlar ei lita gruppe og repeterer dansar frå repertoaret.",
+    "url": "https://tlauen.github.io/leikarringen/arrangement/open-sal-2026-09-02/",
+    "robots": "noindex, follow",
+    "godkjend": false
+  },
+  {
+    "route": "arrangement/bulder-og-brak-2026-09-08",
+    "tittel": "BULder og brak – Samdans og uttrykk · 8. september 2026 · Leikarringen i BUL Oslo",
+    "skildring": "BULder og brak – Samdans og uttrykk i Oslo, 8. september 2026. 17:30–19:00. Dømeskildring: Me dansar i lag og prøver ulike måtar å variere uttrykket på.",
+    "url": "https://tlauen.github.io/leikarringen/arrangement/bulder-og-brak-2026-09-08/",
+    "robots": "noindex, follow",
+    "godkjend": false
+  },
+  {
+    "route": "arrangement/songdansgruppa-2026-09-08",
+    "tittel": "Songdansgruppa – Songdans i ring · 8. september 2026 · Leikarringen i BUL Oslo",
+    "skildring": "Songdansgruppa – Songdans i ring i Oslo, 8. september 2026. 18:00–19:30. Dømeskildring: Me øver på å halde songen og dansestega saman.",
+    "url": "https://tlauen.github.io/leikarringen/arrangement/songdansgruppa-2026-09-08/",
+    "robots": "noindex, follow",
+    "godkjend": false
+  },
+  {
+    "route": "arrangement/folkedans-for-alle-2026-09-08",
+    "tittel": "Folkedans for alle – Nordlandspols · 8. september 2026 · Leikarringen i BUL Oslo",
+    "skildring": "Folkedans for alle – Nordlandspols i Oslo, 8. september 2026. 19:30–21:30. ",
+    "url": "https://tlauen.github.io/leikarringen/arrangement/folkedans-for-alle-2026-09-08/",
+    "robots": "noindex, follow",
+    "godkjend": false
+  },
+  {
+    "route": "arrangement/grunnkurs-2026-09-09",
+    "tittel": "Grunnkurs i folkedans – Turdans frå grunnen · 9. september 2026 · Leikarringen i BUL Oslo",
+    "skildring": "Grunnkurs i folkedans – Turdans frå grunnen i Oslo, 9. september 2026. 19:30–21:00. Dømeskildring: Me prøver enkle formasjonar og øver på å finne plassen vår i dansen.",
+    "url": "https://tlauen.github.io/leikarringen/arrangement/grunnkurs-2026-09-09/",
+    "robots": "noindex, follow",
+    "godkjend": false
+  },
+  {
+    "route": "arrangement/open-sal-2026-09-09",
+    "tittel": "Open sal – Eigenøving · 9. september 2026 · Leikarringen i BUL Oslo",
+    "skildring": "Open sal – Eigenøving i Oslo, 9. september 2026. 20:00–22:00. Dømeskildring: Ta med ein dans du vil arbeide vidare med. Me fordeler golvet og hjelper kvarandre.",
+    "url": "https://tlauen.github.io/leikarringen/arrangement/open-sal-2026-09-09/",
+    "robots": "noindex, follow",
+    "godkjend": false
+  },
+  {
+    "route": "arrangement/sondansen-2026-09-13",
+    "tittel": "Søndansen – Balldans · 13. september 2026 · Leikarringen i BUL Oslo",
+    "skildring": "Søndansen – Balldans i Oslo, 13. september 2026. Klokkeslett ikkje fastsett. Dømeskildring: Me repeterer nokre balldansar og set dei saman til ei lita danseøkt.",
+    "url": "https://tlauen.github.io/leikarringen/arrangement/sondansen-2026-09-13/",
+    "robots": "noindex, follow",
+    "godkjend": false
+  },
+  {
+    "route": "arrangement/bulder-og-brak-2026-09-15",
+    "tittel": "BULder og brak – Hallingsteg og rytme · 15. september 2026 · Leikarringen i BUL Oslo",
+    "skildring": "BULder og brak – Hallingsteg og rytme i Oslo, 15. september 2026. 17:30–19:00. Dømeskildring: Me arbeider med grunnsteg og rytme, med god tid til å prøve sjølv.",
+    "url": "https://tlauen.github.io/leikarringen/arrangement/bulder-og-brak-2026-09-15/",
+    "robots": "noindex, follow",
+    "godkjend": false
+  },
+  {
+    "route": "arrangement/songdansgruppa-2026-09-15",
+    "tittel": "Songdansgruppa – Balladar og småviser · 15. september 2026 · Leikarringen i BUL Oslo",
+    "skildring": "Songdansgruppa – Balladar og småviser i Oslo, 15. september 2026. 18:00–19:30. Dømeskildring: Me repeterer ein lengre ballade og avsluttar med korte danseviser.",
+    "url": "https://tlauen.github.io/leikarringen/arrangement/songdansgruppa-2026-09-15/",
+    "robots": "noindex, follow",
+    "godkjend": false
+  },
+  {
+    "route": "arrangement/folkedans-for-alle-2026-09-15",
+    "tittel": "Folkedans for alle – Nordmørspols · 15. september 2026 · Leikarringen i BUL Oslo",
+    "skildring": "Folkedans for alle – Nordmørspols i Oslo, 15. september 2026. 19:30–21:30. ",
+    "url": "https://tlauen.github.io/leikarringen/arrangement/folkedans-for-alle-2026-09-15/",
+    "robots": "noindex, follow",
+    "godkjend": false
+  },
+  {
+    "route": "arrangement/grunnkurs-2026-09-16",
+    "tittel": "Grunnkurs i folkedans – Vals og reinlender · 16. september 2026 · Leikarringen i BUL Oslo",
+    "skildring": "Grunnkurs i folkedans – Vals og reinlender i Oslo, 16. september 2026. 19:30–21:00. Dømeskildring: Me lærer grunnstega og prøver dei i samdans.",
+    "url": "https://tlauen.github.io/leikarringen/arrangement/grunnkurs-2026-09-16/",
+    "robots": "noindex, follow",
+    "godkjend": false
+  },
+  {
+    "route": "arrangement/open-sal-2026-09-16",
+    "tittel": "Open sal – Fordjuping i pols · 16. september 2026 · Leikarringen i BUL Oslo",
+    "skildring": "Open sal – Fordjuping i pols i Oslo, 16. september 2026. 20:00–22:00. Dømeskildring: Me bruker kvelden til repetisjon, samdans og eigne spørsmål.",
+    "url": "https://tlauen.github.io/leikarringen/arrangement/open-sal-2026-09-16/",
+    "robots": "noindex, follow",
+    "godkjend": false
+  },
+  {
+    "route": "arrangement/bulder-og-brak-2026-09-22",
+    "tittel": "BULder og brak – Spenst og balanse · 22. september 2026 · Leikarringen i BUL Oslo",
+    "skildring": "BULder og brak – Spenst og balanse i Oslo, 22. september 2026. 17:30–19:00. Dømeskildring: Me øver på kontroll og balanse og set saman ei kort danserekkje.",
+    "url": "https://tlauen.github.io/leikarringen/arrangement/bulder-og-brak-2026-09-22/",
+    "robots": "noindex, follow",
+    "godkjend": false
+  },
+  {
+    "route": "arrangement/songdansgruppa-2026-09-22",
+    "tittel": "Songdansgruppa – Tekst, rytme og flyt · 22. september 2026 · Leikarringen i BUL Oslo",
+    "skildring": "Songdansgruppa – Tekst, rytme og flyt i Oslo, 22. september 2026. 18:00–19:30. Dømeskildring: Me arbeider med tekstuttale og korleis rytmen ber dansen.",
+    "url": "https://tlauen.github.io/leikarringen/arrangement/songdansgruppa-2026-09-22/",
+    "robots": "noindex, follow",
+    "godkjend": false
+  },
+  {
+    "route": "arrangement/folkedans-for-alle-2026-09-22",
+    "tittel": "Folkedans for alle – Ukrainske danser · 22. september 2026 · Leikarringen i BUL Oslo",
+    "skildring": "Folkedans for alle – Ukrainske danser i Oslo, 22. september 2026. 19:30–21:30. ",
+    "url": "https://tlauen.github.io/leikarringen/arrangement/folkedans-for-alle-2026-09-22/",
+    "robots": "noindex, follow",
+    "godkjend": false
+  },
+  {
+    "route": "arrangement/finnskogpolslaget-2026-09-23",
+    "tittel": "Finnskogpolslaget – Samdans og variasjon · 23. september 2026 · Leikarringen i BUL Oslo",
+    "skildring": "Finnskogpolslaget – Samdans og variasjon i Oslo, 23. september 2026. Klokkeslett ikkje fastsett. Dømeskildring: Me prøver variasjonar og finn flyten mellom dei.",
+    "url": "https://tlauen.github.io/leikarringen/arrangement/finnskogpolslaget-2026-09-23/",
+    "robots": "noindex, follow",
+    "godkjend": false
+  },
+  {
+    "route": "arrangement/grunnkurs-2026-09-23",
+    "tittel": "Grunnkurs i folkedans – Polka og masurka · 23. september 2026 · Leikarringen i BUL Oslo",
+    "skildring": "Grunnkurs i folkedans – Polka og masurka i Oslo, 23. september 2026. 19:30–21:00. Dømeskildring: Me øver på rytme og enkle variasjonar.",
+    "url": "https://tlauen.github.io/leikarringen/arrangement/grunnkurs-2026-09-23/",
+    "robots": "noindex, follow",
+    "godkjend": false
+  },
+  {
+    "route": "arrangement/open-sal-2026-09-23",
+    "tittel": "Open sal – Turdans i lag · 23. september 2026 · Leikarringen i BUL Oslo",
+    "skildring": "Open sal – Turdans i lag i Oslo, 23. september 2026. 20:00–22:00. Dømeskildring: Me samlar ei lita gruppe og repeterer dansar frå repertoaret.",
+    "url": "https://tlauen.github.io/leikarringen/arrangement/open-sal-2026-09-23/",
+    "robots": "noindex, follow",
+    "godkjend": false
+  },
+  {
+    "route": "arrangement/folkedans-for-alle-2026-09-26",
+    "tittel": "Folkedans for alle – Polsnerding (helgekurs) · 26–27. september 2026 · Leikarringen i BUL Oslo",
+    "skildring": "Folkedans for alle – Polsnerding (helgekurs) i Oslo, 26–27. september 2026. Klokkeslett ikkje oppgjeve. Helgekurs 26.–27. september. Klokkeslett er ikkje oppgjevne i kjelda.",
+    "url": "https://tlauen.github.io/leikarringen/arrangement/folkedans-for-alle-2026-09-26/",
+    "robots": "noindex, follow",
+    "godkjend": false
+  },
+  {
+    "route": "arrangement/bulder-og-brak-2026-09-29",
+    "tittel": "BULder og brak · 29. september 2026 · Leikarringen i BUL Oslo",
+    "skildring": "BULder og brak i Oslo, 29. september 2026. 17:30–19:00. Haustferie i Oslo. BULder og brak har inga øving i skuleferiane.",
+    "url": "https://tlauen.github.io/leikarringen/arrangement/bulder-og-brak-2026-09-29/",
+    "robots": "noindex, follow",
+    "godkjend": false
+  },
+  {
+    "route": "arrangement/songdansgruppa-2026-09-29",
+    "tittel": "Songdansgruppa – Songdans i ring · 29. september 2026 · Leikarringen i BUL Oslo",
+    "skildring": "Songdansgruppa – Songdans i ring i Oslo, 29. september 2026. 18:00–19:30. Dømeskildring: Me øver på å halde songen og dansestega saman.",
+    "url": "https://tlauen.github.io/leikarringen/arrangement/songdansgruppa-2026-09-29/",
+    "robots": "noindex, follow",
+    "godkjend": false
+  },
+  {
+    "route": "arrangement/folkedans-for-alle-2026-09-29",
+    "tittel": "Folkedans for alle – Mellparing från Östtröndelag · 29. september 2026 · Leikarringen i BUL Oslo",
+    "skildring": "Folkedans for alle – Mellparing från Östtröndelag i Oslo, 29. september 2026. 19:30–21:30. ",
+    "url": "https://tlauen.github.io/leikarringen/arrangement/folkedans-for-alle-2026-09-29/",
+    "robots": "noindex, follow",
+    "godkjend": false
+  },
+  {
+    "route": "arrangement/grunnkurs-2026-09-30",
+    "tittel": "Grunnkurs i folkedans – Turdans frå grunnen · 30. september 2026 · Leikarringen i BUL Oslo",
+    "skildring": "Grunnkurs i folkedans – Turdans frå grunnen i Oslo, 30. september 2026. 19:30–21:00. Dømeskildring: Me prøver enkle formasjonar og øver på å finne plassen vår i dansen.",
+    "url": "https://tlauen.github.io/leikarringen/arrangement/grunnkurs-2026-09-30/",
+    "robots": "noindex, follow",
+    "godkjend": false
+  },
+  {
+    "route": "arrangement/open-sal-2026-09-30",
+    "tittel": "Open sal – Eigenøving · 30. september 2026 · Leikarringen i BUL Oslo",
+    "skildring": "Open sal – Eigenøving i Oslo, 30. september 2026. 20:00–22:00. Dømeskildring: Ta med ein dans du vil arbeide vidare med. Me fordeler golvet og hjelper kvarandre.",
+    "url": "https://tlauen.github.io/leikarringen/arrangement/open-sal-2026-09-30/",
+    "robots": "noindex, follow",
+    "godkjend": false
+  },
+  {
+    "route": "arrangement/bulder-og-brak-2026-10-06",
+    "tittel": "BULder og brak – Samdans og uttrykk · 6. oktober 2026 · Leikarringen i BUL Oslo",
+    "skildring": "BULder og brak – Samdans og uttrykk i Oslo, 6. oktober 2026. 17:30–19:00. Dømeskildring: Me dansar i lag og prøver ulike måtar å variere uttrykket på.",
+    "url": "https://tlauen.github.io/leikarringen/arrangement/bulder-og-brak-2026-10-06/",
+    "robots": "noindex, follow",
+    "godkjend": false
+  },
+  {
+    "route": "arrangement/songdansgruppa-2026-10-06",
+    "tittel": "Songdansgruppa – Balladar og småviser · 6. oktober 2026 · Leikarringen i BUL Oslo",
+    "skildring": "Songdansgruppa – Balladar og småviser i Oslo, 6. oktober 2026. 18:00–19:30. Dømeskildring: Me repeterer ein lengre ballade og avsluttar med korte danseviser.",
+    "url": "https://tlauen.github.io/leikarringen/arrangement/songdansgruppa-2026-10-06/",
+    "robots": "noindex, follow",
+    "godkjend": false
+  },
+  {
+    "route": "arrangement/folkedans-for-alle-2026-10-06",
+    "tittel": "Folkedans for alle – Finnskogspols · 6. oktober 2026 · Leikarringen i BUL Oslo",
+    "skildring": "Folkedans for alle – Finnskogspols i Oslo, 6. oktober 2026. 19:30–21:30. ",
+    "url": "https://tlauen.github.io/leikarringen/arrangement/folkedans-for-alle-2026-10-06/",
+    "robots": "noindex, follow",
+    "godkjend": false
+  },
+  {
+    "route": "arrangement/grunnkurs-2026-10-07",
+    "tittel": "Grunnkurs i folkedans – Vals og reinlender · 7. oktober 2026 · Leikarringen i BUL Oslo",
+    "skildring": "Grunnkurs i folkedans – Vals og reinlender i Oslo, 7. oktober 2026. 19:30–21:00. Dømeskildring: Me lærer grunnstega og prøver dei i samdans.",
+    "url": "https://tlauen.github.io/leikarringen/arrangement/grunnkurs-2026-10-07/",
+    "robots": "noindex, follow",
+    "godkjend": false
+  },
+  {
+    "route": "arrangement/open-sal-2026-10-07",
+    "tittel": "Open sal – Fordjuping i pols · 7. oktober 2026 · Leikarringen i BUL Oslo",
+    "skildring": "Open sal – Fordjuping i pols i Oslo, 7. oktober 2026. 20:00–22:00. Dømeskildring: Me bruker kvelden til repetisjon, samdans og eigne spørsmål.",
+    "url": "https://tlauen.github.io/leikarringen/arrangement/open-sal-2026-10-07/",
+    "robots": "noindex, follow",
+    "godkjend": false
+  },
+  {
+    "route": "arrangement/bulder-og-brak-2026-10-13",
+    "tittel": "BULder og brak – Hallingsteg og rytme · 13. oktober 2026 · Leikarringen i BUL Oslo",
+    "skildring": "BULder og brak – Hallingsteg og rytme i Oslo, 13. oktober 2026. 17:30–19:00. Dømeskildring: Me arbeider med grunnsteg og rytme, med god tid til å prøve sjølv.",
+    "url": "https://tlauen.github.io/leikarringen/arrangement/bulder-og-brak-2026-10-13/",
+    "robots": "noindex, follow",
+    "godkjend": false
+  },
+  {
+    "route": "arrangement/songdansgruppa-2026-10-13",
+    "tittel": "Songdansgruppa – Tekst, rytme og flyt · 13. oktober 2026 · Leikarringen i BUL Oslo",
+    "skildring": "Songdansgruppa – Tekst, rytme og flyt i Oslo, 13. oktober 2026. 18:00–19:30. Dømeskildring: Me arbeider med tekstuttale og korleis rytmen ber dansen.",
+    "url": "https://tlauen.github.io/leikarringen/arrangement/songdansgruppa-2026-10-13/",
+    "robots": "noindex, follow",
+    "godkjend": false
+  },
+  {
+    "route": "arrangement/folkedans-for-alle-2026-10-13",
+    "tittel": "Folkedans for alle – Lønningspols · 13. oktober 2026 · Leikarringen i BUL Oslo",
+    "skildring": "Folkedans for alle – Lønningspols i Oslo, 13. oktober 2026. 19:30–21:30. ",
+    "url": "https://tlauen.github.io/leikarringen/arrangement/folkedans-for-alle-2026-10-13/",
+    "robots": "noindex, follow",
+    "godkjend": false
+  },
+  {
+    "route": "arrangement/finnskogpolslaget-2026-10-14",
+    "tittel": "Finnskogpolslaget – Rytme og grunnsteg · 14. oktober 2026 · Leikarringen i BUL Oslo",
+    "skildring": "Finnskogpolslaget – Rytme og grunnsteg i Oslo, 14. oktober 2026. Klokkeslett ikkje fastsett. Dømeskildring: Me øver roleg på puls og grunnsteg før me dansar saman.",
+    "url": "https://tlauen.github.io/leikarringen/arrangement/finnskogpolslaget-2026-10-14/",
+    "robots": "noindex, follow",
+    "godkjend": false
+  },
+  {
+    "route": "arrangement/grunnkurs-2026-10-14",
+    "tittel": "Grunnkurs i folkedans – Polka og masurka · 14. oktober 2026 · Leikarringen i BUL Oslo",
+    "skildring": "Grunnkurs i folkedans – Polka og masurka i Oslo, 14. oktober 2026. 19:30–21:00. Dømeskildring: Me øver på rytme og enkle variasjonar.",
+    "url": "https://tlauen.github.io/leikarringen/arrangement/grunnkurs-2026-10-14/",
+    "robots": "noindex, follow",
+    "godkjend": false
+  },
+  {
+    "route": "arrangement/open-sal-2026-10-14",
+    "tittel": "Open sal – Turdans i lag · 14. oktober 2026 · Leikarringen i BUL Oslo",
+    "skildring": "Open sal – Turdans i lag i Oslo, 14. oktober 2026. 20:00–22:00. Dømeskildring: Me samlar ei lita gruppe og repeterer dansar frå repertoaret.",
+    "url": "https://tlauen.github.io/leikarringen/arrangement/open-sal-2026-10-14/",
+    "robots": "noindex, follow",
+    "godkjend": false
+  },
+  {
+    "route": "arrangement/bulder-og-brak-2026-10-20",
+    "tittel": "BULder og brak – Spenst og balanse · 20. oktober 2026 · Leikarringen i BUL Oslo",
+    "skildring": "BULder og brak – Spenst og balanse i Oslo, 20. oktober 2026. 17:30–19:00. Dømeskildring: Me øver på kontroll og balanse og set saman ei kort danserekkje.",
+    "url": "https://tlauen.github.io/leikarringen/arrangement/bulder-og-brak-2026-10-20/",
+    "robots": "noindex, follow",
+    "godkjend": false
+  },
+  {
+    "route": "arrangement/songdansgruppa-2026-10-20",
+    "tittel": "Songdansgruppa – Songdans i ring · 20. oktober 2026 · Leikarringen i BUL Oslo",
+    "skildring": "Songdansgruppa – Songdans i ring i Oslo, 20. oktober 2026. 18:00–19:30. Dømeskildring: Me øver på å halde songen og dansestega saman.",
+    "url": "https://tlauen.github.io/leikarringen/arrangement/songdansgruppa-2026-10-20/",
+    "robots": "noindex, follow",
+    "godkjend": false
+  },
+  {
+    "route": "arrangement/folkedans-for-alle-2026-10-20",
+    "tittel": "Folkedans for alle – Numedalsspringar intro · 20. oktober 2026 · Leikarringen i BUL Oslo",
+    "skildring": "Folkedans for alle – Numedalsspringar intro i Oslo, 20. oktober 2026. 19:30–21:30. ",
+    "url": "https://tlauen.github.io/leikarringen/arrangement/folkedans-for-alle-2026-10-20/",
+    "robots": "noindex, follow",
+    "godkjend": false
+  },
+  {
+    "route": "arrangement/grunnkurs-2026-10-21",
+    "tittel": "Grunnkurs i folkedans – Turdans frå grunnen · 21. oktober 2026 · Leikarringen i BUL Oslo",
+    "skildring": "Grunnkurs i folkedans – Turdans frå grunnen i Oslo, 21. oktober 2026. 19:30–21:00. Dømeskildring: Me prøver enkle formasjonar og øver på å finne plassen vår i dansen.",
+    "url": "https://tlauen.github.io/leikarringen/arrangement/grunnkurs-2026-10-21/",
+    "robots": "noindex, follow",
+    "godkjend": false
+  },
+  {
+    "route": "arrangement/open-sal-2026-10-21",
+    "tittel": "Open sal – Eigenøving · 21. oktober 2026 · Leikarringen i BUL Oslo",
+    "skildring": "Open sal – Eigenøving i Oslo, 21. oktober 2026. 20:00–22:00. Dømeskildring: Ta med ein dans du vil arbeide vidare med. Me fordeler golvet og hjelper kvarandre.",
+    "url": "https://tlauen.github.io/leikarringen/arrangement/open-sal-2026-10-21/",
+    "robots": "noindex, follow",
+    "godkjend": false
+  },
+  {
+    "route": "arrangement/sondansen-2026-10-25",
+    "tittel": "Søndansen – Kontradans · 25. oktober 2026 · Leikarringen i BUL Oslo",
+    "skildring": "Søndansen – Kontradans i Oslo, 25. oktober 2026. Klokkeslett ikkje fastsett. Dømeskildring: Me øver på formasjonar og samspelet mellom para.",
+    "url": "https://tlauen.github.io/leikarringen/arrangement/sondansen-2026-10-25/",
+    "robots": "noindex, follow",
+    "godkjend": false
+  },
+  {
+    "route": "arrangement/bulder-og-brak-2026-10-27",
+    "tittel": "BULder og brak – Samdans og uttrykk · 27. oktober 2026 · Leikarringen i BUL Oslo",
+    "skildring": "BULder og brak – Samdans og uttrykk i Oslo, 27. oktober 2026. 17:30–19:00. Dømeskildring: Me dansar i lag og prøver ulike måtar å variere uttrykket på.",
+    "url": "https://tlauen.github.io/leikarringen/arrangement/bulder-og-brak-2026-10-27/",
+    "robots": "noindex, follow",
+    "godkjend": false
+  },
+  {
+    "route": "arrangement/songdansgruppa-2026-10-27",
+    "tittel": "Songdansgruppa – Balladar og småviser · 27. oktober 2026 · Leikarringen i BUL Oslo",
+    "skildring": "Songdansgruppa – Balladar og småviser i Oslo, 27. oktober 2026. 18:00–19:30. Dømeskildring: Me repeterer ein lengre ballade og avsluttar med korte danseviser.",
+    "url": "https://tlauen.github.io/leikarringen/arrangement/songdansgruppa-2026-10-27/",
+    "robots": "noindex, follow",
+    "godkjend": false
+  },
+  {
+    "route": "arrangement/folkedans-for-alle-2026-10-27",
+    "tittel": "Folkedans for alle – Numedalsspringar vidare · 27. oktober 2026 · Leikarringen i BUL Oslo",
+    "skildring": "Folkedans for alle – Numedalsspringar vidare i Oslo, 27. oktober 2026. 19:30–21:30. ",
+    "url": "https://tlauen.github.io/leikarringen/arrangement/folkedans-for-alle-2026-10-27/",
+    "robots": "noindex, follow",
+    "godkjend": false
+  },
+  {
+    "route": "arrangement/grunnkurs-2026-10-28",
+    "tittel": "Grunnkurs i folkedans – Vals og reinlender · 28. oktober 2026 · Leikarringen i BUL Oslo",
+    "skildring": "Grunnkurs i folkedans – Vals og reinlender i Oslo, 28. oktober 2026. 19:30–21:00. Dømeskildring: Me lærer grunnstega og prøver dei i samdans.",
+    "url": "https://tlauen.github.io/leikarringen/arrangement/grunnkurs-2026-10-28/",
+    "robots": "noindex, follow",
+    "godkjend": false
+  },
+  {
+    "route": "arrangement/open-sal-2026-10-28",
+    "tittel": "Open sal – Fordjuping i pols · 28. oktober 2026 · Leikarringen i BUL Oslo",
+    "skildring": "Open sal – Fordjuping i pols i Oslo, 28. oktober 2026. 20:00–22:00. Dømeskildring: Me bruker kvelden til repetisjon, samdans og eigne spørsmål.",
+    "url": "https://tlauen.github.io/leikarringen/arrangement/open-sal-2026-10-28/",
+    "robots": "noindex, follow",
+    "godkjend": false
+  },
+  {
+    "route": "arrangement/bulder-og-brak-2026-11-03",
+    "tittel": "BULder og brak – Hallingsteg og rytme · 3. november 2026 · Leikarringen i BUL Oslo",
+    "skildring": "BULder og brak – Hallingsteg og rytme i Oslo, 3. november 2026. 17:30–19:00. Dømeskildring: Me arbeider med grunnsteg og rytme, med god tid til å prøve sjølv.",
+    "url": "https://tlauen.github.io/leikarringen/arrangement/bulder-og-brak-2026-11-03/",
+    "robots": "noindex, follow",
+    "godkjend": false
+  },
+  {
+    "route": "arrangement/songdansgruppa-2026-11-03",
+    "tittel": "Songdansgruppa – Tekst, rytme og flyt · 3. november 2026 · Leikarringen i BUL Oslo",
+    "skildring": "Songdansgruppa – Tekst, rytme og flyt i Oslo, 3. november 2026. 18:00–19:30. Dømeskildring: Me arbeider med tekstuttale og korleis rytmen ber dansen.",
+    "url": "https://tlauen.github.io/leikarringen/arrangement/songdansgruppa-2026-11-03/",
+    "robots": "noindex, follow",
+    "godkjend": false
+  },
+  {
+    "route": "arrangement/folkedans-for-alle-2026-11-03",
+    "tittel": "Folkedans for alle – Polkavariant frå Finnmark · 3. november 2026 · Leikarringen i BUL Oslo",
+    "skildring": "Folkedans for alle – Polkavariant frå Finnmark i Oslo, 3. november 2026. 19:30–21:30. ",
+    "url": "https://tlauen.github.io/leikarringen/arrangement/folkedans-for-alle-2026-11-03/",
+    "robots": "noindex, follow",
+    "godkjend": false
+  },
+  {
+    "route": "arrangement/grunnkurs-2026-11-04",
+    "tittel": "Grunnkurs i folkedans – Polka og masurka · 4. november 2026 · Leikarringen i BUL Oslo",
+    "skildring": "Grunnkurs i folkedans – Polka og masurka i Oslo, 4. november 2026. 19:30–21:00. Dømeskildring: Me øver på rytme og enkle variasjonar.",
+    "url": "https://tlauen.github.io/leikarringen/arrangement/grunnkurs-2026-11-04/",
+    "robots": "noindex, follow",
+    "godkjend": false
+  },
+  {
+    "route": "arrangement/open-sal-2026-11-04",
+    "tittel": "Open sal – Turdans i lag · 4. november 2026 · Leikarringen i BUL Oslo",
+    "skildring": "Open sal – Turdans i lag i Oslo, 4. november 2026. 20:00–22:00. Dømeskildring: Me samlar ei lita gruppe og repeterer dansar frå repertoaret.",
+    "url": "https://tlauen.github.io/leikarringen/arrangement/open-sal-2026-11-04/",
+    "robots": "noindex, follow",
+    "godkjend": false
+  },
+  {
+    "route": "arrangement/bulder-og-brak-2026-11-10",
+    "tittel": "BULder og brak – Spenst og balanse · 10. november 2026 · Leikarringen i BUL Oslo",
+    "skildring": "BULder og brak – Spenst og balanse i Oslo, 10. november 2026. 17:30–19:00. Dømeskildring: Me øver på kontroll og balanse og set saman ei kort danserekkje.",
+    "url": "https://tlauen.github.io/leikarringen/arrangement/bulder-og-brak-2026-11-10/",
+    "robots": "noindex, follow",
+    "godkjend": false
+  },
+  {
+    "route": "arrangement/songdansgruppa-2026-11-10",
+    "tittel": "Songdansgruppa – Songdans i ring · 10. november 2026 · Leikarringen i BUL Oslo",
+    "skildring": "Songdansgruppa – Songdans i ring i Oslo, 10. november 2026. 18:00–19:30. Dømeskildring: Me øver på å halde songen og dansestega saman.",
+    "url": "https://tlauen.github.io/leikarringen/arrangement/songdansgruppa-2026-11-10/",
+    "robots": "noindex, follow",
+    "godkjend": false
+  },
+  {
+    "route": "arrangement/folkedans-for-alle-2026-11-10",
+    "tittel": "Folkedans for alle – Springdans fra Vestfold · 10. november 2026 · Leikarringen i BUL Oslo",
+    "skildring": "Folkedans for alle – Springdans fra Vestfold i Oslo, 10. november 2026. 19:30–21:30. ",
+    "url": "https://tlauen.github.io/leikarringen/arrangement/folkedans-for-alle-2026-11-10/",
+    "robots": "noindex, follow",
+    "godkjend": false
+  },
+  {
+    "route": "arrangement/grunnkurs-2026-11-11",
+    "tittel": "Grunnkurs i folkedans – Turdans frå grunnen · 11. november 2026 · Leikarringen i BUL Oslo",
+    "skildring": "Grunnkurs i folkedans – Turdans frå grunnen i Oslo, 11. november 2026. 19:30–21:00. Dømeskildring: Me prøver enkle formasjonar og øver på å finne plassen vår i dansen.",
+    "url": "https://tlauen.github.io/leikarringen/arrangement/grunnkurs-2026-11-11/",
+    "robots": "noindex, follow",
+    "godkjend": false
+  },
+  {
+    "route": "arrangement/open-sal-2026-11-11",
+    "tittel": "Open sal – Eigenøving · 11. november 2026 · Leikarringen i BUL Oslo",
+    "skildring": "Open sal – Eigenøving i Oslo, 11. november 2026. 20:00–22:00. Dømeskildring: Ta med ein dans du vil arbeide vidare med. Me fordeler golvet og hjelper kvarandre.",
+    "url": "https://tlauen.github.io/leikarringen/arrangement/open-sal-2026-11-11/",
+    "robots": "noindex, follow",
+    "godkjend": false
+  },
+  {
+    "route": "arrangement/sondansen-2026-11-15",
+    "tittel": "Søndansen – Balldans · 15. november 2026 · Leikarringen i BUL Oslo",
+    "skildring": "Søndansen – Balldans i Oslo, 15. november 2026. Klokkeslett ikkje fastsett. Dømeskildring: Me repeterer nokre balldansar og set dei saman til ei lita danseøkt.",
+    "url": "https://tlauen.github.io/leikarringen/arrangement/sondansen-2026-11-15/",
+    "robots": "noindex, follow",
+    "godkjend": false
+  },
+  {
+    "route": "arrangement/bulder-og-brak-2026-11-17",
+    "tittel": "BULder og brak – Samdans og uttrykk · 17. november 2026 · Leikarringen i BUL Oslo",
+    "skildring": "BULder og brak – Samdans og uttrykk i Oslo, 17. november 2026. 17:30–19:00. Dømeskildring: Me dansar i lag og prøver ulike måtar å variere uttrykket på.",
+    "url": "https://tlauen.github.io/leikarringen/arrangement/bulder-og-brak-2026-11-17/",
+    "robots": "noindex, follow",
+    "godkjend": false
+  },
+  {
+    "route": "arrangement/songdansgruppa-2026-11-17",
+    "tittel": "Songdansgruppa – Balladar og småviser · 17. november 2026 · Leikarringen i BUL Oslo",
+    "skildring": "Songdansgruppa – Balladar og småviser i Oslo, 17. november 2026. 18:00–19:30. Dømeskildring: Me repeterer ein lengre ballade og avsluttar med korte danseviser.",
+    "url": "https://tlauen.github.io/leikarringen/arrangement/songdansgruppa-2026-11-17/",
+    "robots": "noindex, follow",
+    "godkjend": false
+  },
+  {
+    "route": "arrangement/folkedans-for-alle-2026-11-17",
+    "tittel": "Folkedans for alle – Springleik · 17. november 2026 · Leikarringen i BUL Oslo",
+    "skildring": "Folkedans for alle – Springleik i Oslo, 17. november 2026. 19:30–21:30. ",
+    "url": "https://tlauen.github.io/leikarringen/arrangement/folkedans-for-alle-2026-11-17/",
+    "robots": "noindex, follow",
+    "godkjend": false
+  },
+  {
+    "route": "arrangement/finnskogpolslaget-2026-11-18",
+    "tittel": "Finnskogpolslaget – Samdans og variasjon · 18. november 2026 · Leikarringen i BUL Oslo",
+    "skildring": "Finnskogpolslaget – Samdans og variasjon i Oslo, 18. november 2026. Klokkeslett ikkje fastsett. Dømeskildring: Me prøver variasjonar og finn flyten mellom dei.",
+    "url": "https://tlauen.github.io/leikarringen/arrangement/finnskogpolslaget-2026-11-18/",
+    "robots": "noindex, follow",
+    "godkjend": false
+  },
+  {
+    "route": "arrangement/grunnkurs-2026-11-18",
+    "tittel": "Grunnkurs i folkedans – Vals og reinlender · 18. november 2026 · Leikarringen i BUL Oslo",
+    "skildring": "Grunnkurs i folkedans – Vals og reinlender i Oslo, 18. november 2026. 19:30–21:00. Dømeskildring: Me lærer grunnstega og prøver dei i samdans.",
+    "url": "https://tlauen.github.io/leikarringen/arrangement/grunnkurs-2026-11-18/",
+    "robots": "noindex, follow",
+    "godkjend": false
+  },
+  {
+    "route": "arrangement/open-sal-2026-11-18",
+    "tittel": "Open sal – Fordjuping i pols · 18. november 2026 · Leikarringen i BUL Oslo",
+    "skildring": "Open sal – Fordjuping i pols i Oslo, 18. november 2026. 20:00–22:00. Dømeskildring: Me bruker kvelden til repetisjon, samdans og eigne spørsmål.",
+    "url": "https://tlauen.github.io/leikarringen/arrangement/open-sal-2026-11-18/",
+    "robots": "noindex, follow",
+    "godkjend": false
+  },
+  {
+    "route": "arrangement/bulder-og-brak-2026-11-24",
+    "tittel": "BULder og brak – Hallingsteg og rytme · 24. november 2026 · Leikarringen i BUL Oslo",
+    "skildring": "BULder og brak – Hallingsteg og rytme i Oslo, 24. november 2026. 17:30–19:00. Dømeskildring: Me arbeider med grunnsteg og rytme, med god tid til å prøve sjølv.",
+    "url": "https://tlauen.github.io/leikarringen/arrangement/bulder-og-brak-2026-11-24/",
+    "robots": "noindex, follow",
+    "godkjend": false
+  },
+  {
+    "route": "arrangement/songdansgruppa-2026-11-24",
+    "tittel": "Songdansgruppa – Tekst, rytme og flyt · 24. november 2026 · Leikarringen i BUL Oslo",
+    "skildring": "Songdansgruppa – Tekst, rytme og flyt i Oslo, 24. november 2026. 18:00–19:30. Dømeskildring: Me arbeider med tekstuttale og korleis rytmen ber dansen.",
+    "url": "https://tlauen.github.io/leikarringen/arrangement/songdansgruppa-2026-11-24/",
+    "robots": "noindex, follow",
+    "godkjend": false
+  },
+  {
+    "route": "arrangement/folkedans-for-alle-2026-11-24",
+    "tittel": "Folkedans for alle – Springleik · 24. november 2026 · Leikarringen i BUL Oslo",
+    "skildring": "Folkedans for alle – Springleik i Oslo, 24. november 2026. 19:30–21:30. ",
+    "url": "https://tlauen.github.io/leikarringen/arrangement/folkedans-for-alle-2026-11-24/",
+    "robots": "noindex, follow",
+    "godkjend": false
+  },
+  {
+    "route": "arrangement/grunnkurs-2026-11-25",
+    "tittel": "Grunnkurs i folkedans – Polka og masurka · 25. november 2026 · Leikarringen i BUL Oslo",
+    "skildring": "Grunnkurs i folkedans – Polka og masurka i Oslo, 25. november 2026. 19:30–21:00. Dømeskildring: Me øver på rytme og enkle variasjonar.",
+    "url": "https://tlauen.github.io/leikarringen/arrangement/grunnkurs-2026-11-25/",
+    "robots": "noindex, follow",
+    "godkjend": false
+  },
+  {
+    "route": "arrangement/open-sal-2026-11-25",
+    "tittel": "Open sal – Turdans i lag · 25. november 2026 · Leikarringen i BUL Oslo",
+    "skildring": "Open sal – Turdans i lag i Oslo, 25. november 2026. 20:00–22:00. Dømeskildring: Me samlar ei lita gruppe og repeterer dansar frå repertoaret.",
+    "url": "https://tlauen.github.io/leikarringen/arrangement/open-sal-2026-11-25/",
+    "robots": "noindex, follow",
+    "godkjend": false
+  },
+  {
+    "route": "arrangement/bulder-og-brak-2026-12-01",
+    "tittel": "BULder og brak – Spenst og balanse · 1. desember 2026 · Leikarringen i BUL Oslo",
+    "skildring": "BULder og brak – Spenst og balanse i Oslo, 1. desember 2026. 17:30–19:00. Dømeskildring: Me øver på kontroll og balanse og set saman ei kort danserekkje.",
+    "url": "https://tlauen.github.io/leikarringen/arrangement/bulder-og-brak-2026-12-01/",
+    "robots": "noindex, follow",
+    "godkjend": false
+  },
+  {
+    "route": "arrangement/songdansgruppa-2026-12-01",
+    "tittel": "Songdansgruppa – Songdans i ring · 1. desember 2026 · Leikarringen i BUL Oslo",
+    "skildring": "Songdansgruppa – Songdans i ring i Oslo, 1. desember 2026. 18:00–19:30. Dømeskildring: Me øver på å halde songen og dansestega saman.",
+    "url": "https://tlauen.github.io/leikarringen/arrangement/songdansgruppa-2026-12-01/",
+    "robots": "noindex, follow",
+    "godkjend": false
+  },
+  {
+    "route": "arrangement/folkedans-for-alle-2026-12-01",
+    "tittel": "Folkedans for alle – Juleavslutning · 1. desember 2026 · Leikarringen i BUL Oslo",
+    "skildring": "Folkedans for alle – Juleavslutning i Oslo, 1. desember 2026. 19:30–21:30. ",
+    "url": "https://tlauen.github.io/leikarringen/arrangement/folkedans-for-alle-2026-12-01/",
+    "robots": "noindex, follow",
+    "godkjend": false
+  },
+  {
+    "route": "arrangement/finnskogpolslaget-2026-12-02",
+    "tittel": "Finnskogpolslaget – Rytme og grunnsteg · 2. desember 2026 · Leikarringen i BUL Oslo",
+    "skildring": "Finnskogpolslaget – Rytme og grunnsteg i Oslo, 2. desember 2026. Klokkeslett ikkje fastsett. Dømeskildring: Me øver roleg på puls og grunnsteg før me dansar saman.",
+    "url": "https://tlauen.github.io/leikarringen/arrangement/finnskogpolslaget-2026-12-02/",
+    "robots": "noindex, follow",
+    "godkjend": false
+  },
+  {
+    "route": "arrangement/grunnkurs-2026-12-02",
+    "tittel": "Grunnkurs i folkedans – Turdans frå grunnen · 2. desember 2026 · Leikarringen i BUL Oslo",
+    "skildring": "Grunnkurs i folkedans – Turdans frå grunnen i Oslo, 2. desember 2026. 19:30–21:00. Dømeskildring: Me prøver enkle formasjonar og øver på å finne plassen vår i dansen.",
+    "url": "https://tlauen.github.io/leikarringen/arrangement/grunnkurs-2026-12-02/",
+    "robots": "noindex, follow",
+    "godkjend": false
+  },
+  {
+    "route": "arrangement/open-sal-2026-12-02",
+    "tittel": "Open sal – Eigenøving · 2. desember 2026 · Leikarringen i BUL Oslo",
+    "skildring": "Open sal – Eigenøving i Oslo, 2. desember 2026. 20:00–22:00. Dømeskildring: Ta med ein dans du vil arbeide vidare med. Me fordeler golvet og hjelper kvarandre.",
+    "url": "https://tlauen.github.io/leikarringen/arrangement/open-sal-2026-12-02/",
+    "robots": "noindex, follow",
+    "godkjend": false
+  },
+  {
+    "route": "arrangement/sondansen-2026-12-06",
+    "tittel": "Søndansen – Kontradans · 6. desember 2026 · Leikarringen i BUL Oslo",
+    "skildring": "Søndansen – Kontradans i Oslo, 6. desember 2026. Klokkeslett ikkje fastsett. Dømeskildring: Me øver på formasjonar og samspelet mellom para.",
+    "url": "https://tlauen.github.io/leikarringen/arrangement/sondansen-2026-12-06/",
+    "robots": "noindex, follow",
+    "godkjend": false
+  }
+]

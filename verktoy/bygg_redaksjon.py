@@ -6,9 +6,10 @@ import hashlib
 from kalender import SEMESTER, EVENTS, NAMES, date_label, time_label
 from planleggingsark import build_planner
 from redaksjonsinnhald import build_editor_content
+from redaksjon_seo import build_seo_page, seo_fields
 
 ROOT = Path(__file__).resolve().parents[1]
-NAV = [('','Oversikt'),('ovingar/','Øvingar og semester'),('grupper/','Grupper'),('sider/','Sider'),('prisar/','Prisar og innmelding'),('dokument/','Medlemsdokument'),('utlan/','Utlån'),('arkiv/','Film og bilete'),('songdans/','Songdans'),('kontakt/','Styret og kontakt')]
+NAV = [('','Oversikt'),('ovingar/','Øvingar og semester'),('grupper/','Grupper'),('sider/','Sider'),('prisar/','Prisar og innmelding'),('dokument/','Medlemsdokument'),('utlan/','Utlån'),('arkiv/','Film og bilete'),('songdans/','Songdans'),('kontakt/','Styret og kontakt'),('seo/','SEO og synlegheit')]
 GROUPS = [('BULder og brak','Tysdag','17:30–19:00'),('Songdansgruppa','Tysdag','18:00–19:30'),('Folkedans for alle','Tysdag','19:30–21:30'),('Grunnkurs i folkedans','Onsdag','19:30–21:00'),('Open sal','Onsdag','20:00–22:00')]
 
 
@@ -38,6 +39,9 @@ def page(route, title, sub, body, active=None):
         css_version = hashlib.sha256((ROOT / 'assets/semesterplan.css').read_bytes()).hexdigest()[:12]
         export_version = hashlib.sha256((ROOT / "assets/spond-eksport.js").read_bytes()).hexdigest()[:12]
         filter_script = f'<link rel="stylesheet" href="{site}assets/semesterplan.css?v={css_version}"><script src="{site}assets/spond-eksport.js?v={export_version}" defer></script><script src="{site}assets/semesterplan.js?v={version}" defer></script>'
+    seo_version = hashlib.sha256((ROOT / 'assets/seo.js').read_bytes()).hexdigest()[:12]
+    seo_css_version = hashlib.sha256((ROOT / 'assets/seo.css').read_bytes()).hexdigest()[:12]
+    filter_script += f'<link rel="stylesheet" href="{site}assets/seo.css?v={seo_css_version}"><script src="{site}assets/seo.js?v={seo_version}" defer></script>'
     html = f'''<!doctype html><html lang="nn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>{escape(title)} · Redaksjon · Leikarringen</title><link rel="icon" href="{site}assets/logo.svg"><link rel="stylesheet" href="{site}assets/redaksjon.css?v={hashlib.sha256((ROOT / "assets/redaksjon.css").read_bytes()).hexdigest()[:12]}">{filter_script}</head><body><a class="skip" href="#innhald">Hopp til innhaldet</a><div class="admin-layout"><aside class="sidebar"><a class="admin-brand" href="{prefix}">Leikarringen</a><p class="eyebrow">Redaksjon · visingsskisse</p><nav aria-label="Redaksjon">{links}</nav><details class="admin-mobile-nav"><summary>Opne redaksjonsmenyen</summary><nav aria-label="Redaksjon på mobil">{links}</nav></details><a class="return" href="{site}">← Til nettstaden</a></aside><main class="admin-main" id="innhald"><div class="demo"><strong>Dette er ei visingsskisse utan lagring.</strong>Ingen innlogging. Du kan sjå skjermbileta og prøve skrivefelta, men ingenting blir lagra eller publisert. <a href="{site}">Til nettstaden →</a></div><header><h1>{title}</h1><p class="muted">{sub}</p></header>{body.replace('@@',prefix)}</main></div></body></html>'''
     dest=ROOT/'redaksjon'/route/'index.html'
     dest.parent.mkdir(parents=True,exist_ok=True)
@@ -67,7 +71,7 @@ for event in EVENTS:
         label = 'Inga øving'
     name = NAMES[event['gruppe']]
     event_rows += f'''<tr data-editor-group="{event['gruppe']}"><td><a href="@@ovingar/{event['id']}/">{date_label(event)}</a><br><small>{time_label(event)}</small></td><td>{name}</td><td><input aria-label="Tema {name} {event['dato']}" value="{escape(event['tema'],quote=True)}"></td><td><input aria-label="Instruktør {name} {event['dato']}" value="{escape(event['instruktor'],quote=True)}"></td><td><textarea class="editor-description" rows="2" aria-label="Skildring {name} {event['dato']}" placeholder="Legg til utdjupande informasjon …">{escape(event['omtale'])}</textarea></td></tr>'''
-    editor = f'''<a class="back" href="@@ovingar/">← Semesterlista</a><div class="status-note">{label}. Hausten 2026 er eit historisk semester. Endringar i denne skissa blir ikkje lagra.</div><div class="box">{field('Gruppe',name)}{field('Tema',event['tema'])}{field('Instruktør',event['instruktor'])}<div class="field-grid">{field('Frå dato',event['dato'],'date')}{field('Til dato',event['sluttdato'],'date')}{field('Status','Inga øving|Planlagt' if event['status']=='ingen_oving' else 'Døme|Planlagt' if event['status']=='dome' else 'Planlagt|Inga øving','select')}</div><div class="field-grid">{field('Frå klokka',event['fra'] or '', 'time')}{field('Til klokka',event['til'] or '', 'time')}</div>{field('Skildring',event['omtale'],'textarea')}<p class="field-help">Tomme tidsfelt betyr at klokkeslett ikkje er fastsette.</p></div>{disabled('Lagre endringar')}'''
+    editor = f'''<a class="back" href="@@ovingar/">← Semesterlista</a><div class="status-note">{label}. Hausten 2026 er eit historisk semester. Endringar i denne skissa blir ikkje lagra.</div><div class="box">{field('Gruppe',name)}{field('Tema',event['tema'])}{field('Instruktør',event['instruktor'])}<div class="field-grid">{field('Frå dato',event['dato'],'date')}{field('Til dato',event['sluttdato'],'date')}{field('Status','Inga øving|Planlagt' if event['status']=='ingen_oving' else 'Døme|Planlagt' if event['status']=='dome' else 'Planlagt|Inga øving','select')}</div><div class="field-grid">{field('Frå klokka',event['fra'] or '', 'time')}{field('Til klokka',event['til'] or '', 'time')}</div>{field('Skildring',event['omtale'],'textarea')}<p class="field-help">Tomme tidsfelt betyr at klokkeslett ikkje er fastsette.</p></div>{seo_fields('arrangement/'+event['id'])}{disabled('Lagre endringar')}'''
     page('ovingar/'+event['id'],name,date_label(event)+' 2026',editor,active='ovingar/')
 page('ovingar', 'Hausten 2026', 'Planlegg øvingane, avklar avtalane og sjå over det som skal ut på nettsida.', build_planner(EVENTS, NAMES), active='ovingar/')
 
@@ -84,6 +88,7 @@ page('prisar', 'Prisar og innmelding', 'Gjeldande opplysningar frå Leikarringen
 
 
 build_editor_content(page, field, disabled)
+build_seo_page(page)
 
 def rhythm_page(route, group, day, monthly=False):
     """Skisse av rytmeval; ingen datoar blir genererte eller lagra."""

@@ -1,0 +1,20 @@
+{
+  "indeksering": false,
+  "lanseringsadresse": "",
+  "prototypeadresse": "https://tlauen.github.io/leikarringen/",
+  "sider": {
+    "": {"tittel": "Folkedans i Oslo – dans med Leikarringen i BUL", "skildring": "Dans folkedans i Oslo sentrum med Leikarringen i BUL. Finn gruppene våre, grunnkurs, øvingstider, prisar og vegen til Rosenkrantz’ gate 8."},
+    "om": {"tittel": "Leikarring i Oslo – om Leikarringen og gruppene våre", "skildring": "Kva er ein leikarring? Bli kjend med folkedansen, fellesskapet og undergruppene i Leikarringen, eit særlag i Bondeungdomslaget i Oslo."},
+    "gammaldans": {"tittel": "Gammaldans i Oslo – vals, polka og reinlender", "skildring": "Nysgjerrig på gammaldans i Oslo? Les om vals, polka og reinlender, og finn grunnkurset og folkedansøvingane til Leikarringen i BUL Oslo."},
+    "ovingar/grunnkurs": {"tittel": "Grunnkurs i folkedans i Oslo – lær å danse", "skildring": "Vil du lære folkedans frå grunnen? Les om grunnkurset i Leikarringen i BUL Oslo, sjå semesterplanen og finn prisar og øvingsstad."},
+    "ovingar/folkedans-for-alle": {"tittel": "Folkedans for alle i Oslo – øvingar og danseglede", "skildring": "Folkedans for nye og røynde dansarar i Oslo sentrum. Sjå tema, instruktørar og datoar for Folkedans for alle i Leikarringen i BUL."},
+    "ovingar": {"tittel": "Folkedans i Oslo – kalender og semesterplan", "skildring": "Sjå øvingar, tema og instruktørar for gruppene i Leikarringen i BUL Oslo. Kalenderen viser hausten 2026 og merkte dømedatoar."},
+    "bli-med": {"tittel": "Bli med på folkedans i Oslo – prisar og vegvising", "skildring": "Finn prisar, innmelding og vegen til Leikarringen i BUL Oslo. Me dansar i Rosenkrantz’ gate 8, nær Stortinget og Nationaltheatret."},
+    "medlemmar": {"tittel": "For medlemmar – dokument og Spond i Leikarringen", "skildring": "Finn årsmøtepapir, protokollar, Spond-gruppekode og lenkjer til utlån og medlemsfordelar i Leikarringen i BUL Oslo."},
+    "medlemsfordelar": {"tittel": "Medlemsfordelar i Leikarringen og Noregs Ungdomslag", "skildring": "Sjå rabattar, kurs og kulturopplevingar gjennom Noregs Ungdomslag, og korleis du som medlem i Leikarringen kan bruke fordelane."},
+    "utlan": {"tittel": "Utlån i Leikarringen – utstyr og lånevilkår", "skildring": "Sjå prototypen på Leikarringen si utlånsoversikt: utstyr, omtalar, vilkår og framgangsmåte for å avtale lån."},
+    "arkiv": {"tittel": "Folkedans på film og bilete – Leikarringen i BUL Oslo", "skildring": "Opplev folkedansen og fellesskapet i Leikarringen gjennom film og bilete. Sjå Rugen frå Søgne og bilete frå Leikfest."},
+    "songdans": {"tittel": "Songdans – songtekstar og lyd frå Leikarringen", "skildring": "Høyr songdansopptak frå Leikarringen sitt arkiv og sjå korleis songtekst og melodi kan samlast. Les òg om Songdansgruppa i Oslo."},
+    "kontakt": {"tittel": "Kontakt Leikarringen i BUL Oslo", "skildring": "Kontakt Leikarringen på leikarringen@bul.no. Finn øvingsadressa i Rosenkrantz’ gate 8 og sjå presentasjonen av styret i prototypen."}
+  }
+}

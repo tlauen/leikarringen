@@ -3,6 +3,7 @@ from html import escape
 from html.parser import HTMLParser
 from pathlib import Path
 import json
+from redaksjon_seo import seo_fields
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -90,19 +91,20 @@ def build_editor_content(page, field, disabled):
 
     groups=[]
     for group in load('grupper.json'):
-        fields=field('Namn',group['namn'])+field('Øvingstid / rytme',group['tid'])+field('Stad',group['stad'])+field('Presentasjon','\n\n'.join(group['avsnitt']),'textarea')
+        fields=field('Namn',group['namn'])+field('Øvingstid / rytme',group['tid'])+field('Stad',group['stad'])+field('Presentasjon','\n\n'.join(group['avsnitt']),'textarea')+seo_fields('ovingar/'+group['id'])
         groups.append(record(group['namn'],fields,'../../ovingar/'+group['id']+'/','Dømetekst' if group['dome'] else 'Presentasjon frå nettsida'))
     collection('grupper','Grupper',groups,'Alle undergruppene, inkludert månadlege aktivitetar og det moglege spelemannslaget.')
 
     # These pages contain layout in the public builder. Read their generated text
     # so the editorial preview cannot silently drift from the published copy.
     pages=[]
-    for route,title in [('', 'Framsida'),('om','Om oss'),('bli-med','Bli med'),('medlemsfordelar','Medlemsfordelar'),('medlemmar','For medlemmar'),('utlan','Utlån'),('arkiv','Film og bilete'),('songdans','Songdans'),('kontakt','Kontakt')]:
+    for route,title in [('', 'Framsida'),('om','Om oss'),('gammaldans','Gammaldans i Oslo'),('bli-med','Bli med'),('medlemsfordelar','Medlemsfordelar'),('medlemmar','For medlemmar'),('utlan','Utlån'),('arkiv','Film og bilete'),('songdans','Songdans'),('kontakt','Kontakt')]:
         source=ROOT/route/'index.html'
         if not source.exists():
             raise RuntimeError('Bygg den offentlege nettsida først: python3 verktoy/bygg.py')
         parser=PageText()
         parser.feed(source.read_text())
         fields=''.join(field('Overskrift' if tag.startswith('h') else 'Tekst',text,'text' if tag.startswith('h') else 'textarea') for tag,text in parser.blocks)
+        fields += seo_fields(route)
         pages.append(record(title,fields,'../../'+(route+'/' if route else ''),'Tekstfelta viser den bygde nettsida. Samlingar som grupper, dokument og songar har eigne oppføringar i menyen.'))
     collection('sider','Sider',pages,'Overskrifter og tekstar slik dei står på den offentlege nettsida.')

@@ -40,8 +40,8 @@ def filters(group=None):
     return f'<div class="filters calendar-filters">{group_filter}<label>Månad<select data-month-filter><option value="alle">Heile semesteret</option>{months}</select></label></div>'
 
 
-def event_list(group=None):
-    events = [e for e in EVENTS if group is None or e['gruppe'] == group]
+def event_list(group=None, events=None):
+    events = [e for e in (EVENTS if events is None else events) if group is None or e['gruppe'] == group]
     output = [f'<p class="muted" data-count aria-live="polite">Viser {len(events)} oppføringar</p><div data-calendar>']
     for month in MONTHS:
         monthly = [e for e in events if date.fromisoformat(e['dato']).month == month]
@@ -67,7 +67,7 @@ def event_list(group=None):
             note = f'<p>{escape(e["omtale"])}</p>' if e['omtale'] else ''
             output.append(f'''<details class="event-item" id="{e['id']}" data-event data-group="{e['gruppe']}" data-month="{day:%Y-%m}">
 <summary><span class="event-date"><time datetime="{e['dato']}">{date_label(e)}</time><small>{DAYS[day.weekday()]}</small></span><span class="event-title"><strong>{NAMES[e['gruppe']]}</strong>{theme}</span><span class="event-when">{time_label(e)}{status}</span><span class="event-expand" aria-hidden="true">+</span></summary>
-<div class="event-description">{teacher}{musician}{note}<p><a href="@@ovingar/{e['gruppe']}/">Om gruppa og praktisk informasjon →</a></p><p class="muted">{provenance}</p></div></details>''')
+<div class="event-description">{teacher}{musician}{note}<p><a href="@@arrangement/{e['id']}/">Eiga side for øvinga →</a></p><p><a href="@@ovingar/{e['gruppe']}/">Om gruppa og praktisk informasjon →</a></p><p class="muted">{provenance}</p></div></details>''')
         output.append('</section>')
     output.append('</div><p class="panel" data-calendar-empty hidden>Ingen oppføringar passar med valet. Prøv ei anna gruppe eller ein annan månad.</p>')
     return ''.join(output)

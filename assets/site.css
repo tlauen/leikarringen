@@ -22,3 +22,4 @@ nav .nav-join{background:var(--blue);color:white;padding:11px 20px;border-radius
 @media(max-width:800px){.group-presentation,.loan-entry{grid-template-columns:1fr;gap:8px}.group-presentation .content-label{margin-bottom:10px}.photo-gallery{grid-template-columns:1fr 1fr}.song-reading{grid-template-columns:1fr;gap:24px}.recording-list{grid-template-columns:1fr}}
 @media(max-width:500px){.photo-gallery{grid-template-columns:1fr}.document-preview{height:540px}.section-links{gap:14px 24px}.song-verses{font-size:1rem}.document-actions{flex-direction:column}.media-player{padding:18px}}
 main>div.two-columns+section{margin-top:56px}
+.dance-questions details{padding:20px 0;border-top:1px solid var(--line)}.dance-questions summary{cursor:pointer;font-weight:600}.dance-questions details p{margin:16px 0 0}

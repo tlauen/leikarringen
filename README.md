@@ -214,3 +214,58 @@ avgrensar utvalet og lastar ned fila. Køyr formattestane med:
 ```sh
 node testar/spond-eksport.cjs
 ```
+
+## SEO før og etter lansering
+
+Prototypen skal framleis vere utanfor søkemotorane. Alle offentlege HTML-sider
+og redaksjonssider har `noindex`. Det er ikkje lagt til ei robots.txt-sperre som
+hindrar søkemotorane i å lese denne regelen. Ingen sider er sende til Google.
+
+`innhald/seo.json` er kjelda til faste søketitlar og søkeskildringar. Andre sider
+får metadata frå sitt faktiske innhald. `verktoy/seo.py` lagar metadata, canonical
+og Open Graph, og skriv den same oversikta til `redaksjon/seo/oversikt.json`.
+Redaksjonen viser dei faktiske verdiane i SEO-felt under Sider, Grupper og
+kvar øving, og samla under **SEO og synlegheit**. Felta har lokal
+førehandsvising utan lagring. Rettleiinga dekkjer semestertekstar, tema,
+interne felt, titlar, bilete, vidarekoplingar og oppfølging i Search Console.
+
+`/gammaldans/` samlar vals, polka og reinlender på ei nyttig side. Teksten ligg i
+`innhald/gammaldans.json` og er òg synleg under Sider i redaksjonen. Sida viser
+berre komande øvingar som har relevante tema i semesterdataa; ho lovar ikkje
+faste kurs i kvar dans. Historiske og oppdikta øvingar skal ikkje tolkast som
+stadfesta komande tilbod.
+
+Alle øvingar har stabile sider under `/arrangement/<id>/`, lenkja frå
+kalenderen. Sidene brukar same offentlege semesterdata og merking av døme/
+historiske oppføringar. Dei interne planleggingsfelta er ikkje med.
+Arrangementsmerking (`Event`) er førebudd, men blir ikkje generert i
+prototypen. Det krev lanseringsmodus og `seo_godkjend: true` på eit framtidig,
+planlagt arrangement med datofesta dato, klokkeslett og utan dømetema.
+
+### Eiga, avtalt lansering – ikkje utført
+
+1. Vel endeleg adresse med BUL og avtal permanente vidarekoplingar frå gamle
+   sider. Vidarekoplingane må setjast opp hos verten for den gamle nettsida.
+2. Ferdigstill og kontroller innhaldet, inkludert døme-styre, datoar og utstyr.
+3. Set `lanseringsadresse` i `innhald/seo.json`. Tom adresse stoppar eit bygg
+   dersom indeksering blir slått på.
+4. Godkjenn kvar vanleg side ved å setje `godkjend: true` i den sida si oppføring
+   under `sider`. Arrangement blir godkjende i semesterdataa som beskrive over.
+   Ingen sider er godkjende no. Det finst ingen slik aktiveringsknapp i den opne
+   redaksjonsprototypen.
+5. Ved den avtalte lanseringa: set `indeksering: true`, bygg begge visingane og
+   kontroller resultatet før publisering. Berre godkjende sider blir indekserbare
+   og kjem med i automatisk `sitemap.xml`. Prototypemodus fjernar sitemap-fila
+   igjen og held sidene på noindex. Redaksjonspanelet har alltid noindex.
+6. Kontroller den publiserte adressa, canonical, lenkjer, mobilvising og
+   arrangementsmerking. Set opp Search Console og send inn nettstadskartet.
+   På ein GitHub Pages-prosjektsti styrer me ikkje robots.txt på domenet sin rot.
+
+SEO- og lanseringskontrollar (inkludert prøve av sitemap berre i ei mellombels
+mappe) kan køyrast etter bygging utan å aktivere noko på nett:
+
+```sh
+python3 verktoy/bygg.py
+python3 verktoy/bygg_redaksjon.py
+python3 -m unittest discover -s testar -p 'test_*.py'
+```
